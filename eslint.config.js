@@ -12,9 +12,9 @@ export default tseslint.config(
     rules: { ...reactHooks.configs.recommended.rules, 'no-console': 'error' },
   },
   {
-    files: ['scripts/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'e2e/**/*.mjs'],
     languageOptions: {
-      globals: { process: 'readonly', console: 'readonly', crypto: 'readonly', Buffer: 'readonly', TextEncoder: 'readonly', TextDecoder: 'readonly', URL: 'readonly' },
+      globals: { process: 'readonly', console: 'readonly', document: 'readonly', window: 'readonly', crypto: 'readonly', Buffer: 'readonly', TextEncoder: 'readonly', TextDecoder: 'readonly', URL: 'readonly' },
     },
   },
 );

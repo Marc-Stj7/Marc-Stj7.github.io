@@ -56,7 +56,9 @@ Commande unique : `npm test` (`vitest run`, configuration dans [vite.config.ts](
 
 ## 5. Tests manquants à envisager
 
-- Tests E2E automatisés (Playwright) couvrant le parcours clavier, la largeur 360 px, le rendu Mermaid sous CSP et le flux `#access=`.
+Déjà couvert par `npm run e2e` ([e2e/site.e2e.mjs](../e2e/site.e2e.mjs), Playwright pilotant Chrome installé) : titre, 360 px sans défilement horizontal, masquage du code `unlock`, code faux refusé, double validation d'un code valide (si `E2E_CODE` est défini dans l'environnement, jamais en argument). Non exécuté en CI à ce stade.
+
+- Compléter ces tests E2E : parcours clavier, rendu Mermaid sous CSP, flux `#access=`.
 - Audit automatisé d'accessibilité (axe-core ou Lighthouse CI).
 - Vérification automatisée de parité CSP entre [vite.config.ts](../vite.config.ts) et [infra/nginx.conf](../infra/nginx.conf).
 - Analyse d'image Docker (`trivy image`), lint Dockerfile (`hadolint`) et tests de structure (`container-structure-test`).

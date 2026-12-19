@@ -12,7 +12,8 @@
     "postbuild": "npm sbom --sbom-format=cyclonedx --omit=dev > dist/sbom.json",
     "lint": "eslint .",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "e2e": "npm run build && node e2e/site.e2e.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",
@@ -29,6 +30,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",

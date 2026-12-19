@@ -12,6 +12,8 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 - Gabarit versionné [docs/05-contenu.example.md](docs/05-contenu.example.md), [CONTRIBUTING.md](CONTRIBUTING.md) et `CHANGELOG.md`.
 
 ### Modifié
+- Accueil : titre « Étudiant en Software et DevSecOps Engineering » placé au-dessus de la description et du terminal (pleine largeur).
+- Tests navigateur versionnés (`e2e/site.e2e.mjs`, commande `npm run e2e`) avec la dépendance de développement `playwright`.
 - Profil : titre « Étudiant ingénieur, Software & DevSecOps », nom et mention « dernière année du cycle ingénieur » (accueil, terminal `whoami`, titre de page, métadonnées, docs).
 - Coffre recruteur : une même validation envoyée deux fois n'affiche plus « Code non reconnu » ; le code tapé dans le terminal est masqué par un champ de type mot de passe (au lieu de `-webkit-text-security`).
 - CI : machine épinglée sur `ubuntu-24.04` (au lieu de `ubuntu-latest`) et ajout de `.github/dependabot.yml` (npm, GitHub Actions, Docker, chaque semaine).

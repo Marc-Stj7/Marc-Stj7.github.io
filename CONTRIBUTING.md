@@ -18,6 +18,7 @@
 npm run lint
 npm test
 npm run build
+npm run e2e   # tests navigateur (Chrome installé requis)
 ```
 
 Toute modification touchant la CSP doit être répercutée de façon identique dans [vite.config.ts](vite.config.ts) et [infra/nginx.conf](infra/nginx.conf) (voir [docs/adr/0003-csp-meta-et-nginx.md](docs/adr/0003-csp-meta-et-nginx.md)).
