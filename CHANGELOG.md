@@ -12,6 +12,8 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 - Gabarit versionné [docs/05-contenu.example.md](docs/05-contenu.example.md), [CONTRIBUTING.md](CONTRIBUTING.md) et `CHANGELOG.md`.
 
 ### Modifié
+- Profil : titre « Étudiant ingénieur, Software & DevSecOps », nom et mention « dernière année du cycle ingénieur » (accueil, terminal `whoami`, titre de page, métadonnées, docs).
+- Coffre recruteur : une même validation envoyée deux fois n'affiche plus « Code non reconnu » ; le code tapé dans le terminal est masqué par un champ de type mot de passe (au lieu de `-webkit-text-security`).
 - CI : machine épinglée sur `ubuntu-24.04` (au lieu de `ubuntu-latest`) et ajout de `.github/dependabot.yml` (npm, GitHub Actions, Docker, chaque semaine).
 - Mise à jour de [docs/README.md](docs/README.md), [README.md](README.md), [docs/03-dat.md](docs/03-dat.md) (arborescence réelle, Node 26, permissions CI, `base`, MCD/MLD/MPD sans objet, parité CSP) et [docs/04-wireframes.md](docs/04-wireframes.md) (palette, polices et contrastes WCAG mesurés).
 

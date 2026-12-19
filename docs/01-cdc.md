@@ -6,7 +6,7 @@ Permettre à un recruteur de comprendre le profil en quelques secondes, et à un
 
 ## Positionnement
 
-- **Titre :** Software & DevSecOps Engineer (backend, PKI, Linux, Docker)
+- **Titre :** Étudiant ingénieur en dernière année, Software & DevSecOps (backend, PKI, Linux, Docker)
 - **Lieu :** Dakar, Sénégal. Présentiel ou à distance.
 - **Cœur de métier :** Java, Spring Boot, PKI, X.509, `cypki`, PostgreSQL, MySQL, Linux, Docker.
 - **Devise :** « Apprendre, désapprendre et réapprendre en continu. »

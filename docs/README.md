@@ -1,6 +1,6 @@
 # Documentation de theportfolio
 
-Portfolio technique d'un ingénieur Software & DevSecOps (backend, PKI, Linux, Docker), basé à Dakar.
+Portfolio technique d'un étudiant en dernière année du cycle ingénieur, Software & DevSecOps (backend, PKI, Linux, Docker), basé à Dakar.
 
 Ce dossier est la source de vérité du projet. Il remplace les documents de travail initiaux.
 

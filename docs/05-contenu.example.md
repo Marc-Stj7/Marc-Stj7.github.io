@@ -7,7 +7,7 @@ Copiez ce fichier vers `docs/05-contenu.md` (ignoré par Git via [.gitignore](..
 ## Profil
 
 - **Nom public :** `À compléter`
-- **Rôle :** Software & DevSecOps Engineer
+- **Rôle :** Étudiant ingénieur, Software & DevSecOps (ne pas écrire « Ingénieur » avant le diplôme)
 - **Lieu :** `À compléter`
 - **Devise :** `À compléter`
 - **Approche IA :** `À compléter`

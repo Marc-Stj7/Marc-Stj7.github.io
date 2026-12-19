@@ -25,7 +25,8 @@ function takeAccessCode(): string | null {
   return code;
 }
 
-const codeAtLoad = takeAccessCode();
+// Code du lien magique, consommé une seule fois par le premier effet qui l'exécute vraiment.
+let pendingCode = takeAccessCode();
 
 export function VaultProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<RecruiterData | null>(null);
@@ -33,24 +34,32 @@ export function VaultProvider({ children }: { children: ReactNode }) {
   const [failed, setFailed] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const attempt = useRef(0);
+  const latest = useRef<Promise<boolean>>(Promise.resolve(false));
 
-  const unlock = useCallback(async (code: string) => {
+  const unlock = useCallback((code: string) => {
     const current = ++attempt.current;
     setBusy(true);
     setFailed(false);
-    const opened = await openVault(recruiterVault, code);
-    if (current !== attempt.current) return false;
-    setBusy(false);
-    setFailed(!opened);
-    if (opened) {
-      setData(opened);
-      setDialogOpen(false);
-    }
-    return opened !== null;
+    const run = (async () => {
+      const opened = await openVault(recruiterVault, code);
+      // Une tentative plus récente (ou un verrouillage) a pris le relais : on rend son résultat,
+      // pas un échec, sinon un code valide validé deux fois afficherait « Code non reconnu ».
+      if (current !== attempt.current) return latest.current;
+      setBusy(false);
+      setFailed(!opened);
+      if (opened) {
+        setData(opened);
+        setDialogOpen(false);
+      }
+      return opened !== null;
+    })();
+    latest.current = run;
+    return run;
   }, []);
 
   const lock = useCallback(() => {
     attempt.current++;
+    latest.current = Promise.resolve(false);
     setBusy(false);
     setData(null);
   }, []);
@@ -60,7 +69,11 @@ export function VaultProvider({ children }: { children: ReactNode }) {
       if (code && !(await unlock(code))) setDialogOpen(true);
     };
     const onHashChange = () => void fromLink(takeAccessCode());
-    const timer = window.setTimeout(() => void fromLink(codeAtLoad));
+    const timer = window.setTimeout(() => {
+      const code = pendingCode;
+      pendingCode = null;
+      void fromLink(code);
+    });
     window.addEventListener('hashchange', onHashChange);
     return () => {
       window.clearTimeout(timer);

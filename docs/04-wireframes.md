@@ -9,7 +9,7 @@
 | Coffre ouvert : Tél. | E-mail | Disponibilités | Dossiers   [Verrouiller]|
 | (bandeau affiché seulement après déverrouillage)                         |
 +--------------------------------------------------------------------------+
-| Software & DevSecOps Engineer    | user@devsecops:~$ help                |
+| Étudiant ingénieur, DevSecOps    | user@devsecops:~$ help                |
 | Backend, PKI, Linux, Docker      | whoami  cypki  pipeline  opsec  rex   |
 |                                  |                                       |
 | Apprendre, désapprendre et       | user@devsecops:~$ cypki --help        |
@@ -73,8 +73,8 @@
 +----------------------------+
 | ~/theportfolio      [Menu] |
 +----------------------------+
+| Étudiant ingénieur,        |
 | Software & DevSecOps       |
-| Engineer                   |
 | [Explorer les projets]     |
 +----------------------------+
 | user@devsecops:~$ _        |

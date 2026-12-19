@@ -6,6 +6,7 @@ export function Hero({ primary }: { primary?: { label: string; url: string } }) 
     <section aria-labelledby="titre" className="wrap grid items-center gap-10 py-12 lg:grid-cols-[5fr_6fr] lg:py-20">
       <div className="min-w-0">
         <h1 id="titre" className="text-[clamp(2.4rem,6vw,4.25rem)] tracking-tight">{profile.role}</h1>
+        <p className="mt-4 text-xl"><span className="font-bold">{profile.name}</span>, {profile.status.toLowerCase()}</p>
         <ul className="mt-6 space-y-1 text-xl">
           {profile.domains.map((d) => <li key={d}>{d}</li>)}
         </ul>

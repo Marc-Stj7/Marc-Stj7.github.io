@@ -1,6 +1,6 @@
 # theportfolio
 
-Portfolio statique d'un ingénieur Software & DevSecOps. Spécification : `docs/README.md` (lire le document concerné avant de coder).
+Portfolio statique d'un étudiant ingénieur (dernière année) Software & DevSecOps. Ne jamais le présenter comme ingénieur diplômé. Spécification : `docs/README.md` (lire le document concerné avant de coder).
 
 ## Commandes
 

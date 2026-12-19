@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type SyntheticEvent } from 'react';
 import { useVault } from '../../context/VaultContext';
 import { runCommand, type OutputLine, type Tone } from './commands';
 
@@ -76,7 +76,7 @@ export function Terminal() {
         <label htmlFor="terminal-input" className="shrink-0 font-mono text-[0.9rem] text-brass">
           <span aria-hidden="true">$</span><span className="sr-only">Commande du terminal</span>
         </label>
-        <input id="terminal-input" name="command" value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKeyDown} placeholder="Tapez help…" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" style={isUnlock(value) ? ({ WebkitTextSecurity: 'disc' } as CSSProperties) : undefined} className="min-h-12 w-full min-w-0 bg-transparent font-mono text-base placeholder:text-mist focus-visible:outline-none" />
+        <input id="terminal-input" name="command" type={isUnlock(value) ? 'password' : 'text'} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKeyDown} placeholder="Tapez help…" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" className="min-h-12 w-full min-w-0 bg-transparent font-mono text-base placeholder:text-mist focus-visible:outline-none" />
       </form>
       <div className="flex flex-wrap gap-2 border-t border-line p-3">
         {SHORTCUTS.map((c) => (

@@ -1,7 +1,9 @@
 import type { EngineerProfile } from '../types';
 
 export const profile: EngineerProfile = {
-  role: 'Software & DevSecOps Engineer',
+  name: 'Marcel M. SOTODJI',
+  status: 'Dernière année du cycle ingénieur',
+  role: 'Étudiant ingénieur, Software & DevSecOps',
   domains: ['Backend Java et Spring Boot', 'PKI et certificats X.509', 'Linux et Docker'],
   location: 'Dakar, Sénégal. Présentiel ou à distance.',
   motto: 'Apprendre, désapprendre et réapprendre en continu.',

@@ -1,6 +1,6 @@
 # theportfolio
 
-Portfolio d'un ingénieur Software & DevSecOps : backend Java, PKI, Linux et Docker.
+Portfolio d'un étudiant en dernière année du cycle ingénieur, Software & DevSecOps : backend Java, PKI, Linux et Docker.
 
 Site statique en React 19, TypeScript et Tailwind CSS, publié sur GitHub Pages. Un coffre recruteur se déchiffre dans le navigateur (PBKDF2, AES-256-GCM).
 
