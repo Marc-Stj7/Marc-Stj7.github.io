@@ -14,6 +14,13 @@ Ce dossier est la source de vérité du projet. Il remplace les documents de tra
 | [06-securite.md](06-securite.md) | Comment fonctionnent le coffre recruteur et la gestion des secrets ? |
 | [07-plan-prompts.md](07-plan-prompts.md) | Dans quel ordre construire, avec quels prompts ? |
 | [08-skills.md](08-skills.md) | Quels skills utiliser, et qu'a donné leur vérification ? |
+| [09-tests-recette.md](09-tests-recette.md) | Comment vérifier le site, le coffre et les exigences E1–E8 ? |
+| [10-deploiement.md](10-deploiement.md) | Comment déployer, contrôler, sauvegarder et revenir en arrière ? |
+| [11-cicd.md](11-cicd.md) | Comment fonctionne le pipeline GitHub Actions et que reste-t-il à automatiser ? |
+| [adr/README.md](adr/README.md) | Pourquoi ces choix structurants d'architecture ont-ils été pris ? |
+| [05-contenu.example.md](05-contenu.example.md) | Quel gabarit utiliser pour recréer `05-contenu.md` en local ? |
+
+À la racine : [README.md](../README.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [CHANGELOG.md](../CHANGELOG.md), [CLAUDE.md](../CLAUDE.md).
 
 ## Décisions qui corrigent les documents d'origine
 

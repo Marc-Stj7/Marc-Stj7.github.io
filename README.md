@@ -6,6 +6,8 @@ Site statique en React 19, TypeScript et Tailwind CSS, publié sur GitHub Pages.
 
 ## Lancer
 
+Prérequis : Node.js `>=22` (version utilisée en CI et Docker : **Node 26**).
+
 ```bash
 npm ci
 npm run dev
@@ -27,4 +29,10 @@ Puis `node scripts/encrypt-vault.mjs <chemin-du-fichier>`. Le script demande les
 
 ## Documentation
 
-[docs/README.md](docs/README.md)
+- Sommaire complet : [docs/README.md](docs/README.md)
+- Tests et cahier de recette : [docs/09-tests-recette.md](docs/09-tests-recette.md)
+- Déploiement et exploitation : [docs/10-deploiement.md](docs/10-deploiement.md)
+- Pipeline CI/CD : [docs/11-cicd.md](docs/11-cicd.md)
+- Décisions d'architecture : [docs/adr/README.md](docs/adr/README.md)
+- Gabarit de contenu local : [docs/05-contenu.example.md](docs/05-contenu.example.md)
+- Contribution : [CONTRIBUTING.md](CONTRIBUTING.md) · Journal : [CHANGELOG.md](CHANGELOG.md)

@@ -1,0 +1,27 @@
+# Journal des modifications
+
+Ce fichier suit les évolutions notables de **theportfolio**.
+
+## Non publié
+
+### Ajouté
+- Documentation de tests et cahier de recette ([docs/09-tests-recette.md](docs/09-tests-recette.md)).
+- Runbook de déploiement et d'exploitation ([docs/10-deploiement.md](docs/10-deploiement.md)).
+- Documentation du pipeline CI/CD et des écarts sécurité ([docs/11-cicd.md](docs/11-cicd.md)).
+- Décisions d'architecture formalisées ([docs/adr/README.md](docs/adr/README.md), ADR-0001 à ADR-0005).
+- Gabarit versionné [docs/05-contenu.example.md](docs/05-contenu.example.md), [CONTRIBUTING.md](CONTRIBUTING.md) et `CHANGELOG.md`.
+
+### Modifié
+- CI : machine épinglée sur `ubuntu-24.04` (au lieu de `ubuntu-latest`) et ajout de `.github/dependabot.yml` (npm, GitHub Actions, Docker, chaque semaine).
+- Mise à jour de [docs/README.md](docs/README.md), [README.md](README.md), [docs/03-dat.md](docs/03-dat.md) (arborescence réelle, Node 26, permissions CI, `base`, MCD/MLD/MPD sans objet, parité CSP) et [docs/04-wireframes.md](docs/04-wireframes.md) (palette, polices et contrastes WCAG mesurés).
+
+## `70f8eee` — Version initiale
+
+### Ajouté
+- Application statique React 19, TypeScript 6 strict, Tailwind CSS 4 et Vite (accueil, terminal interactif, pipeline d'ingénierie, catalogue de 8 projets avec modale et Mermaid chargé à la demande, veille R&D, section REX masquée tant que vide).
+- Coffre recruteur par chiffrement d'enveloppe (PBKDF2 600 000 itérations, AES-256-GCM) et script `scripts/encrypt-vault.mjs`.
+- Tests unitaires et de compatibilité (`commands.test.ts`, `projectUrl.test.ts`, `scripts/vault.test.mjs`).
+- Génération automatique de `dist/sbom.json` (CycloneDX) via `postbuild`.
+- Infrastructure conteneurisée durcie (`infra/Dockerfile`, `infra/docker-compose.yml`, `infra/nginx.conf`).
+- Workflow GitHub Actions (`.github/workflows/deploy.yml`) avec actions épinglées par SHA et publication manuelle sur GitHub Pages.
+- Spécifications initiales (`docs/01-cdc.md` à `docs/08-skills.md`).

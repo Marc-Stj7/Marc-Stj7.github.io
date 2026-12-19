@@ -95,7 +95,24 @@ Sur mobile, des boutons lancent les commandes courantes sans clavier.
 
 ## Direction visuelle
 
+Implémentée dans [src/index.css](../src/index.css) :
+
 - Thème sombre de type terminal, demandé dans le cahier des charges.
 - Un seul élément fort : le terminal. Le reste est sobre.
-- Police à chasse fixe réservée au terminal et au code.
-- La palette et les polices seront choisies avec le skill `frontend-design` au début de la construction.
+- **Polices** (auto-hébergées dans `public/fonts/`, licence OFL) : `National Park` (400, 700) pour le texte courant et les titres ; `Red Hat Mono` (400) réservée au terminal et au code.
+- **Focus & mouvement** : contour `:focus-visible` de 3 px en `brass` (`#e3b758`, décalage 3 px) ; `scroll-behavior: auto` si `prefers-reduced-motion: reduce`.
+
+### Palette et contrastes WCAG 2.1
+
+| Token | Hex | Usage | Contraste sur `petrol` | Contraste sur `deep` |
+|---|---|---|---|---|
+| `petrol` | `#10282f` | Fond principal | — | — |
+| `deep` | `#0a1b21` | Surfaces sombres (terminal, code, diagrammes) | — | — |
+| `line` | `#35545c` | Bordures décoratives uniquement (non textuel) | 1,88:1 | 2,16:1 |
+| `paper` | `#e8eeea` | Texte principal | 13,06:1 (AAA) | 14,98:1 (AAA) |
+| `mist` | `#a9bfc1` | Texte secondaire | 7,98:1 (AAA) | 9,15:1 (AAA) |
+| `brass` | `#e3b758` | Accent, bouton principal, anneau de focus | 8,18:1 (AAA) | 9,38:1 (AAA) |
+| `seal` | `#f2958a` | Erreurs / alertes | 6,91:1 (AA) | 7,92:1 (AAA) |
+| `valid` | `#86cfab` | Validation / succès | 8,43:1 (AAA) | 9,67:1 (AAA) |
+
+Texte sur bouton principal (`deep` sur `brass`) : **9,38:1** (AAA).
