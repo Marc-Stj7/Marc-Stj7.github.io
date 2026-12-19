@@ -1,3 +1,4 @@
+import { interests } from '../../data/interests';
 import { languages } from '../../data/languages';
 import { projects } from '../../data/projects';
 import { skillDomainLabels, skills } from '../../data/skills';
@@ -39,6 +40,14 @@ export function SkillsSection() {
             <h3 className="border-b border-line pb-2 text-xl">Langues</h3>
             <ul className="mt-4 space-y-2">
               {languages.map((l) => <li key={l.id}><span className="font-bold">{l.label}</span>{l.level && <span className="text-mist"> : {l.level}</span>}</li>)}
+            </ul>
+          </div>
+        )}
+        {interests.length > 0 && (
+          <div>
+            <h3 className="border-b border-line pb-2 text-xl">Centres d’intérêt</h3>
+            <ul className="mt-4 space-y-2">
+              {interests.map((i) => <li key={i.id} className="font-bold">{i.label}</li>)}
             </ul>
           </div>
         )}

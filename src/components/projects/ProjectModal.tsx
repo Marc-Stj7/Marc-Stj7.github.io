@@ -1,7 +1,7 @@
 import { FileText } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useView } from '../../context/ViewContext';
-import { documentsOf } from '../../data/documents';
+import { documentsStatus } from '../../data/documents';
 import { scrollToProjects } from '../../utils/scroll';
 import { aiRoleLabels, deliverableLabels, originLabel } from '../../data/projects';
 import { skillsOf } from '../../data/skills';
@@ -24,7 +24,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 export function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const { update } = useView();
   const skillList = skillsOf(project.id);
-  const docs = documentsOf(project.id);
+  const { docs, reason } = documentsStatus(project);
   const proofs = [...project.deliverables.map((d) => deliverableLabels[d]), ...project.securityNotes];
 
   return (
@@ -62,15 +62,15 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
         <Block title="Livrables et sécurité">
           {proofs.length ? <ul className="list-disc space-y-1 pl-5">{proofs.map((p) => <li key={p}>{p}</li>)}</ul> : TODO}
         </Block>
-        {docs.length > 0 && (
-          <Block title="Documents">
+        <Block title="Documents">
+          {docs.length === 0 ? <p className="max-w-prose text-mist">{reason}</p> : (
             <ul className="grid gap-2 sm:grid-cols-2">
               {docs.map((d) => (
                 <li key={d.id}><button type="button" onClick={() => update({ docId: d.id })} className="btn w-full justify-start text-left"><FileText aria-hidden="true" size={18} className="mr-2 shrink-0" /><span>Visualiser : {d.title}</span></button></li>
               ))}
             </ul>
-          </Block>
-        )}
+          )}
+        </Block>
         {project.repoUrl && <a href={project.repoUrl} className="btn btn-main mt-8">Voir le dépôt</a>}
     </Dialog>
   );

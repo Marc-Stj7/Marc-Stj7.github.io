@@ -72,9 +72,23 @@ Un document Markdown de `docs/` devient lisible dans le site (bouton « Visualis
   summary: 'Ce que le document contient, en une phrase.', projectId: 'theportfolio' }
 ```
 
-Il faut aussi ajouter le fichier à la **liste explicite** `import.meta.glob([...])` du même fichier. Elle est volontairement sans motif `*.md` : un motif embarquerait `docs/05-contenu.md` (réponses d'entretien), et le test refuse ce fichier. `projectId` rattache le document à la fiche d'un projet, où il apparaît sous « Documents ». `kind` : `cdc`, `daf`, `dat`, `wireframes`, `security`, `tests`, `data`.
+`projectId` est obligatoire : un document appartient à un seul projet. Il faut aussi ajouter le fichier à la **liste explicite** `import.meta.glob([...])` du même fichier. Elle est volontairement sans motif `*.md` : un motif embarquerait `docs/05-contenu.md` (réponses d'entretien), et le test refuse ce fichier.  Il apparaît dans la rubrique Documents, sous son projet, et dans la fiche du projet. `kind` : `cdc`, `daf`, `dat`, `wireframes`, `security`, `tests`, `data`.
 
 Le lecteur rend titres, listes, tableaux, code, citations et diagrammes Mermaid. Il ne suit que les liens `https://` et les liens vers les autres documents consultables ; tout le reste (chemins, `javascript:`) s'affiche comme du texte.
+
+Pour un projet sans document lisible, la rubrique affiche une raison. Elle se déclare sur la fiche du projet, **seulement si elle est confirmée** :
+
+```ts
+documentsAbsence: 'private-repo',   // private-repo | confidential | not-written ; absent : « Aucun document n'a encore été ajouté »
+```
+
+Les livrables déjà listés dans `deliverables` s'affichent à la suite de la raison (« Livrables existants : CDC, DAF… »).
+
+## Modèle : centre d'intérêt (`src/data/interests.ts`)
+
+```ts
+{ id: 'veille', label: 'Lecture et veille technologique' }
+```
 
 ## Modèle : langue (`src/data/languages.ts`)
 

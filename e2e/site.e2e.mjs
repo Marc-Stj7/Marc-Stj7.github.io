@@ -52,6 +52,10 @@ try {
   await page.getByRole('button', { name: 'PKI et certificats X.509', exact: true }).click();
   check('filtre par compétence', page.url().includes('competence=pki-x509') && (await page.locator('#projets ul > li').count()) === 2);
   await page.getByRole('button', { name: 'Retirer ce filtre' }).click();
+  // Cartographie : un clic sur le projet révèle ses documents, ou la raison de leur absence.
+  await page.locator('#documents').getByRole('button', { name: /^cypki/ }).click();
+  check('projet sans document : raison claire affichée', (await page.locator('#documents').getByText('Aucun document n’a encore été ajouté').count()) === 1);
+  await page.locator('#documents').getByRole('button', { name: /^theportfolio/ }).click();
   const visualiser = page.getByRole('button', { name: 'Visualiser : Cahier des charges' });
   await visualiser.scrollIntoViewIfNeeded();
   await visualiser.click();

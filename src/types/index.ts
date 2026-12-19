@@ -27,6 +27,9 @@ export interface Skill {
   projectIds: string[];
 }
 
+/** Pourquoi un projet n'a aucun document lisible ici. Absent : aucun document ajouté pour l'instant. */
+export type DocumentsAbsence = 'private-repo' | 'confidential' | 'not-written';
+
 export type DocumentKind = 'cdc' | 'daf' | 'dat' | 'wireframes' | 'security' | 'tests' | 'data';
 
 /** Un document Markdown consultable dans le site, sans téléchargement. */
@@ -38,10 +41,15 @@ export interface DocumentEntry {
   summary: string;
   /** Nom du fichier dans docs/, utilisé pour résoudre les liens relatifs entre documents. */
   file: string;
-  /** Projet auquel le document se rattache (id de projects.ts). */
-  projectId?: string;
+  /** Projet auquel le document appartient (id de projects.ts). Un document n'appartient qu'à un seul projet. */
+  projectId: string;
   /** Charge le texte Markdown à la demande. */
   load: () => Promise<string>;
+}
+
+export interface Interest {
+  id: string;
+  label: string;
 }
 
 export interface SpokenLanguage {
@@ -79,6 +87,8 @@ export interface Project {
   securityNotes: string[];
   /** Absent si le dépôt n'est pas public. */
   repoUrl?: string;
+  /** Raison, confirmée par moi, de l'absence de documents lisibles. Absent : rien n'a encore été ajouté. */
+  documentsAbsence?: DocumentsAbsence;
 }
 
 export interface EngineerProfile {

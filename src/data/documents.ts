@@ -1,4 +1,5 @@
-import type { DocumentEntry, DocumentKind } from '../types';
+import type { DocumentEntry, DocumentKind, DocumentsAbsence, Project } from '../types';
+import { deliverableLabels } from './projects';
 
 export const documentKindLabels: Record<DocumentKind, string> = {
   cdc: 'Cahier des charges',
@@ -44,6 +45,21 @@ export const documents: DocumentEntry[] = metas.map((m) => ({
     return loader ? loader() : Promise.reject(new Error(`Document introuvable : ${m.file}`));
   },
 }));
+
+export const absenceLabels: Record<DocumentsAbsence, string> = {
+  'private-repo': 'Le dépôt de ce projet est privé : ses documents ne peuvent pas être publiés.',
+  confidential: 'Les documents de ce projet sont confidentiels et ne sont pas publiés.',
+  'not-written': 'Aucun document n’a été rédigé pour ce projet.',
+};
+
+/** Les documents lisibles d'un projet, ou la raison claire de leur absence. */
+export function documentsStatus(project: Project): { docs: DocumentEntry[]; reason: string | null } {
+  const docs = documentsOf(project.id);
+  if (docs.length > 0) return { docs, reason: null };
+  const base = project.documentsAbsence ? absenceLabels[project.documentsAbsence] : 'Aucun document n’a encore été ajouté à ce portfolio pour ce projet.';
+  const delivered = project.deliverables.map((d) => deliverableLabels[d]).join(', ');
+  return { docs, reason: delivered ? `${base} Livrables existants : ${delivered}.` : base };
+}
 
 export const documentsOf = (projectId: string): DocumentEntry[] => documents.filter((d) => d.projectId === projectId);
 

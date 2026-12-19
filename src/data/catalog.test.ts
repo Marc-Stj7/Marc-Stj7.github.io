@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { documents } from './documents';
+import { absenceLabels, documents, documentsStatus } from './documents';
+import { interests } from './interests';
 import { parseMarkdown, headingsOf } from '../utils/markdown';
 import { projects } from './projects';
 import { skills } from './skills';
@@ -16,8 +17,25 @@ describe('catalogue : documents', () => {
   it('ne contient jamais le fichier privé 05-contenu.md', () => {
     for (const d of documents) expect(d.file).not.toMatch(/05-contenu\.md$/);
   });
-  it('se rattache à un projet existant', () => {
-    for (const d of documents) if (d.projectId) expect(projectIds, d.id).toContain(d.projectId);
+  it('appartient à un seul projet existant', () => {
+    for (const d of documents) expect(projectIds, d.id).toContain(d.projectId);
+  });
+  it('donne pour chaque projet ses documents ou une raison claire', () => {
+    for (const p of projects) {
+      const { docs, reason } = documentsStatus(p);
+      expect(docs.length > 0 || (reason ?? '').length > 20, p.id).toBe(true);
+    }
+  });
+  it('affiche la raison déclarée d’une absence et les livrables existants', () => {
+    const sansDocs = projects.find((p) => documentsStatus(p).docs.length === 0 && p.deliverables.length > 0);
+    if (!sansDocs) throw new Error('projet sans document avec livrables attendu');
+    expect(sansDocs.id).toBe('notes-personnelles');
+    expect(documentsStatus(sansDocs).reason).toContain('Livrables existants');
+    const reason = documentsStatus({ ...sansDocs, documentsAbsence: 'private-repo' }).reason;
+    expect(reason).toContain(absenceLabels['private-repo']);
+  });
+  it('a des centres d’intérêt uniques', () => {
+    expect(new Set(interests.map((i) => i.id)).size).toBe(interests.length);
   });
   it('se charge, s’analyse et a un sommaire', async () => {
     for (const d of documents) {
