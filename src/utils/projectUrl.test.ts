@@ -22,6 +22,16 @@ describe('données des projets', () => {
     expect(originLabel({ origin: 'personal' })).toBe('Projet personnel');
     expect(originLabel({})).toBeNull();
   });
+  it('évite les titres vagues', () => {
+    // Titres encore génériques, à remplacer par le vrai nom du projet (retirer l’identifiant ensuite).
+    const aPreciser = ['projets-angular', 'projets-php', 'scripts-sysadmin'];
+    const vague = /^(projets?|applications?|scripts?|outils?|exercices?|divers)\b/i;
+    for (const p of projects) if (!aPreciser.includes(p.id)) expect(p.title, p.id).not.toMatch(vague);
+  });
+  it('classe la gestion scolaire en académique et DiscoveryOfCSS en personnel', () => {
+    expect(projects.find((p) => p.id === 'gestion-scolaire')?.origin).toBe('academic');
+    expect(projects.find((p) => p.id === 'discovery-of-css')?.origin).toBe('personal');
+  });
   it('n’a que des dépôts en https', () => {
     for (const p of projects) if (p.repoUrl) expect(p.repoUrl).toMatch(/^https:\/\//);
   });

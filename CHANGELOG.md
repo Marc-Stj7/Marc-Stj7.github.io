@@ -12,6 +12,7 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 - Gabarit versionné [docs/05-contenu.example.md](docs/05-contenu.example.md), [CONTRIBUTING.md](CONTRIBUTING.md) et `CHANGELOG.md`.
 
 ### Modifié
+- Projets : « Gestion scolaire » classé académique (Java, MySQL, MVC, DAO) ; DiscoveryOfCSS classé personnel ; test contre les titres génériques (3 titres encore à préciser : Projets Angular, Projets PHP, Scripts SysAdmin).
 - CI : les tests navigateur (`e2e/site.e2e.mjs`) s'exécutent après le build, avec le Chrome préinstallé de `ubuntu-24.04`.
 - Projets : champs `origin` (académique, de diplôme, personnel) et `semester`, badge sur les fiches, ligne « Cadre » dans la modale et filtre `?type=`. Le filtre n'apparaît qu'une fois au moins un projet classé ; aucun projet n'est classé tant que le cadre n'est pas confirmé.
 - Profil : mention « Recherche un stage de fin d'études » et du diplôme « BTS Cybersécurité (Sénégal) » (accueil, `whoami`, description de la page).

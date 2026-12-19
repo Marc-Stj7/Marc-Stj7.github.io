@@ -26,6 +26,8 @@ Piliers :
 |---|---|---|---|---|---|
 | `À compléter` | `À compléter` | `À compléter` | `À compléter` | `À compléter` | `À compléter` |
 
+Un projet porte un **nom précis** (celui du dépôt ou un intitulé qui dit ce qu'il fait), jamais un titre générique comme « Projets Angular ».
+
 ## Informations à vérifier avant publication
 
 - [ ] Identité et liens publics (GitHub, LinkedIn, CV)

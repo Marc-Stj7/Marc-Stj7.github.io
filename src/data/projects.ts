@@ -74,10 +74,11 @@ export const projects: Project[] = [
   {
     id: 'gestion-scolaire',
     title: 'Gestion scolaire en terminal',
-    subtitle: "Une application en écran noir pour l’administration d’une école",
+    subtitle: 'Application Java en écran noir, architecture MVC et accès aux données par DAO sur MySQL',
     category: 'sys-terminal',
     isFlagship: false,
-    stack: ['CLI'],
+    origin: 'academic',
+    stack: ['Java', 'MySQL', 'MVC', 'DAO', 'CLI'],
     problem: "Gérer l’administration d’une école depuis un terminal, en interaction directe avec le système d’exploitation.",
     decisions: [],
     deliverables: [],
@@ -124,6 +125,7 @@ export const projects: Project[] = [
   },
   {
     id: 'discovery-of-css',
+    origin: 'personal',
     title: 'DiscoveryOfCSS',
     subtitle: 'Une exploration de CSS',
     category: 'ai-augmented',

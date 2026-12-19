@@ -22,6 +22,7 @@ Lancer lint, tests et build avant d'annoncer une étape terminée.
 ## Contenu
 
 - Ne jamais inventer une commande, un chiffre, un livrable, un lien ou un entretien. Un fait manquant s'affiche « À compléter » ou reste masqué. Liste : `docs/05-contenu.md` (fichier local, non publié).
+- Titre de projet : toujours un nom précis (nom propre ou « quoi, avec quoi »), jamais « Projets Angular » ou « Scripts ». Un test signale les titres génériques.
 - `cypki` est simulé dans le terminal et doit être signalé comme tel.
 
 ## Sécurité
