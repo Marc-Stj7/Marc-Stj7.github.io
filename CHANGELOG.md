@@ -12,6 +12,7 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 - Gabarit versionné [docs/05-contenu.example.md](docs/05-contenu.example.md), [CONTRIBUTING.md](CONTRIBUTING.md) et `CHANGELOG.md`.
 
 ### Modifié
+- Profil : mention « Recherche un stage de fin d'études » et du diplôme « BTS Cybersécurité (Sénégal) » (accueil, `whoami`, description de la page).
 - Accueil : titre « Étudiant en Software et DevSecOps Engineering » placé au-dessus de la description et du terminal (pleine largeur).
 - Tests navigateur versionnés (`e2e/site.e2e.mjs`, commande `npm run e2e`) avec la dépendance de développement `playwright`.
 - Profil : titre « Étudiant ingénieur, Software & DevSecOps », nom et mention « dernière année du cycle ingénieur » (accueil, terminal `whoami`, titre de page, métadonnées, docs).

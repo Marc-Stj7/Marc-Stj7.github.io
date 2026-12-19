@@ -21,6 +21,7 @@ try {
   check('titre en haut de page', /Étudiant en Software et DevSecOps Engineering/.test(await h1.innerText()));
   const [hBox, termBox] = await Promise.all([h1.boundingBox(), page.locator('#terminal-input').boundingBox()]);
   check('titre au-dessus du terminal', hBox.y + hBox.height <= termBox.y, `${Math.round(hBox.y + hBox.height)} <= ${Math.round(termBox.y)}`);
+  check('recherche de stage et BTS visibles', (await page.getByText('Recherche un stage de fin d’études').first().isVisible()) && (await page.getByText('BTS Cybersécurité (Sénégal)').first().isVisible()));
   check('statut visible', await page.getByText(/dernière année du cycle ingénieur/i).first().isVisible());
   check('aucun défilement horizontal à 360 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 

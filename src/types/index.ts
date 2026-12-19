@@ -30,6 +30,8 @@ export interface Project {
 export interface EngineerProfile {
   name: string;
   status: string;
+  seeking: string;
+  education: string[];
   role: string;
   domains: string[];
   location: string;

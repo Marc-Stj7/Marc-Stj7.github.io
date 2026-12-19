@@ -3,6 +3,9 @@ import type { EngineerProfile } from '../types';
 export const profile: EngineerProfile = {
   name: 'Marcel M. SOTODJI',
   status: 'Dernière année du cycle ingénieur',
+  seeking: 'Recherche un stage de fin d’études',
+  // Établissement et année : à compléter avant d'afficher plus de détails.
+  education: ['BTS Cybersécurité (Sénégal)'],
   role: 'Étudiant en Software et DevSecOps Engineering',
   domains: ['Backend Java et Spring Boot', 'PKI et certificats X.509', 'Linux et Docker'],
   location: 'Dakar, Sénégal. Présentiel ou à distance.',

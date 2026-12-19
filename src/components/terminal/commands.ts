@@ -40,7 +40,7 @@ export function runCommand(input: string): CommandResult {
     case 'help':
       return output(...HELP.map(([cmd, text]) => line(`${cmd.padEnd(15)}${text}`)));
     case 'whoami':
-      return output(line(profile.name), line(`${profile.role} (${profile.status.toLowerCase()})`), ...profile.domains.map((d) => line(`- ${d}`)), line(profile.location), line(profile.motto, 'ok'));
+      return output(line(profile.name), line(`${profile.role} (${profile.status.toLowerCase()})`), line(profile.seeking, 'ok'), ...profile.education.map((e) => line(`Diplôme : ${e}`)), ...profile.domains.map((d) => line(`- ${d}`)), line(profile.location), line(profile.motto, 'ok'));
     case 'mindset':
       return output(line(profile.motto, 'ok'), line(profile.aiApproach), line(profile.openness));
     case 'cypki':
