@@ -27,6 +27,30 @@ export interface Skill {
   projectIds: string[];
 }
 
+export type DocumentKind = 'cdc' | 'daf' | 'dat' | 'wireframes' | 'security' | 'tests' | 'data';
+
+/** Un document Markdown consultable dans le site, sans téléchargement. */
+export interface DocumentEntry {
+  id: string;
+  title: string;
+  kind: DocumentKind;
+  /** Une phrase qui dit ce que le document contient. */
+  summary: string;
+  /** Nom du fichier dans docs/, utilisé pour résoudre les liens relatifs entre documents. */
+  file: string;
+  /** Projet auquel le document se rattache (id de projects.ts). */
+  projectId?: string;
+  /** Charge le texte Markdown à la demande. */
+  load: () => Promise<string>;
+}
+
+export interface SpokenLanguage {
+  id: string;
+  label: string;
+  /** Absent tant que le niveau n'est pas confirmé. */
+  level?: string;
+}
+
 export interface Link {
   label: string;
   url: string;

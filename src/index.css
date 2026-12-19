@@ -29,6 +29,14 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
+/* Ouverture des fenêtres : un fondu court, coupé si l'utilisateur réduit les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: dialog-in 180ms ease-out; }
+  dialog[open]::backdrop { animation: backdrop-in 180ms ease-out; }
+}
+@keyframes dialog-in { from { opacity: 0; transform: translateY(0.75rem) scale(0.985); } }
+@keyframes backdrop-in { from { opacity: 0; } }
+
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem;
   padding: 0.5rem 1.1rem; border: 1px solid var(--color-line); border-radius: 4px; font-weight: 700;

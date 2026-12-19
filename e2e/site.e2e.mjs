@@ -48,6 +48,18 @@ try {
   } else {
     console.log('INFO  E2E_CODE absent : test du code valide ignoré');
   }
+  // Compétences, documents : parcours complet sans téléchargement
+  await page.getByRole('button', { name: 'PKI et certificats X.509', exact: true }).click();
+  check('filtre par compétence', page.url().includes('competence=pki-x509') && (await page.locator('#projets ul > li').count()) === 2);
+  await page.getByRole('button', { name: 'Retirer ce filtre' }).click();
+  const visualiser = page.getByRole('button', { name: 'Visualiser : Cahier des charges' });
+  await visualiser.scrollIntoViewIfNeeded();
+  await visualiser.click();
+  await page.getByRole('dialog', { name: 'Cahier des charges' }).getByRole('heading', { name: 'Objectif' }).waitFor({ timeout: 20000 });
+  check('document Markdown lu dans la page', page.url().includes('doc=cdc'));
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  check('Échap ferme le document et rend le focus', (await page.getByRole('dialog').count()) === 0 && (await visualiser.evaluate((e) => e === document.activeElement)));
   check('aucune erreur dans la console', errors.length === 0, errors.join(' | ').slice(0, 200));
 } finally {
   await browser.close();

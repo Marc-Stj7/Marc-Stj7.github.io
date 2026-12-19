@@ -19,6 +19,10 @@ export const skills: Skill[] = [
   { id: 'linux-scripting', label: 'Scripts d’administration Linux', domain: 'systems', projectIds: ['scripts-sysadmin'] },
   { id: 'docker', label: 'Conteneurisation Docker', domain: 'devops', projectIds: ['orchestrateur-pki'] },
   { id: 'angular', label: 'Angular et TypeScript', domain: 'frontend', projectIds: ['projets-angular'] },
+  { id: 'react-typescript', label: 'React et TypeScript', domain: 'frontend', projectIds: ['theportfolio'] },
+  { id: 'web-security', label: 'Sécurité web : CSP et chiffrement dans le navigateur', domain: 'security', projectIds: ['theportfolio'] },
+  { id: 'ci-cd', label: 'Intégration continue avec GitHub Actions', domain: 'devops', projectIds: ['theportfolio'] },
+  { id: 'docs-as-code', label: 'Documentation d’architecture (CDC, DAF, DAT)', domain: 'method', projectIds: ['theportfolio', 'notes-personnelles'] },
 ];
 
 export const skillsOf = (projectId: string): Skill[] => skills.filter((s) => s.projectIds.includes(projectId));

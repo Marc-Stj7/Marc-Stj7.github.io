@@ -44,18 +44,20 @@ portfolio/
 ├── scripts/                    # encrypt-vault.mjs, vault-core.mjs, vault.test.mjs
 ├── src/
 │   ├── components/
+│   │   ├── documents/          # DocumentsSection.tsx, DocumentViewer.tsx, MarkdownView.tsx
 │   │   ├── lab/                # RdWatchSection.tsx
 │   │   ├── layout/             # Navbar.tsx, Footer.tsx
 │   │   ├── pipeline/           # EngineeringPipeline.tsx
 │   │   ├── profile/            # Hero.tsx, Manifesto.tsx
 │   │   ├── projects/           # ProjectGrid.tsx, ProjectModal.tsx, MermaidDiagram.tsx
+│   │   ├── skills/             # SkillsSection.tsx
 │   │   ├── terminal/           # Terminal.tsx, commands.ts, commands.test.ts
 │   │   ├── ui/                 # Dialog.tsx
 │   │   └── vault/              # UnlockModal.tsx, RecruiterVaultBanner.tsx
-│   ├── context/VaultContext.tsx
-│   ├── data/                   # interviewRex, lab, pipeline, profile, projects, recruiterVault
+│   ├── context/                # VaultContext.tsx, ViewContext.tsx (filtres, fiche et document dans l'URL)
+│   ├── data/                   # documents, interviewRex, languages, lab, pipeline, profile, projects, recruiterVault, skills, tools
 │   ├── types/index.ts
-│   ├── utils/                  # cryptoVault.ts, projectUrl.ts, projectUrl.test.ts
+│   ├── utils/                  # cryptoVault.ts, markdown.ts, projectUrl.ts, scroll.ts (+ tests)
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx

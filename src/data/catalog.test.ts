@@ -1,10 +1,32 @@
 import { describe, expect, it } from 'vitest';
+import { documents } from './documents';
+import { parseMarkdown, headingsOf } from '../utils/markdown';
 import { projects } from './projects';
 import { skills } from './skills';
 import { tools } from './tools';
 
 const toolIds = tools.map((t) => t.id);
 const projectIds = projects.map((p) => p.id);
+
+describe('catalogue : documents', () => {
+  it('a des identifiants et des fichiers uniques', () => {
+    expect(new Set(documents.map((d) => d.id)).size).toBe(documents.length);
+    expect(new Set(documents.map((d) => d.file)).size).toBe(documents.length);
+  });
+  it('ne contient jamais le fichier privé 05-contenu.md', () => {
+    for (const d of documents) expect(d.file).not.toMatch(/05-contenu\.md$/);
+  });
+  it('se rattache à un projet existant', () => {
+    for (const d of documents) if (d.projectId) expect(projectIds, d.id).toContain(d.projectId);
+  });
+  it('se charge, s’analyse et a un sommaire', async () => {
+    for (const d of documents) {
+      const blocks = parseMarkdown(await d.load());
+      expect(blocks.length, d.id).toBeGreaterThan(5);
+      expect(headingsOf(blocks).length, d.id).toBeGreaterThan(1);
+    }
+  });
+});
 
 describe('catalogue : projets, outils et compétences', () => {
   it('déclare chaque outil une seule fois, en minuscules sans espace', () => {

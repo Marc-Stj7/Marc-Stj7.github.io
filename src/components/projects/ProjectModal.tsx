@@ -1,4 +1,8 @@
+import { FileText } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useView } from '../../context/ViewContext';
+import { documentsOf } from '../../data/documents';
+import { scrollToProjects } from '../../utils/scroll';
 import { aiRoleLabels, deliverableLabels, originLabel } from '../../data/projects';
 import { skillsOf } from '../../data/skills';
 import { stackLabels } from '../../data/tools';
@@ -18,6 +22,9 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const { update } = useView();
+  const skillList = skillsOf(project.id);
+  const docs = documentsOf(project.id);
   const proofs = [...project.deliverables.map((d) => deliverableLabels[d]), ...project.securityNotes];
 
   return (
@@ -28,9 +35,14 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
           <dt className="text-mist">Cadre</dt><dd>{originLabel(project) ?? 'À compléter'}</dd>
           <dt className="text-mist">Rôle de l’IA</dt><dd>{project.aiRole ? aiRoleLabels[project.aiRole] : 'À compléter'}</dd>
         </dl>
-        {skillsOf(project.id).length > 0 && (
+        {skillList.length > 0 && (
           <Block title="Compétences démontrées">
-            <ul className="list-disc space-y-1 pl-5">{skillsOf(project.id).map((s) => <li key={s.id}>{s.label}</li>)}</ul>
+            <ul className="flex flex-wrap gap-2">
+              {skillList.map((s) => (
+                <li key={s.id}><button type="button" onClick={() => { update({ skill: s.id, projectId: null }); scrollToProjects(); }} className="min-h-9 rounded border border-line px-3 text-sm transition-colors hover:border-brass">{s.label}</button></li>
+              ))}
+            </ul>
+            <p className="mt-2 text-sm text-mist">Choisir une compétence affiche tous les projets qui la prouvent.</p>
           </Block>
         )}
         <Block title="Problème"><p className="max-w-prose">{project.problem}</p></Block>
@@ -50,6 +62,15 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
         <Block title="Livrables et sécurité">
           {proofs.length ? <ul className="list-disc space-y-1 pl-5">{proofs.map((p) => <li key={p}>{p}</li>)}</ul> : TODO}
         </Block>
+        {docs.length > 0 && (
+          <Block title="Documents">
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {docs.map((d) => (
+                <li key={d.id}><button type="button" onClick={() => update({ docId: d.id })} className="btn w-full justify-start text-left"><FileText aria-hidden="true" size={18} className="mr-2 shrink-0" /><span>Visualiser : {d.title}</span></button></li>
+              ))}
+            </ul>
+          </Block>
+        )}
         {project.repoUrl && <a href={project.repoUrl} className="btn btn-main mt-8">Voir le dépôt</a>}
     </Dialog>
   );

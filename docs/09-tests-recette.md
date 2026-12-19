@@ -12,6 +12,8 @@ Commande unique : `npm test` (`vitest run`, configuration dans [vite.config.ts](
 |---|---|---|
 | [src/components/terminal/commands.test.ts](../src/components/terminal/commands.test.ts) | Unitaire | Sorties sans erreur de `help`, `whoami`, `mindset`, `cypki --help`, `cypki status`, `cypki verify`, `pipeline`, `opsec`, `rex` ; insensibilité à la casse/espaces ; saisie vide ; `clear` ; commande inconnue (`help`) ; mention `Simulation` systématique sur `cypki` ; transmission du code `unlock` sans l'afficher ; option `cypki` inconnue refusée. |
 | [src/utils/projectUrl.test.ts](../src/utils/projectUrl.test.ts) | Unitaire + intégrité des données | Aller-retour `readView`/`writeView` (`?categorie=` et `?projet=`) ; filtrage des valeurs inconnues ; préservation des autres paramètres d'URL ; 8 projets aux `id` uniques ; uniquement des `repoUrl` en `https://`. |
+| [src/utils/markdown.test.ts](../src/utils/markdown.test.ts) | Unitaire | Analyseur Markdown : titres, listes imbriquées, tableaux, code, citations ; aucun HTML brut produit ; seuls https et les documents `.md` voisins sont suivis (`javascript:`, `data:` et `http:` refusés). |
+| [src/data/catalog.test.ts](../src/data/catalog.test.ts) | Intégrité des données | Outils, compétences et documents : identifiants uniques, références valides, compétence sans preuve refusée, `05-contenu.md` jamais exposé, chaque document se charge et s'analyse. |
 | [scripts/vault.test.mjs](../scripts/vault.test.mjs) | Unitaire + compatibilité script/navigateur | Ouverture du coffre avec 2 codes distincts (avec trim) ; refus d'un code faux ou vide ; refus d'un bloc `data` ou `keys` altéré ; sel et IV uniques par chiffrement ; 600 000 itérations PBKDF2 par défaut ; rejet des codes faibles ou dupliqués (`codeProblem`, `sealVault`) ; lecture de `#access=<code>` (`accessCodeFrom`). |
 
 ## 2. Contrôles statiques et build
@@ -56,7 +58,7 @@ Commande unique : `npm test` (`vitest run`, configuration dans [vite.config.ts](
 
 ## 5. Tests manquants à envisager
 
-Déjà couvert par `npm run e2e` ([e2e/site.e2e.mjs](../e2e/site.e2e.mjs), Playwright pilotant Chrome installé) : titre, 360 px sans défilement horizontal, masquage du code `unlock`, code faux refusé, double validation d'un code valide (si `E2E_CODE` est défini dans l'environnement, jamais en argument). Exécuté en CI après le build (Chrome préinstallé sur `ubuntu-24.04`), sans `E2E_CODE` : le test du code valide reste donc local.
+Déjà couvert par `npm run e2e` ([e2e/site.e2e.mjs](../e2e/site.e2e.mjs), Playwright pilotant Chrome installé) : titre, 360 px sans défilement horizontal, filtre par compétence, lecture d'un document Markdown avec retour du focus, masquage du code `unlock`, code faux refusé, double validation d'un code valide (si `E2E_CODE` est défini dans l'environnement, jamais en argument). Exécuté en CI après le build (Chrome préinstallé sur `ubuntu-24.04`), sans `E2E_CODE` : le test du code valide reste donc local.
 
 - Compléter ces tests E2E : parcours clavier, rendu Mermaid sous CSP, flux `#access=`.
 - Audit automatisé d'accessibilité (axe-core ou Lighthouse CI).

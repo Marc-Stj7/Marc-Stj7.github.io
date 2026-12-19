@@ -39,6 +39,13 @@ La numérotation est justifiée : c'est une séquence.
 3. **Réalisation.** Briques critiques écrites à la main ; prototypes assistés par IA, avec audit du code généré.
 4. **Sécurité.** SBOM, analyse des dépendances (SCA), tests d'infrastructure des conteneurs, secrets gérés dans KeePassXC.
 
+## Compétences, langues et documents
+
+- **Compétences** : regroupées par domaine. Chaque compétence est un bouton qui filtre la liste des projets (`?competence=`) et affiche les projets qui la prouvent, ouvrables directement. Une compétence sans projet n'existe pas.
+- **Langues** : liste courte, niveau affiché seulement s'il est confirmé.
+- **Documents** : liste des documents d'ingénierie du site, avec un bouton « Visualiser » qui ouvre le Markdown rendu dans une fenêtre (sommaire, tableaux, diagrammes), sans téléchargement (`?doc=`). Les mêmes boutons apparaissent dans la fiche du projet concerné.
+- Les fiches projet renvoient vers leurs compétences, et les compétences vers leurs projets.
+
 ## Projets
 
 Filtres : Tous, R&D et PKI, Systèmes et CLI, Assisté par IA, Fondations. Le filtre actif figure dans l'URL.

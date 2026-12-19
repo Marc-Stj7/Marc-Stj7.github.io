@@ -12,6 +12,8 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 - Gabarit versionné [docs/05-contenu.example.md](docs/05-contenu.example.md), [CONTRIBUTING.md](CONTRIBUTING.md) et `CHANGELOG.md`.
 
 ### Modifié
+- Lecture des documents dans le site : bouton « Visualiser » (section Documents et fiches projet), analyseur Markdown maison sans HTML brut ni nouvelle dépendance, sommaire, tableaux et diagrammes Mermaid, chargés à la demande (`?doc=`).
+- Sections Compétences (filtre des projets par compétence, `?competence=`) et Langues ; liens dans les deux sens entre fiches et compétences ; nouveau projet « theportfolio » dont les documents existent réellement ; animation d'ouverture des fenêtres (coupée si l'utilisateur réduit les animations).
 - Formats de description : registre d'outils (`src/data/tools.ts`), compétences prouvées par des projets (`src/data/skills.ts`), `Project.stack` en identifiants d'outils, rubrique « Compétences démontrées » dans la fiche, test de cohérence `catalog.test.ts` et guide [docs/12-formats-donnees.md](docs/12-formats-donnees.md).
 - Projets : « Gestion scolaire » classé académique (Java, MySQL, MVC, DAO) ; DiscoveryOfCSS classé personnel ; test contre les titres génériques (3 titres encore à préciser : Projets Angular, Projets PHP, Scripts SysAdmin).
 - CI : les tests navigateur (`e2e/site.e2e.mjs`) s'exécutent après le build, avec le Chrome préinstallé de `ubuntu-24.04`.

@@ -63,6 +63,25 @@ flowchart LR
 
 `domain` : `backend`, `security`, `devops`, `systems`, `frontend`, `method`. `projectIds` ne peut pas être vide.
 
+## Modèle : document consultable (`src/data/documents.ts`)
+
+Un document Markdown de `docs/` devient lisible dans le site (bouton « Visualiser », sans téléchargement).
+
+```ts
+{ id: 'cdc', file: '01-cdc.md', kind: 'cdc', title: 'Cahier des charges',
+  summary: 'Ce que le document contient, en une phrase.', projectId: 'theportfolio' }
+```
+
+Il faut aussi ajouter le fichier à la **liste explicite** `import.meta.glob([...])` du même fichier. Elle est volontairement sans motif `*.md` : un motif embarquerait `docs/05-contenu.md` (réponses d'entretien), et le test refuse ce fichier. `projectId` rattache le document à la fiche d'un projet, où il apparaît sous « Documents ». `kind` : `cdc`, `daf`, `dat`, `wireframes`, `security`, `tests`, `data`.
+
+Le lecteur rend titres, listes, tableaux, code, citations et diagrammes Mermaid. Il ne suit que les liens `https://` et les liens vers les autres documents consultables ; tout le reste (chemins, `javascript:`) s'affiche comme du texte.
+
+## Modèle : langue (`src/data/languages.ts`)
+
+```ts
+{ id: 'fr', label: 'Français', level: 'optionnel : seulement si confirmé' }
+```
+
 ## Procédures courantes
 
 | Je veux… | Je fais… |
@@ -71,6 +90,8 @@ flowchart LR
 | Ajouter un outil | Une ligne dans `tools.ts`, puis le citer dans `stack`. |
 | Ajouter une compétence | Une ligne dans `skills.ts` avec les projets qui la prouvent. |
 | Classer un projet (cadre, semestre) | Ajouter `origin` et `semester` à sa fiche. Le filtre « cadre » s'affiche dès le premier projet classé. |
+| Rendre un document lisible | Ajouter son fichier à la liste `import.meta.glob` et une entrée dans `documents.ts` (voir ci-dessus). |
+| Ajouter une langue | Une ligne dans `languages.ts`, avec le niveau seulement s'il est confirmé. |
 | Renommer un outil affiché | Changer son `label` : toutes les fiches suivent. |
 | Supprimer un projet | Le retirer de `projects.ts` ; retirer son id des `projectIds` de `skills.ts` (le test l'exige). |
 
