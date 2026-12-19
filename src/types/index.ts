@@ -1,4 +1,6 @@
 export type ProjectCategory = 'pki-security' | 'sys-terminal' | 'ai-augmented' | 'foundations';
+/** Cadre du projet : cours, projet de diplôme ou initiative personnelle. */
+export type ProjectOrigin = 'academic' | 'diploma' | 'personal';
 export type AiRole = 'manual' | 'ai-assisted';
 export type Deliverable = 'cdc' | 'daf' | 'dat' | 'data-model' | 'sbom' | 'sca' | 'infra-tests';
 
@@ -13,6 +15,10 @@ export interface Project {
   subtitle: string;
   category: ProjectCategory;
   isFlagship: boolean;
+  /** Absent tant que le cadre du projet n'est pas confirmé. */
+  origin?: ProjectOrigin;
+  /** Semestre, par exemple « S5 ». Uniquement pour un projet académique ou de diplôme, et seulement s'il est confirmé. */
+  semester?: string;
   /** Absent tant que la part de l'IA n'est pas confirmée. */
   aiRole?: AiRole;
   stack: string[];

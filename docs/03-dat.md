@@ -73,6 +73,7 @@ portfolio/
 
 ```typescript
 export type ProjectCategory = 'pki-security' | 'sys-terminal' | 'ai-augmented' | 'foundations';
+export type ProjectOrigin = 'academic' | 'diploma' | 'personal';
 export type AiRole = 'manual' | 'ai-assisted';
 export type Deliverable = 'cdc' | 'daf' | 'dat' | 'data-model' | 'sbom' | 'sca' | 'infra-tests';
 
@@ -82,6 +83,8 @@ export interface Project {
   subtitle: string;
   category: ProjectCategory;
   isFlagship: boolean;
+  origin?: ProjectOrigin;      // absent tant que le cadre n'est pas confirmé
+  semester?: string;           // ex. « S5 », seulement si confirmé
   aiRole?: AiRole;             // absent tant que non confirmé
   stack: string[];
   problem: string;

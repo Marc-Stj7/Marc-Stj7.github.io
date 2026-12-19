@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { aiRoleLabels, deliverableLabels } from '../../data/projects';
+import { aiRoleLabels, deliverableLabels, originLabel } from '../../data/projects';
 import type { Project } from '../../types';
 import { Dialog } from '../ui/Dialog';
 import { MermaidDiagram } from './MermaidDiagram';
@@ -23,6 +23,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
         <p className="mt-2 text-lg">{project.subtitle}</p>
         <dl className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
           <dt className="text-mist">Technologies</dt><dd>{project.stack.join(', ')}</dd>
+          <dt className="text-mist">Cadre</dt><dd>{originLabel(project) ?? 'À compléter'}</dd>
           <dt className="text-mist">Rôle de l’IA</dt><dd>{project.aiRole ? aiRoleLabels[project.aiRole] : 'À compléter'}</dd>
         </dl>
         <Block title="Problème"><p className="max-w-prose">{project.problem}</p></Block>

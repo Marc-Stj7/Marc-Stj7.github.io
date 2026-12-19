@@ -1,4 +1,4 @@
-import type { AiRole, Deliverable, Project, ProjectCategory } from '../types';
+import type { AiRole, Deliverable, Project, ProjectCategory, ProjectOrigin } from '../types';
 
 export const categories: { id: ProjectCategory; label: string }[] = [
   { id: 'pki-security', label: 'R&D et PKI' },
@@ -6,6 +6,19 @@ export const categories: { id: ProjectCategory; label: string }[] = [
   { id: 'ai-augmented', label: 'Assisté par IA' },
   { id: 'foundations', label: 'Fondations' },
 ];
+
+export const origins: { id: ProjectOrigin; label: string; badge: string }[] = [
+  { id: 'academic', label: 'Académiques', badge: 'Projet académique' },
+  { id: 'diploma', label: 'De diplôme', badge: 'Projet de diplôme' },
+  { id: 'personal', label: 'Personnels', badge: 'Projet personnel' },
+];
+
+/** « Projet académique, S5 », ou null tant que le cadre n'est pas confirmé. */
+export function originLabel(p: Pick<Project, 'origin' | 'semester'>): string | null {
+  const origin = origins.find((o) => o.id === p.origin);
+  if (!origin) return null;
+  return p.semester ? `${origin.badge}, ${p.semester}` : origin.badge;
+}
 
 export const aiRoleLabels: Record<AiRole, string> = {
   manual: 'Écrit à la main',

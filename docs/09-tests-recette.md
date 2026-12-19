@@ -56,7 +56,7 @@ Commande unique : `npm test` (`vitest run`, configuration dans [vite.config.ts](
 
 ## 5. Tests manquants à envisager
 
-Déjà couvert par `npm run e2e` ([e2e/site.e2e.mjs](../e2e/site.e2e.mjs), Playwright pilotant Chrome installé) : titre, 360 px sans défilement horizontal, masquage du code `unlock`, code faux refusé, double validation d'un code valide (si `E2E_CODE` est défini dans l'environnement, jamais en argument). Non exécuté en CI à ce stade.
+Déjà couvert par `npm run e2e` ([e2e/site.e2e.mjs](../e2e/site.e2e.mjs), Playwright pilotant Chrome installé) : titre, 360 px sans défilement horizontal, masquage du code `unlock`, code faux refusé, double validation d'un code valide (si `E2E_CODE` est défini dans l'environnement, jamais en argument). Exécuté en CI après le build (Chrome préinstallé sur `ubuntu-24.04`), sans `E2E_CODE` : le test du code valide reste donc local.
 
 - Compléter ces tests E2E : parcours clavier, rendu Mermaid sous CSP, flux `#access=`.
 - Audit automatisé d'accessibilité (axe-core ou Lighthouse CI).

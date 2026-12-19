@@ -22,9 +22,9 @@ Piliers :
 
 ## Projets
 
-| Projet | Catégorie (`pki-security`, `sys-terminal`, `ai-augmented`, `foundations`) | Rôle de l'IA (`manual` / `ai-assisted` / non confirmé) | Dépôt public (`https://` ou absent) | Livrables existants et montrables |
-|---|---|---|---|---|
-| `À compléter` | `À compléter` | `À compléter` | `À compléter` | `À compléter` |
+| Projet | Catégorie (`pki-security`, `sys-terminal`, `ai-augmented`, `foundations`) | Cadre (`academic`, `diploma`, `personal`) et semestre (ex. `S5`) | Rôle de l'IA (`manual` / `ai-assisted` / non confirmé) | Dépôt public (`https://` ou absent) | Livrables existants et montrables |
+|---|---|---|---|---|---|
+| `À compléter` | `À compléter` | `À compléter` | `À compléter` | `À compléter` | `À compléter` |
 
 ## Informations à vérifier avant publication
 

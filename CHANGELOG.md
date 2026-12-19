@@ -12,6 +12,8 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 - Gabarit versionné [docs/05-contenu.example.md](docs/05-contenu.example.md), [CONTRIBUTING.md](CONTRIBUTING.md) et `CHANGELOG.md`.
 
 ### Modifié
+- CI : les tests navigateur (`e2e/site.e2e.mjs`) s'exécutent après le build, avec le Chrome préinstallé de `ubuntu-24.04`.
+- Projets : champs `origin` (académique, de diplôme, personnel) et `semester`, badge sur les fiches, ligne « Cadre » dans la modale et filtre `?type=`. Le filtre n'apparaît qu'une fois au moins un projet classé ; aucun projet n'est classé tant que le cadre n'est pas confirmé.
 - Profil : mention « Recherche un stage de fin d'études » et du diplôme « BTS Cybersécurité (Sénégal) » (accueil, `whoami`, description de la page).
 - Accueil : titre « Étudiant en Software et DevSecOps Engineering » placé au-dessus de la description et du terminal (pleine largeur).
 - Tests navigateur versionnés (`e2e/site.e2e.mjs`, commande `npm run e2e`) avec la dépendance de développement `playwright`.
