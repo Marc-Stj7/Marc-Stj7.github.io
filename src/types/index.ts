@@ -1,0 +1,73 @@
+export type ProjectCategory = 'pki-security' | 'sys-terminal' | 'ai-augmented' | 'foundations';
+export type AiRole = 'manual' | 'ai-assisted';
+export type Deliverable = 'cdc' | 'daf' | 'dat' | 'data-model' | 'sbom' | 'sca' | 'infra-tests';
+
+export interface Link {
+  label: string;
+  url: string;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: ProjectCategory;
+  isFlagship: boolean;
+  /** Absent tant que la part de l'IA n'est pas confirmée. */
+  aiRole?: AiRole;
+  stack: string[];
+  problem: string;
+  decisions: { choice: string; reason: string }[];
+  mermaidDiagram?: string;
+  codeSnippet?: { language: string; filename: string; code: string };
+  /** Uniquement les livrables qui existent et peuvent être montrés. */
+  deliverables: Deliverable[];
+  securityNotes: string[];
+  /** Absent si le dépôt n'est pas public. */
+  repoUrl?: string;
+}
+
+export interface EngineerProfile {
+  role: string;
+  domains: string[];
+  location: string;
+  motto: string;
+  aiApproach: string;
+  openness: string;
+  corePillars: string[];
+  links: Link[];
+}
+
+export interface InterviewRex {
+  id: string;
+  targetRole: string;
+  keyTopics: string[];
+  selfAnalysis: string;
+  actionTaken: string;
+}
+
+/** Valeurs binaires en Base64. Voir docs/06-securite.md. */
+export interface EncryptedBlob {
+  iv: string;
+  ciphertext: string;
+}
+
+export interface WrappedKey extends EncryptedBlob {
+  salt: string;
+}
+
+export interface EncryptedVaultPayload {
+  version: 1;
+  iterations: number;
+  /** Données recruteur, chiffrées par la clé de données. */
+  data: EncryptedBlob;
+  /** Clé de données, chiffrée une fois par code recruteur. */
+  keys: WrappedKey[];
+}
+
+export interface RecruiterData {
+  phone: string;
+  email: string;
+  availability: string;
+  links: Link[];
+}

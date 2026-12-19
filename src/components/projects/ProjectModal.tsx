@@ -1,0 +1,48 @@
+import type { ReactNode } from 'react';
+import { aiRoleLabels, deliverableLabels } from '../../data/projects';
+import type { Project } from '../../types';
+import { Dialog } from '../ui/Dialog';
+import { MermaidDiagram } from './MermaidDiagram';
+
+const TODO = <p className="text-mist">À compléter</p>;
+
+function Block({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-7">
+      <h3 className="mb-2 text-lg">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+export function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const proofs = [...project.deliverables.map((d) => deliverableLabels[d]), ...project.securityNotes];
+
+  return (
+    <Dialog title={project.title} closeLabel="Fermer la fiche" onClose={onClose}>
+        <p className="mt-2 text-lg">{project.subtitle}</p>
+        <dl className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
+          <dt className="text-mist">Technologies</dt><dd>{project.stack.join(', ')}</dd>
+          <dt className="text-mist">Rôle de l’IA</dt><dd>{project.aiRole ? aiRoleLabels[project.aiRole] : 'À compléter'}</dd>
+        </dl>
+        <Block title="Problème"><p className="max-w-prose">{project.problem}</p></Block>
+        <Block title="Architecture">
+          {project.mermaidDiagram ? <MermaidDiagram source={project.mermaidDiagram} label={`Architecture : ${project.title}`} /> : TODO}
+        </Block>
+        <Block title="Décisions techniques">
+          {project.decisions.length ? (
+            <dl className="space-y-3">{project.decisions.map((d) => <div key={d.choice}><dt className="font-bold">{d.choice}</dt><dd>{d.reason}</dd></div>)}</dl>
+          ) : TODO}
+        </Block>
+        {project.codeSnippet && (
+          <Block title={project.codeSnippet.filename}>
+            <pre tabIndex={0} aria-label={`Extrait de ${project.codeSnippet.filename}`} className="overflow-x-auto rounded bg-deep p-4 font-mono text-sm"><code>{project.codeSnippet.code}</code></pre>
+          </Block>
+        )}
+        <Block title="Livrables et sécurité">
+          {proofs.length ? <ul className="list-disc space-y-1 pl-5">{proofs.map((p) => <li key={p}>{p}</li>)}</ul> : TODO}
+        </Block>
+        {project.repoUrl && <a href={project.repoUrl} className="btn btn-main mt-8">Voir le dépôt</a>}
+    </Dialog>
+  );
+}

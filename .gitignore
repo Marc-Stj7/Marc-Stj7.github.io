@@ -1,0 +1,28 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+.playwright-mcp/
+
+# Secrets : voir docs/06-securite.md
+.env
+.env.*
+!.env.example
+*.kdbx
+*.pem
+*.key
+*.p12
+*.pfx
+vault.json
+recruiter-tokens*
+
+# Conversation brute, remplacee par docs/
+docsformyportfolio.md
+myportfolio.md
+
+# Brouillon de travail, conservé en local (réponses d'entretien, informations manquantes)
+docs/05-contenu.md
+portfolio.zip
+
+.claude/settings.local.json
