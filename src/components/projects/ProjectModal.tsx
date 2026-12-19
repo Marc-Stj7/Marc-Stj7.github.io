@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { aiRoleLabels, deliverableLabels, originLabel } from '../../data/projects';
+import { skillsOf } from '../../data/skills';
+import { stackLabels } from '../../data/tools';
 import type { Project } from '../../types';
 import { Dialog } from '../ui/Dialog';
 import { MermaidDiagram } from './MermaidDiagram';
@@ -22,10 +24,15 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
     <Dialog title={project.title} closeLabel="Fermer la fiche" onClose={onClose}>
         <p className="mt-2 text-lg">{project.subtitle}</p>
         <dl className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
-          <dt className="text-mist">Technologies</dt><dd>{project.stack.join(', ')}</dd>
+          <dt className="text-mist">Technologies</dt><dd>{stackLabels(project.stack)}</dd>
           <dt className="text-mist">Cadre</dt><dd>{originLabel(project) ?? 'À compléter'}</dd>
           <dt className="text-mist">Rôle de l’IA</dt><dd>{project.aiRole ? aiRoleLabels[project.aiRole] : 'À compléter'}</dd>
         </dl>
+        {skillsOf(project.id).length > 0 && (
+          <Block title="Compétences démontrées">
+            <ul className="list-disc space-y-1 pl-5">{skillsOf(project.id).map((s) => <li key={s.id}>{s.label}</li>)}</ul>
+          </Block>
+        )}
         <Block title="Problème"><p className="max-w-prose">{project.problem}</p></Block>
         <Block title="Architecture">
           {project.mermaidDiagram ? <MermaidDiagram source={project.mermaidDiagram} label={`Architecture : ${project.title}`} /> : TODO}

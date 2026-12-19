@@ -74,6 +74,8 @@ portfolio/
 ```typescript
 export type ProjectCategory = 'pki-security' | 'sys-terminal' | 'ai-augmented' | 'foundations';
 export type ProjectOrigin = 'academic' | 'diploma' | 'personal';
+export type ToolKind = 'language' | 'framework' | 'database' | 'security' | 'infra' | 'ai' | 'concept';
+export type SkillDomain = 'backend' | 'security' | 'devops' | 'systems' | 'frontend' | 'method';
 export type AiRole = 'manual' | 'ai-assisted';
 export type Deliverable = 'cdc' | 'daf' | 'dat' | 'data-model' | 'sbom' | 'sca' | 'infra-tests';
 
@@ -95,6 +97,14 @@ export interface Project {
   securityNotes: string[];
   repoUrl?: string;            // absent si le dépôt n'est pas public
 }
+
+/** Un outil est déclaré une fois (tools.ts) ; Project.stack le cite par id. */
+export interface Tool { id: string; label: string; kind: ToolKind; description?: string }
+
+/** Une compétence exige au moins un projet qui la prouve. */
+export interface Skill { id: string; label: string; domain: SkillDomain; projectIds: string[] }
+
+// Détail et modèles à copier : 12-formats-donnees.md
 
 export interface EngineerProfile {
   role: string;

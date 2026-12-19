@@ -4,6 +4,29 @@ export type ProjectOrigin = 'academic' | 'diploma' | 'personal';
 export type AiRole = 'manual' | 'ai-assisted';
 export type Deliverable = 'cdc' | 'daf' | 'dat' | 'data-model' | 'sbom' | 'sca' | 'infra-tests';
 
+export type ToolKind = 'language' | 'framework' | 'database' | 'security' | 'infra' | 'ai' | 'concept';
+export type SkillDomain = 'backend' | 'security' | 'devops' | 'systems' | 'frontend' | 'method';
+
+/** Une technologie ou un outil, déclaré une seule fois dans src/data/tools.ts. */
+export interface Tool {
+  /** Identifiant stable en minuscules (`spring-boot`), repris dans `Project.stack`. */
+  id: string;
+  /** Nom affiché. */
+  label: string;
+  kind: ToolKind;
+  /** Une phrase, uniquement si elle est confirmée. */
+  description?: string;
+}
+
+/** Une compétence, valable seulement si au moins un projet la prouve. */
+export interface Skill {
+  id: string;
+  label: string;
+  domain: SkillDomain;
+  /** Projets qui la démontrent (non vide). Pas de niveau chiffré sans preuve. */
+  projectIds: string[];
+}
+
 export interface Link {
   label: string;
   url: string;
@@ -21,6 +44,7 @@ export interface Project {
   semester?: string;
   /** Absent tant que la part de l'IA n'est pas confirmée. */
   aiRole?: AiRole;
+  /** Identifiants d'outils de src/data/tools.ts. */
   stack: string[];
   problem: string;
   decisions: { choice: string; reason: string }[];

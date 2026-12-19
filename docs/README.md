@@ -17,6 +17,7 @@ Ce dossier est la source de vérité du projet. Il remplace les documents de tra
 | [09-tests-recette.md](09-tests-recette.md) | Comment vérifier le site, le coffre et les exigences E1–E8 ? |
 | [10-deploiement.md](10-deploiement.md) | Comment déployer, contrôler, sauvegarder et revenir en arrière ? |
 | [11-cicd.md](11-cicd.md) | Comment fonctionne le pipeline GitHub Actions et que reste-t-il à automatiser ? |
+| [12-formats-donnees.md](12-formats-donnees.md) | Comment décrire un projet, un outil ou une compétence, et vérifier la cohérence ? |
 | [adr/README.md](adr/README.md) | Pourquoi ces choix structurants d'architecture ont-ils été pris ? |
 | [05-contenu.example.md](05-contenu.example.md) | Quel gabarit utiliser pour recréer `05-contenu.md` en local ? |
 

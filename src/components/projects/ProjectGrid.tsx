@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { categories, originLabel, origins, projects } from '../../data/projects';
+import { stackLabels } from '../../data/tools';
 import { readView, writeView, type ProjectView } from '../../utils/projectUrl';
 import { ProjectModal } from './ProjectModal';
 
@@ -52,7 +53,7 @@ export function ProjectGrid() {
                 <span className="text-2xl font-bold sm:text-3xl">{p.title}</span>
                 <span className="mt-3 text-lg">{p.subtitle}</span>
                 {originLabel(p) && <span className="mt-2 text-brass">{originLabel(p)}</span>}
-                <span className="mt-6 text-mist">{p.stack.join(', ')}</span>
+                <span className="mt-6 text-mist">{stackLabels(p.stack)}</span>
               </button>
             </li>
           ))}
@@ -65,7 +66,7 @@ export function ProjectGrid() {
               <button type="button" onClick={() => update({ projectId: p.id })} className="grid w-full gap-x-6 py-4 text-left hover:bg-deep md:grid-cols-[18rem_1fr_auto] md:px-3">
                 <span><span className="text-lg font-bold">{p.title}</span>{originLabel(p) && <span className="block text-brass">{originLabel(p)}</span>}</span>
                 <span>{p.subtitle}</span>
-                <span className="text-mist">{p.stack.join(', ')}</span>
+                <span className="text-mist">{stackLabels(p.stack)}</span>
               </button>
             </li>
           ))}

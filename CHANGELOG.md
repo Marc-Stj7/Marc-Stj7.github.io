@@ -12,6 +12,7 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 - Gabarit versionné [docs/05-contenu.example.md](docs/05-contenu.example.md), [CONTRIBUTING.md](CONTRIBUTING.md) et `CHANGELOG.md`.
 
 ### Modifié
+- Formats de description : registre d'outils (`src/data/tools.ts`), compétences prouvées par des projets (`src/data/skills.ts`), `Project.stack` en identifiants d'outils, rubrique « Compétences démontrées » dans la fiche, test de cohérence `catalog.test.ts` et guide [docs/12-formats-donnees.md](docs/12-formats-donnees.md).
 - Projets : « Gestion scolaire » classé académique (Java, MySQL, MVC, DAO) ; DiscoveryOfCSS classé personnel ; test contre les titres génériques (3 titres encore à préciser : Projets Angular, Projets PHP, Scripts SysAdmin).
 - CI : les tests navigateur (`e2e/site.e2e.mjs`) s'exécutent après le build, avec le Chrome préinstallé de `ubuntu-24.04`.
 - Projets : champs `origin` (académique, de diplôme, personnel) et `semester`, badge sur les fiches, ligne « Cadre » dans la modale et filtre `?type=`. Le filtre n'apparaît qu'une fois au moins un projet classé ; aucun projet n'est classé tant que le cadre n'est pas confirmé.
