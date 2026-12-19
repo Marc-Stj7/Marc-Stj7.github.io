@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { absenceLabels, documents, documentsStatus } from './documents';
 import { interests } from './interests';
 import { parseMarkdown, headingsOf } from '../utils/markdown';
-import { projects } from './projects';
+import { datesLabel, formatMonth, MONTH, projects } from './projects';
 import { skills } from './skills';
 import { tools } from './tools';
 
@@ -43,6 +43,24 @@ describe('catalogue : documents', () => {
       expect(blocks.length, d.id).toBeGreaterThan(5);
       expect(headingsOf(blocks).length, d.id).toBeGreaterThan(1);
     }
+  });
+});
+
+describe('catalogue : dates des projets', () => {
+  it('n’a que des dates valides (AAAA-MM) dans l’ordre début, MVP, fin', () => {
+    for (const p of projects) {
+      const { start, mvpEnd, end } = p.dates ?? {};
+      const given = [start, mvpEnd, end].filter((d): d is string => d !== undefined);
+      for (const d of given) expect(d, `${p.id} : date « ${d} »`).toMatch(MONTH);
+      expect([...given].sort(), `${p.id} : dates dans le désordre`).toEqual(given);
+    }
+  });
+  it('met les dates en forme en français', () => {
+    expect(formatMonth('2025-06')).toBe('juin 2025');
+    expect(datesLabel({ start: '2025-03', mvpEnd: '2025-06' })).toBe('Début mars 2025, fin du MVP juin 2025');
+    expect(datesLabel({ end: '2026-01' })).toBe('fin janvier 2026');
+    expect(datesLabel(undefined)).toBeNull();
+    expect(datesLabel({})).toBeNull();
   });
 });
 

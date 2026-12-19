@@ -64,6 +64,14 @@ export interface Link {
   url: string;
 }
 
+/** Dates au mois près, au format `AAAA-MM`. Chaque date n'est renseignée que si elle est confirmée. */
+export interface ProjectDates {
+  start?: string;
+  /** Fin du MVP : date à laquelle une première version utilisable était terminée. */
+  mvpEnd?: string;
+  end?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -74,6 +82,8 @@ export interface Project {
   origin?: ProjectOrigin;
   /** Semestre, par exemple « S5 ». Uniquement pour un projet académique ou de diplôme, et seulement s'il est confirmé. */
   semester?: string;
+  /** Absent tant qu'aucune date n'est confirmée. */
+  dates?: ProjectDates;
   /** Absent tant que la part de l'IA n'est pas confirmée. */
   aiRole?: AiRole;
   /** Identifiants d'outils de src/data/tools.ts. */

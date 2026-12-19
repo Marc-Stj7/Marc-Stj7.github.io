@@ -34,6 +34,7 @@ flowchart LR
   category: 'pki-security',          // pki-security | sys-terminal | ai-augmented | foundations
   isFlagship: false,                 // true : carte en tête de liste
   origin: 'academic',                // optionnel : academic | diploma | personal (seulement si confirmé)
+  dates: { start: '2025-03', mvpEnd: '2025-06', end: '2025-09' }, // optionnel, AAAA-MM, chaque date seulement si confirmée
   semester: 'S5',                    // optionnel : seulement avec academic ou diploma, si confirmé
   aiRole: 'manual',                  // optionnel : manual | ai-assisted (seulement si confirmé)
   stack: ['java', 'mysql'],          // ids déclarés dans tools.ts
@@ -103,6 +104,7 @@ Les livrables déjà listés dans `deliverables` s'affichent à la suite de la r
 | Ajouter un projet | Copier le modèle dans `projects.ts` ; déclarer d'abord dans `tools.ts` les outils nouveaux ; lancer `npm test`. |
 | Ajouter un outil | Une ligne dans `tools.ts`, puis le citer dans `stack`. |
 | Ajouter une compétence | Une ligne dans `skills.ts` avec les projets qui la prouvent. |
+| Dater un projet | Ajouter `dates: { start, mvpEnd, end }` au format `AAAA-MM`, seulement celles qui sont confirmées. `mvpEnd` est la fin du MVP. Le test exige des dates valides, dans l'ordre. |
 | Classer un projet (cadre, semestre) | Ajouter `origin` et `semester` à sa fiche. Le filtre « cadre » s'affiche dès le premier projet classé. |
 | Rendre un document lisible | Ajouter son fichier à la liste `import.meta.glob` et une entrée dans `documents.ts` (voir ci-dessus). |
 | Ajouter une langue | Une ligne dans `languages.ts`, avec le niveau seulement s'il est confirmé. |

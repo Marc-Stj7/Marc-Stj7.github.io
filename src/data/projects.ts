@@ -1,4 +1,4 @@
-import type { AiRole, Deliverable, Project, ProjectCategory, ProjectOrigin } from '../types';
+import type { AiRole, Deliverable, Project, ProjectCategory, ProjectDates, ProjectOrigin } from '../types';
 
 export const categories: { id: ProjectCategory; label: string }[] = [
   { id: 'pki-security', label: 'R&D et PKI' },
@@ -18,6 +18,25 @@ export function originLabel(p: Pick<Project, 'origin' | 'semester'>): string | n
   const origin = origins.find((o) => o.id === p.origin);
   if (!origin) return null;
   return p.semester ? `${origin.badge}, ${p.semester}` : origin.badge;
+}
+
+export const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+/** « 2025-06 » devient « juin 2025 ». */
+export function formatMonth(month: string): string {
+  const [year, m] = month.split('-').map(Number);
+  return new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year ?? 0, (m ?? 1) - 1, 1)));
+}
+
+/** « Début mars 2025, fin du MVP juin 2025 », ou null tant qu'aucune date n'est confirmée. */
+export function datesLabel(dates: ProjectDates | undefined): string | null {
+  if (!dates) return null;
+  const parts = [
+    dates.start && `Début ${formatMonth(dates.start)}`,
+    dates.mvpEnd && `fin du MVP ${formatMonth(dates.mvpEnd)}`,
+    dates.end && `fin ${formatMonth(dates.end)}`,
+  ].filter((p): p is string => Boolean(p));
+  return parts.length ? parts.join(', ') : null;
 }
 
 export const aiRoleLabels: Record<AiRole, string> = {
