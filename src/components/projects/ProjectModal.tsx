@@ -5,6 +5,7 @@ import { documentsStatus } from '../../data/documents';
 import { illustrations } from '../../data/illustrations';
 import { scrollToProjects } from '../../utils/scroll';
 import { aiRoleLabels, datesLabel, deliverableLabels, originLabel, statusLabels } from '../../data/projects';
+import { screenshotsOf } from '../../data/screenshots';
 import { skillsOf } from '../../data/skills';
 import { stackLabels } from '../../data/tools';
 import type { Project } from '../../types';
@@ -26,6 +27,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
   const { update } = useView();
   const skillList = skillsOf(project.id);
   const { docs, reason } = documentsStatus(project);
+  const captures = screenshotsOf(project.id);
   const proofs = [...project.deliverables.map((d) => deliverableLabels[d]), ...project.securityNotes];
 
   return (
@@ -47,6 +49,23 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
               ))}
             </ul>
             <p className="mt-2 text-sm text-mist">Choisir une compétence affiche tous les projets qui la prouvent.</p>
+          </Block>
+        )}
+        {captures.length > 0 && (
+          <Block title="Captures">
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {captures.map((c) => (
+                <li key={c.file}>
+                  <figure>
+                    <a href={c.src} target="_blank" rel="noopener" aria-label={`Ouvrir en grand : ${c.caption}`} className="relative block overflow-hidden rounded border border-line transition-colors hover:border-brass">
+                      <img src={c.src} alt={c.alt} width={c.width} height={c.height} loading="lazy" decoding="async" className="h-auto w-full" />
+                      {c.placeholder && <span className="absolute right-2 top-2 rounded bg-brass px-2 py-0.5 text-xs font-bold text-deep">Image de test</span>}
+                    </a>
+                    <figcaption className="mt-2 text-sm text-mist">{c.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
           </Block>
         )}
         <Block title="Problème"><p className="max-w-prose">{project.problem}</p></Block>

@@ -108,6 +108,22 @@ export interface Project {
   documentsAbsence?: DocumentsAbsence;
 }
 
+/** Capture d'écran d'une fiche projet. Fichier : public/captures/<projectId>/<file>. Règles : scripts/captures-core.mjs. */
+export interface ProjectScreenshot {
+  projectId: string;
+  file: string;
+  /** Décrit ce que l'image montre, pour les lecteurs d'écran. */
+  alt: string;
+  /** Dit ce que l'image prouve. */
+  caption: string;
+  width: number;
+  height: number;
+  /** Image de test : affichée avec une étiquette, refusée par `npm run captures:check -- --strict`. */
+  placeholder?: boolean;
+  /** Vraie capture relue : sans clé, jeton, mot de passe, adresse IP ni e-mail réels. */
+  reviewed?: boolean;
+}
+
 export interface EngineerProfile {
   name: string;
   status: string;

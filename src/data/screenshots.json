@@ -1,0 +1,41 @@
+{
+  "_regles": "Voir docs/12-formats-donnees.md, « Captures d'écran ». Contrôle : npm run captures:check (avec -- --strict avant la mise en ligne).",
+  "captures": [
+    {
+      "projectId": "cypki",
+      "file": "terminal-aide.png",
+      "alt": "Terminal fictif affichant l'aide d'un outil en ligne de commande puis la vérification d'une chaîne valide.",
+      "caption": "Exemple de rendu d'une capture de terminal (image de test).",
+      "width": 1280,
+      "height": 720,
+      "placeholder": true
+    },
+    {
+      "projectId": "cypki",
+      "file": "schema-chaine.png",
+      "alt": "Schéma fictif de trois certificats reliés : racine, intermédiaire et feuille validée.",
+      "caption": "Exemple de schéma de chaîne de confiance (image de test).",
+      "width": 1280,
+      "height": 720,
+      "placeholder": true
+    },
+    {
+      "projectId": "quizy",
+      "file": "tableau-de-bord.png",
+      "alt": "Tableau de bord fictif avec trois compteurs et une courbe de progression des scores.",
+      "caption": "Exemple de tableau de bord applicatif (image de test).",
+      "width": 1280,
+      "height": 720,
+      "placeholder": true
+    },
+    {
+      "projectId": "labo-soc-wazuh",
+      "file": "console-supervision.png",
+      "alt": "Console de supervision fictive avec alertes par niveau, événements récents et trois agents.",
+      "caption": "Exemple de console de supervision de sécurité (image de test).",
+      "width": 1280,
+      "height": 720,
+      "placeholder": true
+    }
+  ]
+}

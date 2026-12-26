@@ -100,6 +100,38 @@ Les livrables déjà listés dans `deliverables` s'affichent à la suite de la r
 { id: 'fr', label: 'Français', level: 'optionnel : seulement si confirmé' }
 ```
 
+## Captures d'écran (`src/data/screenshots.json`)
+
+Les captures illustrent une fiche projet (bloc « Captures »). Elles sont **hors du catalogue** `catalog.v1.json` : la version statique et la version complète les lisent de la même façon, et l'API n'en sait rien.
+
+**Où** : le fichier va dans `public/captures/<id-du-projet>/<nom>.<ext>` et se déclare dans `src/data/screenshots.json` :
+
+```json
+{ "projectId": "cypki", "file": "terminal-aide.png", "alt": "Ce que l'image montre.", "caption": "Ce qu'elle prouve.", "width": 1280, "height": 720, "reviewed": true }
+```
+
+**Règles** (définies dans `scripts/captures-core.mjs`, contrôlées par `npm run captures:check`, par `npm test` et par la CI) :
+
+| Règle | Valeur | Pourquoi |
+|---|---|---|
+| Formats | PNG, WebP, JPEG. Refusés : SVG, GIF, BMP, PDF, autres | Un SVG peut embarquer un script ; un GIF est lourd et animé |
+| Type réel | Lu dans les octets du fichier, pas dans l'extension | Un GIF renommé en `.png` est refusé |
+| Poids | 500 Ko par fichier, 2 Mo par projet | Page rapide, y compris sur mobile |
+| Nombre | 6 captures par projet au plus | Une fiche reste lisible |
+| Largeur / hauteur | 960 à 2 560 px / 540 à 1 600 px | Lisible en grand, pas démesurée |
+| Proportions | de 1,2:1 à 2,4:1 | Évite les bandeaux et les carrés |
+| Dimensions déclarées | `width` et `height` égales à celles du fichier | Réserve la place : pas de saut de mise en page |
+| Nom | minuscules, chiffres, tirets (`tableau-de-bord.png`) | Adresses sûres et lisibles |
+| Texte alternatif `alt` | 20 à 200 caractères : ce que l'image **montre** | Accessibilité (lecteurs d'écran) |
+| Légende `caption` | 10 à 160 caractères : ce que l'image **prouve**, différente de `alt` | Sens pour le recruteur |
+| EXIF | Interdit (date, appareil, position) | Vie privée |
+| `reviewed: true` | Obligatoire pour une vraie capture | Relue : aucune clé, jeton, mot de passe, IP ni e-mail réels |
+| Fichier orphelin | Interdit : tout fichier de `public/captures/` est déclaré | Pas de fichier publié par oubli |
+
+**Images de test** : `"placeholder": true` (sans `reviewed`). Elles s'affichent avec l'étiquette « Image de test » et ne donnent qu'un avertissement. **Avant la mise en ligne**, lancer `npm run captures:check -- --strict` : toute image de test devient une erreur, donc il faut les remplacer par de vraies captures relues.
+
+**Conseils de capture** : capturer à 1 280 × 720 (ou 1 600 × 900), au format WebP si possible (`cwebp -q 80`), sur un compte de démonstration ; masquer les noms d'hôte, adresses IP, e-mails et jetons ; ne jamais capturer un fichier `.env`, un coffre ou la console d'un compte réel. `cypki` étant un dépôt privé, ne montrer que ce qui peut l'être.
+
 ## Procédures courantes
 
 | Je veux… | Je fais… |
@@ -111,6 +143,7 @@ Les livrables déjà listés dans `deliverables` s'affichent à la suite de la r
 | Classer un projet (cadre, semestre) | Ajouter `origin` et `semester` à sa fiche. Le filtre « cadre » s'affiche dès le premier projet classé. |
 | Rendre un document lisible | Ajouter une entrée dans `documentMetas.ts` et son fichier à la liste `import.meta.glob` de `documents.ts` (voir ci-dessus). |
 | Indiquer l'avancement | Ajouter `status` à la fiche, seulement s'il est confirmé : `design` (En conception), `in-progress` (En cours), `mvp` (MVP terminé), `done` (Terminé). |
+| Ajouter une capture d'écran | Déposer le fichier dans `public/captures/<projet>/`, ajouter son entrée à `screenshots.json` (`alt`, `caption`, dimensions, `reviewed: true`), puis `npm run captures:check`. |
 | Ajouter une langue | Une ligne dans `languages.ts`, avec le niveau seulement s'il est confirmé. |
 | Renommer un outil affiché | Changer son `label` : toutes les fiches suivent. |
 | Supprimer un projet | Le retirer de `projects.ts` ; retirer son id des `projectIds` de `skills.ts` (le test l'exige). |

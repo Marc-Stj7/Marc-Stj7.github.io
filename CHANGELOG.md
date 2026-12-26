@@ -4,6 +4,17 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 
 ## Non publié
 
+### Ajouté (26/12/2026 : captures d'écran et corrections de l'API)
+- **Captures d'écran** : bloc « Captures » dans la fiche projet (`src/data/screenshots.json`, `public/captures/<projet>/`). Règles contrôlées par `npm run captures:check`, `npm test` et la CI : PNG, WebP, JPEG seulement (type lu dans les octets), 500 Ko par fichier et 2 Mo par projet, 6 par projet, 960–2 560 × 540–1 600 px, proportions 1,2–2,4, dimensions déclarées exactes, EXIF interdit, `alt` et légende obligatoires, `reviewed: true` pour une vraie capture, aucun fichier orphelin. Quatre images de test (`placeholder`) étiquetées « Image de test » ; `-- --strict` les refuse avant la mise en ligne. 36 tests.
+- API : `TRUST_PROXY` accepte le nombre de proxys de confiance (ex. `1`), plus sûr que `true`.
+- Dependabot couvre `server/` (npm et Docker) ; `.nvmrc` (Node 26) ; `@types/node` de l'API aligné sur le site.
+
+### Corrigé (26/12/2026 : API)
+- Champs composés d'espaces : `name`, `subject`, `organization` exigent un caractère visible ; `message` (10 caractères) et `organization` (2) sont vérifiés après `trim()`. Réponse 400, rien n'est enregistré.
+- `GET /api/v1/admin/stats` avec `from` > `to` renvoie 400 au lieu d'une liste vide.
+- `infra/nginx.full.conf` : les en-têtes de sécurité sont aussi envoyés sur `/api/` quand c'est nginx qui répond (413, 502, 504), sans doublon avec ceux de l'API.
+- `server/scripts/migrate.ts` : le garde d'exécution normalise le chemin (`path.resolve`), donc il marche aussi avec un chemin relatif.
+
 ### Ajouté (26/12/2026 : illustrations)
 - Cinq illustrations SVG schématiques (`public/illustrations/`), une par catégorie de projet, affichées sur les cartes des projets phares et en tête de chaque fiche. Décoratives (`alt=""`), sans texte ni chiffre, servies par le site (la CSP `img-src 'self'` reste inchangée). Un test vérifie que chaque catégorie a son fichier (`src/data/illustrations.test.ts`).
 
