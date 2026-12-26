@@ -1,0 +1,75 @@
+# Version complète en local : site (nginx) + API Fastify + PostgreSQL, sur un réseau privé.
+# Non testé dans l'environnement de rédaction (pas de Docker) : à vérifier avant usage.
+#
+# 1. Créer infra/.env (jamais commité) avec POSTGRES_PASSWORD, IP_HASH_SALT (32 caractères au moins).
+# 2. docker compose -f infra/docker-compose.full.yml --env-file infra/.env up --build
+# 3. docker compose -f infra/docker-compose.full.yml --env-file infra/.env run --rm api node dist/scripts/migrate.js
+# 4. Site : http://localhost:8080 ; l'API est relayée sous /api/ (même origine).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_DB: portfolio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir dans infra/.env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks: [backend]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U portfolio -d portfolio']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 256m
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ../server
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      ALLOWED_ORIGINS: http://localhost:8080
+      # Réseau Docker privé : sslmode=disable est la seule exception au TLS vérifié.
+      DATABASE_URL: postgres://portfolio:${POSTGRES_PASSWORD:?à définir dans infra/.env}@db:5432/portfolio?sslmode=disable
+      IP_HASH_SALT: ${IP_HASH_SALT:?à définir dans infra/.env}
+      TRUST_PROXY: 'true'
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend, frontend]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 256m
+    pids_limit: 100
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8080
+        NGINX_CONF: infra/nginx.full.conf
+    ports:
+      - '127.0.0.1:8080:8080'
+    depends_on: [api]
+    networks: [frontend]
+    read_only: true
+    tmpfs:
+      - /tmp:uid=101,gid=101,mode=0700,size=16m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 128m
+    pids_limit: 100
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+    internal: true
+
+volumes:
+  db-data:

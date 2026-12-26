@@ -7,3 +7,7 @@
 !public
 !src
 !infra/nginx.conf
+!infra/nginx.full.conf
+# Documents lus par le site, sauf le fichier privé (réponses d'entretien).
+!docs/*.md
+docs/05-contenu.md

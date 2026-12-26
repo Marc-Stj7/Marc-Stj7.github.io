@@ -5,10 +5,15 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# Version complète : origine de l'API (voir infra/docker-compose.full.yml). Vide : version statique.
+ARG VITE_API_URL=
+ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
 FROM nginx:stable-alpine
-COPY infra/nginx.conf /etc/nginx/nginx.conf
+# infra/nginx.full.conf ajoute le relais /api/ vers le service api de la version complète.
+ARG NGINX_CONF=infra/nginx.conf
+COPY ${NGINX_CONF} /etc/nginx/nginx.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 USER 101:101
 EXPOSE 8080

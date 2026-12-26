@@ -4,6 +4,19 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 
 ## Non publié
 
+### Ajouté (21/12/2026 : deux versions, un catalogue)
+- **Version complète** facultative : API Fastify 5 et PostgreSQL dans `server/` (contact, demandes de code recruteur, statistiques anonymes, administration par jeton, journal d'audit, export du catalogue avec empreinte SHA-256, purge des empreintes IP après 30 jours). 68 tests, dont une base PostgreSQL réelle et un test qui compare le MLD documenté au schéma SQL ; job `server` dans la CI.
+- Catalogue commun `dist/data/catalog.v1.json`, produit au build (`src/services/catalog.ts`, extension Vite `catalog-json`) et importé par `npm run db:seed`.
+- Couche d'accès aux données du site (`src/services/dataProvider.ts`) : fournisseur statique, ou fournisseur API avec délais, préchauffage, causes d'échec et respect de Do Not Track ; choisi par `VITE_API_URL`.
+- CSP calculée (`src/utils/csp.ts`) : l'origine de l'API s'ajoute à `connect-src` seulement en version complète.
+- Docker : `server/Dockerfile`, `infra/docker-compose.full.yml`, `infra/nginx.full.conf` (relais `/api/`), non testés faute de Docker dans l'environnement de rédaction.
+- Documents : [13-modele-donnees.md](docs/13-modele-donnees.md) (MCD, MLD, MPD, dictionnaire), [14-uml.md](docs/14-uml.md), [15-hebergement-gratuit.md](docs/15-hebergement-gratuit.md), [identity.md](docs/identity.md), [ui.ux.md](docs/ui.ux.md), ADR-0006 à ADR-0010 ; CDC, DAF (cas d'utilisation, règles RG-01 à RG-32), DAT et wireframes réécrits.
+- Contenu aligné sur le profil : 17 projets aux noms précis (dont cypki, Laboratoire SOC, tests d'intrusion, EBIOS RM, SmartMaterio, EcoPoint, Quizy), catégorie « Sécurité opérationnelle », domaine « Gouvernance et risques », champ `status` (avancement), principe de gouvernance « Sans normes, c'est la dérive. ».
+
+### Corrigé
+- Image Docker du site : les documents de `docs/` (sauf `05-contenu.md`) sont désormais copiés dans le contexte de build ; ils manquaient, et l'ouverture d'un document échouait dans l'image.
+- Tests navigateur : le contrôle « projet sans document » attend la raison confirmée de cypki (dépôt privé).
+
 ### Ajouté
 - Documentation de tests et cahier de recette ([docs/09-tests-recette.md](docs/09-tests-recette.md)).
 - Runbook de déploiement et d'exploitation ([docs/10-deploiement.md](docs/10-deploiement.md)).

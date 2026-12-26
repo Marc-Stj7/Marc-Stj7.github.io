@@ -1,11 +1,13 @@
-export type ProjectCategory = 'pki-security' | 'sys-terminal' | 'ai-augmented' | 'foundations';
+export type ProjectCategory = 'pki-security' | 'security-ops' | 'sys-terminal' | 'ai-augmented' | 'foundations';
 /** Cadre du projet : cours, projet de diplôme ou initiative personnelle. */
 export type ProjectOrigin = 'academic' | 'diploma' | 'personal';
 export type AiRole = 'manual' | 'ai-assisted';
+/** Avancement : en conception, en cours, MVP terminé, terminé. */
+export type ProjectStatus = 'design' | 'in-progress' | 'mvp' | 'done';
 export type Deliverable = 'cdc' | 'daf' | 'dat' | 'data-model' | 'sbom' | 'sca' | 'infra-tests';
 
 export type ToolKind = 'language' | 'framework' | 'database' | 'security' | 'infra' | 'ai' | 'concept';
-export type SkillDomain = 'backend' | 'security' | 'devops' | 'systems' | 'frontend' | 'method';
+export type SkillDomain = 'backend' | 'security' | 'governance' | 'devops' | 'systems' | 'frontend' | 'method';
 
 /** Une technologie ou un outil, déclaré une seule fois dans src/data/tools.ts. */
 export interface Tool {
@@ -30,7 +32,7 @@ export interface Skill {
 /** Pourquoi un projet n'a aucun document lisible ici. Absent : aucun document ajouté pour l'instant. */
 export type DocumentsAbsence = 'private-repo' | 'confidential' | 'not-written';
 
-export type DocumentKind = 'cdc' | 'daf' | 'dat' | 'wireframes' | 'security' | 'tests' | 'data';
+export type DocumentKind = 'cdc' | 'daf' | 'dat' | 'wireframes' | 'security' | 'tests' | 'data' | 'uml' | 'identity' | 'ux' | 'hosting';
 
 /** Un document Markdown consultable dans le site, sans téléchargement. */
 export interface DocumentEntry {
@@ -46,6 +48,9 @@ export interface DocumentEntry {
   /** Charge le texte Markdown à la demande. */
   load: () => Promise<string>;
 }
+
+/** Métadonnées d'un document, sans son chargeur : la forme qui circule dans le catalogue. */
+export type DocumentMeta = Omit<DocumentEntry, 'load'>;
 
 export interface Interest {
   id: string;
@@ -84,6 +89,8 @@ export interface Project {
   semester?: string;
   /** Absent tant qu'aucune date n'est confirmée. */
   dates?: ProjectDates;
+  /** Absent tant que l'avancement n'est pas confirmé. */
+  status?: ProjectStatus;
   /** Absent tant que la part de l'IA n'est pas confirmée. */
   aiRole?: AiRole;
   /** Identifiants d'outils de src/data/tools.ts. */
@@ -110,6 +117,8 @@ export interface EngineerProfile {
   domains: string[];
   location: string;
   motto: string;
+  /** Principe de gouvernance, affiché sous la devise. */
+  principle?: string;
   aiApproach: string;
   openness: string;
   corePillars: string[];
@@ -148,4 +157,53 @@ export interface RecruiterData {
   email: string;
   availability: string;
   links: Link[];
+}
+
+/**
+ * Catalogue complet du site, version 1 : le contrat commun aux deux versions (docs/12-formats-donnees.md).
+ * La version statique le produit depuis src/data ; l'API le produit depuis PostgreSQL.
+ */
+export interface CatalogSnapshot {
+  version: 1;
+  /** Date de génération, ISO 8601. */
+  generatedAt: string;
+  profile: EngineerProfile;
+  projects: Project[];
+  tools: Tool[];
+  skills: Skill[];
+  documents: DocumentMeta[];
+  languages: SpokenLanguage[];
+  interests: Interest[];
+  interviewRex: InterviewRex[];
+}
+
+/** Événements anonymes comptés par la version complète. Aucun identifiant de visiteur. */
+export type SiteEventType = 'page_view' | 'project_open' | 'document_open' | 'skill_filter';
+
+export interface SiteEvent {
+  type: SiteEventType;
+  /** Identifiant de la page, du projet, du document ou du domaine concerné. */
+  target: string;
+}
+
+/** Champs anti-spam ajoutés par le formulaire : piège invisible et durée de saisie. */
+export interface AntiSpam {
+  website?: string;
+  elapsedMs?: number;
+}
+
+export interface ContactForm extends AntiSpam {
+  name: string;
+  email: string;
+  organization?: string;
+  subject: string;
+  message: string;
+}
+
+export interface AccessRequestForm extends AntiSpam {
+  name: string;
+  email: string;
+  organization: string;
+  role?: string;
+  message?: string;
 }

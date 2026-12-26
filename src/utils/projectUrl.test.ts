@@ -29,7 +29,7 @@ describe('données des projets', () => {
   });
   it('évite les titres vagues', () => {
     // Titres encore génériques, à remplacer par le vrai nom du projet (retirer l’identifiant ensuite).
-    const aPreciser = ['projets-angular', 'projets-php', 'scripts-sysadmin'];
+    const aPreciser: string[] = [];
     const vague = /^(projets?|applications?|scripts?|outils?|exercices?|divers)\b/i;
     for (const p of projects) if (!aPreciser.includes(p.id)) expect(p.title, p.id).not.toMatch(vague);
   });

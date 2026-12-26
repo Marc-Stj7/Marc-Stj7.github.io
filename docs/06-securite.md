@@ -70,6 +70,21 @@ Mention affichée : « Déchiffré dans votre navigateur avec Web Crypto (AES-25
 
 Le site ne décrit comme pratiques personnelles que celles réellement en place.
 
+## Version complète : secrets de l'API
+
+| Secret | Où il vit | Où il ne va jamais |
+|---|---|---|
+| Jeton d'administration | KeePassXC ; seule son empreinte SHA-256 est en base (`jeton_api`) | Git, URL, journal, stockage du navigateur, argument de commande |
+| Chaînes de connexion PostgreSQL | KeePassXC ; `server/.env` local (ignoré par Git) ; variables de Render | Git, CI, ticket, capture d'écran |
+| Sel des empreintes IP (`IP_HASH_SALT`) | KeePassXC ; variables de Render | Git |
+| Mot de passe PostgreSQL de Docker | `infra/.env` (ignoré par Git) | Git |
+
+- `npm run token:hash` lit le jeton en saisie masquée et n'affiche que son empreinte.
+- Pour appeler l'administration en ligne de commande, le jeton passe par l'entrée standard (`curl -H @-`), jamais en argument ([02-daf.md](02-daf.md)).
+- Le journal de l'API masque l'en-tête `authorization` et les cookies.
+- Le rôle PostgreSQL de l'API n'a que les droits de lecture et d'écriture ; les migrations passent par un autre rôle, depuis le poste ([15-hebergement-gratuit.md](15-hebergement-gratuit.md)).
+- Fuite suspectée : révoquer le jeton (`revoque_le`), changer le mot de passe du rôle dans Neon, puis mettre à jour Render.
+
 ## Contrôles avant publication
 
 - [ ] Aucune donnée recruteur en clair dans le dépôt ni dans `dist/`
@@ -78,3 +93,4 @@ Le site ne décrit comme pratiques personnelles que celles réellement en place.
 - [ ] Actions GitHub épinglées par empreinte de commit
 - [ ] Image Docker analysée, exécution non-root vérifiée
 - [ ] Aucun REX ne permet d'identifier une entreprise
+- [ ] Version complète : aucune valeur dans `.env.example` ; `server/.env` et `infra/.env` absents de Git ; jeton d'administration expirant à 90 jours au plus

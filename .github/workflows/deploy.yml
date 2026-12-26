@@ -29,7 +29,10 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm test
+      # Version complète si la variable de dépôt VITE_API_URL existe (adresse publique, pas un secret) ; statique sinon.
       - run: npm run build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
       # Chrome est préinstallé sur ubuntu-24.04 : aucun navigateur à télécharger.
       # Le test du code valide est ignoré ici (aucun code recruteur ne doit être un secret de CI).
       - run: node e2e/site.e2e.mjs
@@ -38,9 +41,46 @@ jobs:
         with:
           path: dist
 
+  # API de la version complète : typage, tests (avec une base PostgreSQL jetable) et compilation.
+  # Elle n'est pas déployée ici : Render la construit depuis server/ (docs/15-hebergement-gratuit.md).
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: portfolio
+          POSTGRES_PASSWORD: portfolio
+          POSTGRES_DB: portfolio_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U portfolio -d portfolio_test"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      # Base jetable du job, sans donnée réelle : ce mot de passe n'est pas un secret.
+      TEST_DATABASE_URL: postgres://portfolio:portfolio@localhost:5432/portfolio_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
   deploy:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, server]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useView } from '../../context/ViewContext';
 import { documentsStatus } from '../../data/documents';
 import { scrollToProjects } from '../../utils/scroll';
-import { aiRoleLabels, datesLabel, deliverableLabels, originLabel } from '../../data/projects';
+import { aiRoleLabels, datesLabel, deliverableLabels, originLabel, statusLabels } from '../../data/projects';
 import { skillsOf } from '../../data/skills';
 import { stackLabels } from '../../data/tools';
 import type { Project } from '../../types';
@@ -34,6 +34,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
           <dt className="text-mist">Technologies</dt><dd>{stackLabels(project.stack)}</dd>
           <dt className="text-mist">Cadre</dt><dd>{originLabel(project) ?? 'À compléter'}</dd>
           <dt className="text-mist">Dates</dt><dd>{datesLabel(project.dates) ?? 'À compléter'}</dd>
+          <dt className="text-mist">Avancement</dt><dd>{project.status ? statusLabels[project.status] : 'À compléter'}</dd>
           <dt className="text-mist">Rôle de l’IA</dt><dd>{project.aiRole ? aiRoleLabels[project.aiRole] : 'À compléter'}</dd>
         </dl>
         {skillList.length > 0 && (

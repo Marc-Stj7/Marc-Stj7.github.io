@@ -54,7 +54,8 @@ try {
   await page.getByRole('button', { name: 'Retirer ce filtre' }).click();
   // Cartographie : un clic sur le projet révèle ses documents, ou la raison de leur absence.
   await page.locator('#documents').getByRole('button', { name: /^cypki/ }).click();
-  check('projet sans document : raison claire affichée', (await page.locator('#documents').getByText('Aucun document n’a encore été ajouté').count()) === 1);
+  // cypki : dépôt privé (raison confirmée), donc pas de document publié.
+  check('projet sans document : raison claire affichée', (await page.locator('#documents').getByText('Le dépôt de ce projet est privé').count()) === 1);
   await page.locator('#documents').getByRole('button', { name: /^theportfolio/ }).click();
   const visualiser = page.getByRole('button', { name: 'Visualiser : Cahier des charges' });
   await visualiser.scrollIntoViewIfNeeded();

@@ -64,6 +64,18 @@ Accessible sur `http://127.0.0.1:8080`. Le conteneur tourne avec :
 - **Rotation des journaux** : logs Nginx envoyés sur `stdout`/`stderr` ; configurer la limite de taille du driver Docker (`json-file` `max-size` / `max-file`) côté hôte.
 - **Épinglage d'images** : les images `node:26-alpine` et `nginx:stable-alpine` dans [infra/Dockerfile](../infra/Dockerfile) ne sont pas encore épinglées par digest SHA-256 (à ajouter pour des builds strictement reproductibles).
 
+## 3 bis. Version complète : API et base
+
+Procédure complète, offres gratuites et plan sur 6 jours : [15-hebergement-gratuit.md](15-hebergement-gratuit.md). En résumé :
+
+1. Base Neon : deux rôles (migrations, application), `npm run db:migrate`, `npm run db:seed -- ../dist/data/catalog.v1.json`, administrateur et jeton (`npm run token:hash`).
+2. API Render : racine `server`, `npm ci && npm run build`, `npm start`, santé `/api/health`, variables `NODE_ENV`, `DATABASE_URL`, `ALLOWED_ORIGINS`, `IP_HASH_SALT`, `TRUST_PROXY`.
+3. Site : variable de dépôt `VITE_API_URL`, puis nouvelle publication.
+
+Retour arrière : Render permet de redéployer une version précédente du service ; le site revient en version statique en supprimant `VITE_API_URL` puis en republiant. Une migration de base ne se défait pas : elle se corrige par une nouvelle migration.
+
+Rotation du jeton d'administration : générer un nouveau jeton dans KeePassXC, insérer son empreinte, puis renseigner `revoque_le` sur l'ancien (`UPDATE jeton_api SET revoque_le = now() WHERE id = …`).
+
 ## 4. Vérifications post-déploiement (smoke tests)
 
 Exécuter après chaque mise en ligne :
@@ -74,6 +86,8 @@ Exécuter après chaque mise en ligne :
 4. Ouverture du projet `Orchestrateur PKI` : diagramme Mermaid dessiné sans blocage CSP.
 5. Ouverture d'un lien `#access=<code>` réel : fragment supprimé de l'URL, données affichées, bouton « Verrouiller » fonctionnel.
 6. Affichage mobile 360 px sans défilement horizontal.
+7. `dist/data/catalog.v1.json` accessible (HTTP 200, JSON valide, `version: 1`).
+8. Version complète : `/api/health` répond 200 ; balise CSP avec l'origine de l'API ; route d'administration sans jeton : 401.
 
 ## 5. Procédure de retour arrière (rollback)
 
