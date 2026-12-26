@@ -103,6 +103,18 @@ describe('formulaire de contact', () => {
     expect(await repos.inbox.listContactMessages()).toHaveLength(0);
   });
 
+  it.each([
+    ['nom fait d’espaces', { name: '   ' }],
+    ['objet fait d’espaces', { subject: '     ' }],
+    ['message de 10 espaces', { message: ' '.repeat(10) }],
+    ['message trop court une fois nettoyé', { message: '  bonjour  ' }],
+  ])('refuse en 400 sans rien enregistrer : %s', async (_label, patch) => {
+    const { app, repos } = await makeApp();
+    const res = await app.inject({ method: 'POST', url: '/api/v1/contact', payload: { ...validContact, ...patch } });
+    expect(res.statusCode).toBe(400);
+    expect(await repos.inbox.listContactMessages()).toHaveLength(0);
+  });
+
   it('limite à 5 envois par 10 minutes et par adresse (RG-23)', async () => {
     const { app } = await makeApp();
     const codes: number[] = [];
@@ -119,6 +131,17 @@ describe('demandes d’accès recruteur', () => {
     const [saved] = await repos.inbox.listAccessRequests();
     expect(saved?.status).toBe('pending');
     expect(Object.keys(saved ?? {})).not.toContain('code');
+  });
+
+  it.each([
+    ['organisation faite d’espaces', { organization: '   ' }],
+    ['organisation trop courte une fois nettoyée', { organization: 'a  ' }],
+    ['nom fait d’espaces', { name: '  ' }],
+  ])('refuse en 400 sans rien enregistrer : %s', async (_label, patch) => {
+    const { app, repos } = await makeApp();
+    const res = await app.inject({ method: 'POST', url: '/api/v1/access-requests', payload: { name: 'Awa', email: 'awa@example.org', organization: 'Banque exemple', elapsedMs: 9000, ...patch } });
+    expect(res.statusCode).toBe(400);
+    expect(await repos.inbox.listAccessRequests()).toHaveLength(0);
   });
 
   it('exige l’organisation', async () => {
@@ -231,6 +254,19 @@ describe('administration', () => {
     expect(body.export.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(body.export.projectCount).toBe(2);
     expect(body.snapshot.projects).toHaveLength(2);
+  });
+
+  it('refuse une plage de statistiques inversée (from > to) en 400', async () => {
+    const { app } = await makeApp();
+    const res = await app.inject({ method: 'GET', url: '/api/v1/admin/stats?from=2026-12-21&to=2026-12-01', headers: auth });
+    expect(res.statusCode).toBe(400);
+    expect(res.json().error).toBe('validation');
+  });
+
+  it('accepte une plage d’un seul jour (from = to)', async () => {
+    const { app } = await makeApp();
+    const res = await app.inject({ method: 'GET', url: '/api/v1/admin/stats?from=2026-12-21&to=2026-12-21', headers: auth });
+    expect(res.statusCode).toBe(200);
   });
 
   it('résume les statistiques des 30 derniers jours par défaut', async () => {

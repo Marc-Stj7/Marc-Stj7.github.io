@@ -11,7 +11,8 @@ export interface AppConfig {
   /** Mode mémoire : empreinte SHA-256 du jeton d'administration. */
   adminTokenSha256?: string;
   catalogSeedFile?: string;
-  trustProxy: boolean;
+  /** false, true (tous les proxys), ou le nombre de sauts de proxy de confiance (recommandé : plus sûr que true). */
+  trustProxy: boolean | number;
   production: boolean;
 }
 
@@ -23,6 +24,16 @@ export class ConfigError extends Error {
 }
 
 const ORIGIN = /^https:\/\/[a-z0-9.-]+(:\d+)?$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+/** « true », « false » ou un entier de 1 à 10 (nombre de proxys devant l'API). */
+function parseTrustProxy(raw: string | undefined): boolean | number {
+  const v = raw?.trim().toLowerCase();
+  if (!v || v === 'false') return false;
+  if (v === 'true') return true;
+  const hops = Number(v);
+  if (Number.isInteger(hops) && hops >= 1 && hops <= 10) return hops;
+  throw new ConfigError('TRUST_PROXY doit valoir false, true ou un nombre de proxys (1 à 10).');
+}
 
 export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
   const production = env.NODE_ENV === 'production';
@@ -49,7 +60,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
     allowedOrigins,
     // Hors production, un sel aléatoire par démarrage suffit : les empreintes n'ont pas à survivre.
     ipHashSalt: salt || randomBytes(32).toString('hex'),
-    trustProxy: env.TRUST_PROXY === 'true',
+    trustProxy: parseTrustProxy(env.TRUST_PROXY),
     production,
   };
   if (databaseUrl) config.databaseUrl = databaseUrl;

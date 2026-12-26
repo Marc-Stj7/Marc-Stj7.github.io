@@ -18,7 +18,8 @@ export async function buildApp({ config, repos, now = () => new Date(), logger =
   const app = Fastify({
     logger,
     bodyLimit: 16 * 1024,
-    trustProxy: config.trustProxy,
+    // Un nombre N : on ne croit que les N sauts de proxy les plus proches, jamais un X-Forwarded-For forgé par le client.
+    trustProxy: typeof config.trustProxy === 'number' ? (_address: string, hop: number) => hop < (config.trustProxy as number) : config.trustProxy,
     // Un champ inconnu est une erreur 400, pas un champ ignoré en silence.
     ajv: { customOptions: { removeAdditional: false } },
   });

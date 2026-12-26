@@ -67,10 +67,12 @@ export async function adminRoutes(app: FastifyInstance, { repos, now }: AppConte
     },
   );
 
-  app.get<{ Querystring: { from?: string; to?: string } }>('/stats', { schema: { querystring: statsQuery }, config: adminLimit }, async (req) => {
+  app.get<{ Querystring: { from?: string; to?: string } }>('/stats', { schema: { querystring: statsQuery }, config: adminLimit }, async (req, reply) => {
     const today = now();
     const to = req.query.to ?? utcDay(today);
     const from = req.query.from ?? utcDay(new Date(today.getTime() - 29 * 86_400_000));
+    // Les dates ISO se comparent comme du texte. Une plage inversée est une erreur, pas une liste vide.
+    if (from > to) return reply.code(400).send({ error: 'validation', message: 'from doit être antérieur ou égal à to' });
     return { from, to, rows: await repos.stats.summary(from, to) };
   });
 

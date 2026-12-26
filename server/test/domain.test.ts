@@ -54,8 +54,15 @@ describe('configuration', () => {
     expect(c.databaseUrl).toBeUndefined();
   });
   it.each([
+    [undefined, false], ['false', false], ['true', true], ['1', 1], [' 2 ', 2],
+  ])('TRUST_PROXY %j vaut %j', (raw, expected) => {
+    expect(loadConfig(raw === undefined ? {} : { TRUST_PROXY: raw }).trustProxy).toBe(expected);
+  });
+  it.each([
     ['origine en http public', { ALLOWED_ORIGINS: 'http://exemple.org' }],
     ['port invalide', { PORT: '70000' }],
+    ['TRUST_PROXY inconnu', { TRUST_PROXY: 'oui' }],
+    ['TRUST_PROXY trop grand', { TRUST_PROXY: '99' }],
     ['empreinte de jeton invalide', { ADMIN_TOKEN_SHA256: 'abc' }],
     ['production sans sel', { NODE_ENV: 'production', DATABASE_URL: 'postgres://u:p@h/db' }],
     ['production sans base', { NODE_ENV: 'production', IP_HASH_SALT: 'x'.repeat(40) }],

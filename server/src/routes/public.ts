@@ -17,6 +17,9 @@ const clean = (v: string | undefined): string | undefined => {
   return t ? t : undefined;
 };
 
+/** Longueur minimale vérifiée après trim() : le schéma JSON ne voit que la valeur brute. */
+const tooShort = (value: string, min: number): boolean => value.trim().length < min;
+
 export async function publicRoutes(app: FastifyInstance, { repos, config, now }: AppContext): Promise<void> {
   app.get('/api/health', async (_req, reply) => {
     const database = await repos.ping();
@@ -38,6 +41,7 @@ export async function publicRoutes(app: FastifyInstance, { repos, config, now }:
 
   app.post<{ Body: ContactBody }>('/api/v1/contact', { schema: { body: contactBody }, config: formLimit }, async (req, reply) => {
     const b = req.body;
+    if (tooShort(b.message, 10)) return reply.code(400).send({ error: 'validation', message: 'body/message doit contenir au moins 10 caractères visibles' });
     if (!looksAutomated(b)) {
       const organization = clean(b.organization);
       await repos.inbox.addContactMessage({
@@ -51,6 +55,7 @@ export async function publicRoutes(app: FastifyInstance, { repos, config, now }:
 
   app.post<{ Body: AccessBody }>('/api/v1/access-requests', { schema: { body: accessBody }, config: formLimit }, async (req, reply) => {
     const b = req.body;
+    if (tooShort(b.organization, 2)) return reply.code(400).send({ error: 'validation', message: 'body/organization doit contenir au moins 2 caractères visibles' });
     if (!looksAutomated(b)) {
       const role = clean(b.role);
       const message = clean(b.message);

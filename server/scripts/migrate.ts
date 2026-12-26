@@ -1,6 +1,6 @@
 // Applique dans l'ordre les migrations SQL de db/migrations non encore appliquées, chacune dans une transaction.
 import { readdir, readFile } from 'node:fs/promises';
-import { join, sep } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { createPool } from '../src/repositories/postgres.js';
@@ -35,7 +35,7 @@ export async function migrate(pool: pg.Pool, log: (message: string) => void = ()
   return applied;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL est requis.');
   const pool = createPool(url);

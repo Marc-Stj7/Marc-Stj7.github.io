@@ -4,6 +4,8 @@ import { ACCESS_STATUSES, CONTACT_STATUSES, EVENT_TYPES } from '../domain/inbox.
 export const EMAIL = '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$';
 export const SLUG = '^[a-z0-9]+(-[a-z0-9]+)*$';
 export const DAY = '^\\d{4}-\\d{2}-\\d{2}$';
+/** Au moins un caractère visible : « "   " » passerait minLength avant le trim() et finirait vide en base. */
+export const VISIBLE = '\\S';
 
 /** Champs anti-spam communs (RG-22) : un piège invisible et la durée de saisie mesurée par le formulaire. */
 const antiSpam = {
@@ -16,10 +18,10 @@ export const contactBody = {
   additionalProperties: false,
   required: ['name', 'email', 'subject', 'message'],
   properties: {
-    name: { type: 'string', minLength: 1, maxLength: 100 },
+    name: { type: 'string', minLength: 1, maxLength: 100, pattern: VISIBLE },
     email: { type: 'string', maxLength: 254, pattern: EMAIL },
     organization: { type: 'string', maxLength: 150 },
-    subject: { type: 'string', minLength: 1, maxLength: 150 },
+    subject: { type: 'string', minLength: 1, maxLength: 150, pattern: VISIBLE },
     message: { type: 'string', minLength: 10, maxLength: 5000 },
     ...antiSpam,
   },
@@ -30,9 +32,9 @@ export const accessBody = {
   additionalProperties: false,
   required: ['name', 'email', 'organization'],
   properties: {
-    name: { type: 'string', minLength: 1, maxLength: 100 },
+    name: { type: 'string', minLength: 1, maxLength: 100, pattern: VISIBLE },
     email: { type: 'string', maxLength: 254, pattern: EMAIL },
-    organization: { type: 'string', minLength: 2, maxLength: 150 },
+    organization: { type: 'string', minLength: 2, maxLength: 150, pattern: VISIBLE },
     role: { type: 'string', maxLength: 150 },
     message: { type: 'string', maxLength: 2000 },
     ...antiSpam,
