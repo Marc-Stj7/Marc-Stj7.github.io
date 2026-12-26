@@ -1,4 +1,5 @@
 import { categories, datesLabel, originLabel, origins, projects, statusLabels } from '../../data/projects';
+import { illustrations } from '../../data/illustrations';
 import { skills } from '../../data/skills';
 import { stackLabels } from '../../data/tools';
 import { useView } from '../../context/ViewContext';
@@ -47,6 +48,7 @@ export function ProjectGrid() {
           {flagships.map((p) => (
             <li key={p.id}>
               <button type="button" onClick={() => update({ projectId: p.id })} className="flex h-full w-full flex-col rounded-lg border border-line bg-deep p-6 text-left transition-[border-color,transform] hover:border-brass motion-safe:hover:-translate-y-0.5 sm:p-8">
+                <img src={illustrations[p.category]} alt="" width={640} height={240} loading="lazy" decoding="async" className="mb-6 aspect-[8/3] w-full rounded border border-line object-cover" />
                 <span className="text-2xl font-bold sm:text-3xl">{p.title}</span>
                 <span className="mt-3 text-lg">{p.subtitle}</span>
                 {originLabel(p) && <span className="mt-2 text-brass">{originLabel(p)}</span>}

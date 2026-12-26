@@ -2,6 +2,7 @@ import { FileText } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useView } from '../../context/ViewContext';
 import { documentsStatus } from '../../data/documents';
+import { illustrations } from '../../data/illustrations';
 import { scrollToProjects } from '../../utils/scroll';
 import { aiRoleLabels, datesLabel, deliverableLabels, originLabel, statusLabels } from '../../data/projects';
 import { skillsOf } from '../../data/skills';
@@ -29,7 +30,8 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
 
   return (
     <Dialog title={project.title} closeLabel="Fermer la fiche" onClose={onClose}>
-        <p className="mt-2 text-lg">{project.subtitle}</p>
+        <img src={illustrations[project.category]} alt="" width={640} height={240} decoding="async" className="mt-4 aspect-[8/3] w-full rounded border border-line object-cover" />
+        <p className="mt-4 text-lg">{project.subtitle}</p>
         <dl className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
           <dt className="text-mist">Technologies</dt><dd>{stackLabels(project.stack)}</dd>
           <dt className="text-mist">Cadre</dt><dd>{originLabel(project) ?? 'À compléter'}</dd>

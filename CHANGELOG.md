@@ -4,6 +4,9 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 
 ## Non publié
 
+### Ajouté (26/12/2026 : illustrations)
+- Cinq illustrations SVG schématiques (`public/illustrations/`), une par catégorie de projet, affichées sur les cartes des projets phares et en tête de chaque fiche. Décoratives (`alt=""`), sans texte ni chiffre, servies par le site (la CSP `img-src 'self'` reste inchangée). Un test vérifie que chaque catégorie a son fichier (`src/data/illustrations.test.ts`).
+
 ### Ajouté (21/12/2026 : deux versions, un catalogue)
 - **Version complète** facultative : API Fastify 5 et PostgreSQL dans `server/` (contact, demandes de code recruteur, statistiques anonymes, administration par jeton, journal d'audit, export du catalogue avec empreinte SHA-256, purge des empreintes IP après 30 jours). 68 tests, dont une base PostgreSQL réelle et un test qui compare le MLD documenté au schéma SQL ; job `server` dans la CI.
 - Catalogue commun `dist/data/catalog.v1.json`, produit au build (`src/services/catalog.ts`, extension Vite `catalog-json`) et importé par `npm run db:seed`.
