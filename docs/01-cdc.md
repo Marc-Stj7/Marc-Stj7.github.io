@@ -49,7 +49,7 @@ Inclus dans les deux versions :
 
 1. Accueil avec terminal interactif
 2. Pipeline d'ingénierie en 4 phases
-3. Catalogue de 15 projets en 5 catégories (R&D et PKI, Sécurité opérationnelle, Systèmes et CLI, Assisté par IA, Fondations), avec filtres, avancement et fiche détaillée
+3. Catalogue de 16 projets en 5 catégories (R&D et PKI, Sécurité opérationnelle, Systèmes et CLI, Assisté par IA, Fondations), avec filtres, avancement et fiche détaillée
 4. Compétences prouvées par des projets, langues, centres d'intérêt
 5. Documents lisibles dans le site, sans téléchargement
 6. Labo R&D, veille et retours d'expérience d'entretiens
@@ -115,7 +115,7 @@ Exclus : envoi automatique d'e-mails, comptes visiteurs, commentaires, paiement,
 
 | Phase | Contenu | État au 21/12/2026 |
 |---|---|---|
-| 1 | Version statique enrichie : 15 projets, avancement, gouvernance, documents | Fait, à publier |
+| 1 | Version statique enrichie : 16 projets, avancement, gouvernance, documents | Fait, à publier |
 | 2 | API, base de données, couche d'accès aux données du site, CI de l'API | Squelette fait et testé |
 | 3 | Écrans : formulaires de contact et de demande d'accès, administration | Maquettes prêtes ([04-wireframes.md](04-wireframes.md)), code à venir |
 | 4 | Anglais, plan du site et flux RSS, vérification des liens, notifications par e-mail | À venir |

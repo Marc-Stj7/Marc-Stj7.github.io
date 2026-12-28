@@ -112,6 +112,38 @@ public BigInteger generateSerial() {
     documentsAbsence: 'private-repo',
   },
   {
+    id: 'orchestrateur-pki',
+    title: 'Orchestrateur PKI',
+    subtitle: 'Une mini-autorité de certification en Bash, pilotée avec OpenSSL',
+    category: 'pki-security',
+    isFlagship: true,
+    status: 'mvp',
+    aiRole: 'ai-assisted',
+    stack: ['bash', 'openssl', 'pki', 'x509', 'cli'],
+    problem: 'Créer une autorité racine et une autorité intermédiaire, puis émettre, vérifier et révoquer des certificats X.509 serveur et client, sans base de données.',
+    decisions: [
+      { choice: 'OpenSSL plutôt qu’une cryptographie maison', reason: 'L’outil est éprouvé et fournit déjà le registre des certificats et la liste de révocation (CRL).' },
+      { choice: 'Racine et intermédiaire séparées', reason: 'La racine ne signe que l’intermédiaire, qui ne peut pas créer d’autres autorités.' },
+      { choice: 'Clés ECDSA', reason: 'Elles sont plus courtes que des clés RSA, à sécurité comparable.' },
+      { choice: 'Droits fixés par l’autorité', reason: 'Une demande de certificat ne peut pas s’attribuer elle-même des droits.' },
+    ],
+    mermaidDiagram: `flowchart LR
+  Utilisateur --> Script[pki.sh]
+  Script --> OpenSSL
+  OpenSSL --> Racine[CA racine]
+  Racine --> Inter[CA intermédiaire]
+  Inter --> Certificats[Certificats serveur et client]
+  OpenSSL --> Registre[(Registre en fichier texte)]
+  OpenSSL --> CRL[Liste de révocation]`,
+    deliverables: [],
+    securityNotes: [
+      'Clés des autorités chiffrées en AES-256.',
+      'Noms et domaines contrôlés avant tout appel à OpenSSL.',
+      'Tests de bout en bout : émission, révocation, certificat étranger, injection, accès concurrent.',
+      'Réservé au laboratoire : la clé racine reste en ligne et il n’y a pas d’OCSP.',
+    ],
+  },
+  {
     id: 'labo-soc-wazuh',
     title: 'Laboratoire SOC avec Wazuh, pfSense et Sysmon',
     subtitle: 'Un serveur Wazuh, un pare-feu pfSense, des agents rattachés et la journalisation Windows enrichie par Sysmon',
@@ -305,7 +337,7 @@ public BigInteger generateSerial() {
     dates: { mvpEnd: '2026-03' },
     stack: ['php', 'java', 'spring-boot', 'angular', 'typescript', 'mysql'],
     documentsAbsence: 'private-repo',
-    problem: 'Faire évoluer une première version en PHP vers une API REST et un frontend séparés : catalogue de matériel filtrable, réservation par dates, suivi des réservations et tableau de bord d’administration.',
+    problem: 'Faire évoluer une première version en PHP vers une API REST et un frontend séparés : catalogue de matériel filtrable, réservation par dates, suivi des réservations et tableau de bord d’administration. Travail de groupe : j’ai assuré la mise en place et l’assemblage des travaux.',
     decisions: [
       { choice: 'Contrôle des chevauchements côté serveur', reason: 'Une réservation est refusée si le matériel est déjà pris sur la période, quel que soit l’écran utilisé.' },
       { choice: 'E-mails de confirmation asynchrones', reason: 'L’envoi ne bloque pas la réponse à l’utilisateur.' },

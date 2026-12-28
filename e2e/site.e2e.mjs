@@ -50,7 +50,7 @@ try {
   }
   // Compétences, documents : parcours complet sans téléchargement
   await page.getByRole('button', { name: 'PKI et certificats X.509', exact: true }).click();
-  check('filtre par compétence', page.url().includes('competence=pki-x509') && (await page.locator('#projets ul > li').count()) === 1);
+  check('filtre par compétence', page.url().includes('competence=pki-x509') && (await page.locator('#projets ul > li').count()) === 2);
   await page.getByRole('button', { name: 'Retirer ce filtre' }).click();
   // Cartographie : un clic sur le projet révèle ses documents, ou la raison de leur absence.
   await page.locator('#documents').getByRole('button', { name: /^cypki/ }).click();

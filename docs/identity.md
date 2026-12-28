@@ -45,7 +45,7 @@ La devise dit **comment** j'apprends ; le principe dit **ce qui me guide**. Ils 
 
 | Profil | Rôle dans le fil rouge | Preuves sur le site |
 |---|---|---|
-| Développement (backend, full-stack) | L'outil | cypki, SmartMaterio, EcoPoint, Quizy |
+| Développement (backend, full-stack) | L'outil | cypki, Orchestrateur PKI, SmartMaterio, EcoPoint, Quizy |
 | Gouvernance et risques | La boussole | Analyse de risques EBIOS RM, dossier sécurité de Quizy |
 | Sécurité opérationnelle et pentest | Les preuves de terrain | Laboratoire SOC avec Wazuh, pfSense et Sysmon ; tests d'intrusion sur DVWA et Metasploitable |
 | DevSecOps | La méthode | Chaînes CI/CD de Quizy et de theportfolio, SBOM, analyse des dépendances |
@@ -96,7 +96,7 @@ Mots à éviter : « expert », « passionné » sans preuve, « maîtrise parfa
 ## Règles de présentation
 
 1. Même titre, même devise et même principe sur le site, le CV, LinkedIn et GitHub.
-2. Les projets phares sont toujours présentés dans le même ordre : cypki, Quizy.
+2. Les projets phares sont toujours présentés dans le même ordre : cypki, Orchestrateur PKI, Quizy.
 3. Un projet a un nom précis ; jamais « Projets Angular » ou « Scripts ».
 4. Le rôle de l'IA est déclaré sur chaque projet où il est connu.
 5. Aucun tiers nommé (enseignant, intervenant, entreprise d'un entretien) sans son accord.

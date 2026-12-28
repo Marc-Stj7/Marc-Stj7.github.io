@@ -15,6 +15,7 @@ export const tools: Tool[] = [
   { id: 'java', label: 'Java', kind: 'language' },
   { id: 'spring-boot', label: 'Spring Boot', kind: 'framework' },
   { id: 'maven', label: 'Maven', kind: 'infra' },
+  { id: 'openssl', label: 'OpenSSL', kind: 'security' },
   { id: 'bouncy-castle', label: 'Bouncy Castle', kind: 'security' },
   { id: 'mysql', label: 'MySQL', kind: 'database' },
   { id: 'docker', label: 'Docker', kind: 'infra' },

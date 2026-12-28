@@ -6,11 +6,11 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 
 ### Modifié (28/12/2026 : réponses de l'auteur)
 - cypki, vérifié dans son code : dates, Maven, Bouncy Castle, décisions, extrait de code, livrables. Spring Boot retiré (le module serveur ne contient pas encore de code) et rôle de l'IA masqué jusqu'à confirmation. Le terminal affiche l'aide réelle ; `cypki status` et `cypki verify`, qui n'existent pas dans l'outil, sont retirées.
-- Orchestrateur PKI retiré du catalogue : sa description ne correspond pas au projet décrit par l'auteur. 15 projets ; compétences PKI, SQL, Docker et Java ajustées.
+- Orchestrateur PKI réécrit d'après son code : script Bash et OpenSSL, avec registre et CRL (et non une API Spring Boot avec base SQL). 16 projets ; compétences SQL, Docker et Java ajustées.
 - Accroche : ouvert aux stages, emplois et missions freelance (accueil, description de la page, image de partage).
 - « Gestion scolaire en terminal » devient CentreExamens, d'après son code : fonctions, décisions, Maven, version de juillet 2025.
 - Bloc « Retour d'expérience » dans la fiche projet (`src/data/retrospectives.ts`) : erreurs trouvées, correctifs et suite prévue pour CentreExamens.
-- SmartMaterio, d'après son code : location de matériel audiovisuel, Angular 18 (et non 19), décisions, sécurité, deux vraies captures recadrées et relues.
+- SmartMaterio, d'après son code : location de matériel audiovisuel, Angular 18 (et non 19), décisions, sécurité, travail de groupe, deux vraies captures recadrées et relues.
 - Parcours : ECPI Dakar, certification AFP-PE et son lien de vérification. Langue ajoutée : anglais technique.
 - Quizy (personnel), gestion scolaire (S2, MVP), EcoPoint (S3), tests d'intrusion (académique), gestionnaire de notes (React, MVP), mini cyber range et SmartMaterio précisés.
 

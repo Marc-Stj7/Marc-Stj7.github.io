@@ -14,10 +14,10 @@ export const skillDomainLabels: Record<SkillDomain, string> = {
 export const skills: Skill[] = [
   { id: 'java-spring-boot', label: 'Backend Java et Spring Boot', domain: 'backend', projectIds: ['smartmaterio'] },
   { id: 'node-fastify', label: 'Backend Node.js et Fastify', domain: 'backend', projectIds: ['theportfolio'] },
-  { id: 'pki-x509', label: 'PKI et certificats X.509', domain: 'security', projectIds: ['cypki'] },
+  { id: 'pki-x509', label: 'PKI et certificats X.509', domain: 'security', projectIds: ['cypki', 'orchestrateur-pki'] },
   { id: 'sql-databases', label: 'Bases de données SQL', domain: 'backend', projectIds: ['gestion-scolaire', 'smartmaterio', 'theportfolio'] },
   { id: 'java-mvc-dao', label: 'Architecture MVC et DAO en Java', domain: 'backend', projectIds: ['gestion-scolaire'] },
-  { id: 'cli-apps', label: 'Applications en ligne de commande', domain: 'systems', projectIds: ['cypki', 'gestion-scolaire', 'quizy'] },
+  { id: 'cli-apps', label: 'Applications en ligne de commande', domain: 'systems', projectIds: ['cypki', 'orchestrateur-pki', 'gestion-scolaire', 'quizy'] },
   { id: 'linux-scripting', label: 'Scripts d’administration et d’installation', domain: 'systems', projectIds: ['scripts-sysadmin'] },
   { id: 'virtualisation', label: 'Virtualisation VMware et VirtualBox', domain: 'systems', projectIds: ['infra-virtualisation', 'labo-soc-wazuh'] },
   { id: 'soc-monitoring', label: 'Supervision de sécurité (Wazuh, pfSense, Sysmon)', domain: 'security', projectIds: ['labo-soc-wazuh'] },
