@@ -34,7 +34,7 @@ services:
       # Réseau Docker privé : sslmode=disable est la seule exception au TLS vérifié.
       DATABASE_URL: postgres://portfolio:${POSTGRES_PASSWORD:?à définir dans infra/.env}@db:5432/portfolio?sslmode=disable
       IP_HASH_SALT: ${IP_HASH_SALT:?à définir dans infra/.env}
-      TRUST_PROXY: 'true'
+      TRUST_PROXY: '1'
     depends_on:
       db:
         condition: service_healthy

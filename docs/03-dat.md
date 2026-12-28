@@ -139,7 +139,7 @@ Préfixe `/api/v1/admin`, en-tête `Authorization: Bearer <jeton>` obligatoire (
 | `DATABASE_URL` | PostgreSQL ; absent : stockage en mémoire | Obligatoire |
 | `ALLOWED_ORIGINS` | Origines autorisées (CORS), https ou localhost | L'adresse du site |
 | `IP_HASH_SALT` | Sel des empreintes IP | 32 caractères au moins |
-| `TRUST_PROXY` | Lire l'IP réelle derrière le proxy de Render | `true` |
+| `TRUST_PROXY` | Nombre de proxys de confiance devant l'API, pour lire l'IP réelle | `1`, à vérifier ([15-hebergement-gratuit.md](15-hebergement-gratuit.md)) ; jamais `true`, contournable |
 | `ADMIN_TOKEN_SHA256`, `CATALOG_SEED_FILE` | Mode mémoire seulement | — |
 
 Les secrets (`DATABASE_URL`, `IP_HASH_SALT`) sont saisis dans le tableau de bord de Render, jamais dans Git. `.env.example` ne contient aucune valeur.
@@ -237,7 +237,7 @@ Procédure pas à pas et limites des offres : [15-hebergement-gratuit.md](15-heb
 
 ## Référencement
 
-Le contenu est rendu en JavaScript, que certains robots n'exécutent pas. Titre, description et Open Graph sont donc dans `index.html`. L'image de partage, l'URL canonique et le JSON-LD `Person` attendent l'adresse du site. Phase 4 : plan du site et flux RSS produits depuis le catalogue.
+Le contenu est rendu en JavaScript, que certains robots n'exécutent pas. Titre, description et Open Graph sont donc dans `index.html`. L'URL canonique, l'image de partage (`public/partage.png`) et le JSON-LD `Person` y sont aussi, avec l'adresse `https://marc-stj7.github.io/`. Phase 4 : plan du site et flux RSS produits depuis le catalogue.
 
 ## Tests
 

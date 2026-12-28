@@ -14,7 +14,8 @@ export const toolKindLabels: Record<ToolKind, string> = {
 export const tools: Tool[] = [
   { id: 'java', label: 'Java', kind: 'language' },
   { id: 'spring-boot', label: 'Spring Boot', kind: 'framework' },
-  { id: 'sql', label: 'SQL', kind: 'database' },
+  { id: 'maven', label: 'Maven', kind: 'infra' },
+  { id: 'bouncy-castle', label: 'Bouncy Castle', kind: 'security' },
   { id: 'mysql', label: 'MySQL', kind: 'database' },
   { id: 'docker', label: 'Docker', kind: 'infra' },
   { id: 'linux', label: 'Linux', kind: 'infra' },
@@ -52,8 +53,6 @@ export const tools: Tool[] = [
   { id: 'iso-27001', label: 'ISO 27001 et 27002', kind: 'concept' },
   { id: 'mvc', label: 'MVC', kind: 'concept' },
   { id: 'dao', label: 'DAO', kind: 'concept' },
-  // « Fullstack » est trop vague : à remplacer par la vraie pile de l'application de notes.
-  { id: 'fullstack', label: 'Fullstack', kind: 'concept' },
 ];
 
 const byId = new Map(tools.map((t) => [t.id, t]));

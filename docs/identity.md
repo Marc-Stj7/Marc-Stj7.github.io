@@ -9,10 +9,10 @@ Version 1.0 du 21/12/2026. Ce document fixe **qui parle, pour dire quoi, et comm
 | Nom | `theportfolio` (affiché `~/theportfolio`, en police de terminal) |
 | Nature | Portfolio technique, conçu et documenté comme un vrai projet logiciel |
 | Auteur | Marcel M. SOTODJI, seul auteur |
-| Objectif | Obtenir un stage de fin d'études, puis servir de vitrine durable |
+| Objectif | Obtenir un stage, un emploi ou une mission freelance, puis servir de vitrine durable |
 | Publics | Recruteurs RH, responsables techniques, équipes sécurité, banques et institutions |
 | Versions | Statique (GitHub Pages) et complète (API Fastify et PostgreSQL), sur un même catalogue |
-| Promesse | Chaque compétence affichée est prouvée par un projet ; chaque fait est vérifiable ou marqué « À compléter » |
+| Promesse | Chaque compétence affichée est prouvée par un projet ; chaque fait affiché est vérifiable, un fait inconnu est masqué |
 | Langue | Français ; anglais prévu |
 | Licence des polices | OFL (National Park, Red Hat Mono, auto-hébergées) |
 
@@ -45,7 +45,7 @@ La devise dit **comment** j'apprends ; le principe dit **ce qui me guide**. Ils 
 
 | Profil | Rôle dans le fil rouge | Preuves sur le site |
 |---|---|---|
-| Développement (backend, full-stack) | L'outil | cypki, Orchestrateur PKI, SmartMaterio, EcoPoint, Quizy |
+| Développement (backend, full-stack) | L'outil | cypki, SmartMaterio, EcoPoint, Quizy |
 | Gouvernance et risques | La boussole | Analyse de risques EBIOS RM, dossier sécurité de Quizy |
 | Sécurité opérationnelle et pentest | Les preuves de terrain | Laboratoire SOC avec Wazuh, pfSense et Sysmon ; tests d'intrusion sur DVWA et Metasploitable |
 | DevSecOps | La méthode | Chaînes CI/CD de Quizy et de theportfolio, SBOM, analyse des dépendances |
@@ -69,16 +69,16 @@ La devise dit **comment** j'apprends ; le principe dit **ce qui me guide**. Ils 
 
 ### En 30 secondes (début d'entretien, résumé LinkedIn)
 
-> Je suis en dernière année du cycle ingénieur, après un BTS Cybersécurité. Mon fil rouge, c'est la sécurité guidée par les normes : je développe en Java et Spring Boot, j'ai monté un laboratoire SOC avec Wazuh, je pratique le pentest en laboratoire et j'ai mené une analyse de risques EBIOS RM. Je cherche un stage de fin d'études où la rigueur compte.
+> Je suis en dernière année du cycle ingénieur, après un BTS Cybersécurité. Mon fil rouge, c'est la sécurité guidée par les normes : je développe en Java et Spring Boot, j'ai monté un laboratoire SOC avec Wazuh, je pratique le pentest en laboratoire et j'ai mené une analyse de risques EBIOS RM. Je cherche un stage, un emploi ou une mission où la rigueur compte.
 
 ### En 2 minutes (présentation en entretien)
 
 1. **Qui :** parcours BTS Cybersécurité puis cycle ingénieur ; la devise.
 2. **Ce qui me guide :** « Sans normes, c'est la dérive », illustré par l'analyse EBIOS RM.
-3. **Une preuve technique :** cypki (projet de BTS, PKI, Java Spring) ou Quizy (CI/CD sécurisée, dossier de sécurité).
+3. **Une preuve technique :** cypki (projet de BTS, PKI, Java) ou Quizy (CI/CD sécurisée, dossier de sécurité).
 4. **Une preuve de terrain :** le laboratoire SOC ou les tests d'intrusion en laboratoire.
 5. **Ma méthode :** spécifier, modéliser, construire, sécuriser, documenter ; l'IA encadrée et déclarée.
-6. **Ce que je cherche :** le stage, le type d'organisation, ce que j'apporte.
+6. **Ce que je cherche :** stage, emploi ou mission, le type d'organisation, ce que j'apporte.
 
 ## Ton et voix
 
@@ -88,7 +88,7 @@ La devise dit **comment** j'apprends ; le principe dit **ce qui me guide**. Ils 
 | L'auteur parle à la première personne | « Je réponds par e-mail. » |
 | Phrases courtes, verbes d'action, aucun jargon gratuit | « Le déchiffrement se fait dans votre navigateur. » |
 | Factuel plutôt que superlatif | « MVP terminé » plutôt que « expert reconnu » |
-| Un fait inconnu reste inconnu | « À compléter », ou le bloc est masqué |
+| Un fait inconnu reste inconnu | Le champ ou le bloc est masqué |
 | Les termes techniques restent exacts | « empreinte SHA-256 salée », pas « adresse cryptée » |
 
 Mots à éviter : « expert », « passionné » sans preuve, « maîtrise parfaite », « ingénieur » (avant le diplôme), « en direct » pour `cypki`.
@@ -96,12 +96,12 @@ Mots à éviter : « expert », « passionné » sans preuve, « maîtrise parfa
 ## Règles de présentation
 
 1. Même titre, même devise et même principe sur le site, le CV, LinkedIn et GitHub.
-2. Les projets phares sont toujours présentés dans le même ordre : cypki, Orchestrateur PKI, Quizy.
+2. Les projets phares sont toujours présentés dans le même ordre : cypki, Quizy.
 3. Un projet a un nom précis ; jamais « Projets Angular » ou « Scripts ».
 4. Le rôle de l'IA est déclaré sur chaque projet où il est connu.
 5. Aucun tiers nommé (enseignant, intervenant, entreprise d'un entretien) sans son accord.
 6. Aucune donnée personnelle non publique sur le site : téléphone et e-mail sont dans le coffre recruteur.
-7. Le code privé (cypki) se montre par des documents, des diagrammes et une démonstration en entretien, jamais par une copie.
+7. Le code privé (cypki) se montre par des documents, des diagrammes et une démonstration en entretien, jamais par une copie du dépôt. Seul l'extrait autorisé par l'auteur est publié dans la fiche.
 
 ## Cohérence des canaux
 
@@ -121,7 +121,7 @@ Pour la future version anglaise, les termes suivants sont fixés :
 |---|---|
 | Étudiant en Software et DevSecOps Engineering | Software and DevSecOps Engineering student |
 | Dernière année du cycle ingénieur | Final year of the engineering degree |
-| Stage de fin d'études | End-of-studies internship |
+| Ouvert aux opportunités : stage, emploi ou mission freelance | Open to opportunities: internship, job or freelance work |
 | Apprendre, désapprendre et réapprendre en continu | Learn, unlearn and relearn, continuously |
 | Sans normes, c'est la dérive | Without standards, things drift |
 | Projet phare | Featured project |

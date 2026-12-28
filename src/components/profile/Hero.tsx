@@ -9,7 +9,7 @@ export function Hero({ primary }: { primary?: { label: string; url: string } }) 
         <div className="min-w-0">
           <p className="text-xl"><span className="font-bold">{profile.name}</span>, {profile.status.toLowerCase()}</p>
           <p className="mt-2 text-xl font-bold text-brass">{profile.seeking}</p>
-          <p className="mt-2 text-mist">{profile.education.join(', ')}</p>
+          <ul className="mt-2 text-mist">{profile.education.map((e) => <li key={e}>{e}</li>)}</ul>
           <ul className="mt-6 space-y-1 text-xl">
             {profile.domains.map((d) => <li key={d}>{d}</li>)}
           </ul>

@@ -21,7 +21,7 @@ try {
   check('titre en haut de page', /Étudiant en Software et DevSecOps Engineering/.test(await h1.innerText()));
   const [hBox, termBox] = await Promise.all([h1.boundingBox(), page.locator('#terminal-input').boundingBox()]);
   check('titre au-dessus du terminal', hBox.y + hBox.height <= termBox.y, `${Math.round(hBox.y + hBox.height)} <= ${Math.round(termBox.y)}`);
-  check('recherche de stage et BTS visibles', (await page.getByText('Recherche un stage de fin d’études').first().isVisible()) && (await page.getByText('BTS Cybersécurité (Sénégal)').first().isVisible()));
+  check('recherche et parcours visibles', (await page.getByText('Ouvert aux opportunités : stage, emploi ou mission freelance').first().isVisible()) && (await page.getByText('BTS Cybersécurité (Sénégal)').first().isVisible()));
   check('statut visible', await page.getByText(/dernière année du cycle ingénieur/i).first().isVisible());
   check('aucun défilement horizontal à 360 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
@@ -50,7 +50,7 @@ try {
   }
   // Compétences, documents : parcours complet sans téléchargement
   await page.getByRole('button', { name: 'PKI et certificats X.509', exact: true }).click();
-  check('filtre par compétence', page.url().includes('competence=pki-x509') && (await page.locator('#projets ul > li').count()) === 2);
+  check('filtre par compétence', page.url().includes('competence=pki-x509') && (await page.locator('#projets ul > li').count()) === 1);
   await page.getByRole('button', { name: 'Retirer ce filtre' }).click();
   // Cartographie : un clic sur le projet révèle ses documents, ou la raison de leur absence.
   await page.locator('#documents').getByRole('button', { name: /^cypki/ }).click();
@@ -65,6 +65,35 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   check('Échap ferme le document et rend le focus', (await page.getByRole('dialog').count()) === 0 && (await visualiser.evaluate((e) => e === document.activeElement)));
+  // Bouton Retour du navigateur : il ferme la fiche ou le document, sans quitter le site.
+  const sansFiche = page.url();
+  const carte = page.locator('#projets li button').first();
+  await carte.click();
+  await page.getByRole('dialog').waitFor();
+  await page.goBack();
+  await page.waitForTimeout(300);
+  check('Retour ferme la fiche sans quitter le site', page.url() === sansFiche && (await page.getByRole('dialog').count()) === 0, page.url());
+  if (!page.url().startsWith(url)) await page.goto(url);
+  const entrees = await page.evaluate(() => window.history.length);
+  await carte.click();
+  await page.getByRole('button', { name: 'Fermer la fiche' }).click();
+  await page.waitForTimeout(300);
+  await carte.click();
+  await page.getByRole('button', { name: 'Fermer la fiche' }).click();
+  await page.waitForTimeout(300);
+  check('fermer une fiche ne remplit pas l’historique', (await page.evaluate(() => window.history.length)) <= entrees + 1 && !page.url().includes('projet='));
+  await page.goto(`${url}?projet=cypki`);
+  await page.getByRole('button', { name: 'Fermer la fiche' }).click();
+  await page.waitForTimeout(300);
+  check('lien direct vers une fiche : la fermer reste sur le site', page.url().startsWith(url) && !page.url().includes('projet='));
+  // Un fait non confirmé est masqué (RG-12) : aucune fiche n'affiche « À compléter ».
+  const ids = await page.evaluate(async () => (await (await window.fetch('/data/catalog.v1.json')).json()).projects.map((p) => p.id));
+  const incompletes = [];
+  for (const id of ids) {
+    await page.goto(`${url}?projet=${id}`);
+    if (/À compléter/i.test(await page.getByRole('dialog').innerText())) incompletes.push(id);
+  }
+  check('aucune fiche n’affiche « À compléter »', ids.length > 0 && incompletes.length === 0, incompletes.join(', '));
   check('aucune erreur dans la console', errors.length === 0, errors.join(' | ').slice(0, 200));
 } finally {
   await browser.close();

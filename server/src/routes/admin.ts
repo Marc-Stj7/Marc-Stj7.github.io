@@ -14,10 +14,12 @@ declare module 'fastify' {
 }
 
 const TOKEN = /^Bearer ([A-Za-z0-9._~-]{32,200})$/;
-const adminLimit = { rateLimit: { max: 60, timeWindow: '1 minute' } };
 
 export async function adminRoutes(app: FastifyInstance, { repos, now }: AppContext): Promise<void> {
   app.decorateRequest('adminId', null);
+
+  // RG-23 : avant le contrôle du jeton, pour compter aussi les essais refusés. Un seul compteur pour toutes les routes.
+  app.addHook('onRequest', app.rateLimit({ max: 60, timeWindow: '1 minute' }));
 
   app.addHook('onRequest', async (req: FastifyRequest, reply: FastifyReply) => {
     const match = TOKEN.exec(req.headers.authorization ?? '');
@@ -31,12 +33,12 @@ export async function adminRoutes(app: FastifyInstance, { repos, now }: AppConte
   const audit = (req: FastifyRequest, action: string, entity: string, entityId: string | null) =>
     repos.admin.addAudit({ adminId: req.adminId, action, entity, entityId, at: now() });
 
-  app.get<{ Querystring: { status?: ContactStatus } }>('/messages', { schema: { querystring: statusQuery(CONTACT_STATUSES) }, config: adminLimit }, async (req) =>
+  app.get<{ Querystring: { status?: ContactStatus } }>('/messages', { schema: { querystring: statusQuery(CONTACT_STATUSES) } }, async (req) =>
     repos.inbox.listContactMessages(req.query.status));
 
   app.patch<{ Params: { id: string }; Body: { status: ContactStatus } }>(
     '/messages/:id',
-    { schema: { params: idParam, body: contactStatusBody }, config: adminLimit },
+    { schema: { params: idParam, body: contactStatusBody } },
     async (req, reply) => {
       const current = await repos.inbox.getContactMessage(req.params.id);
       if (!current) return reply.code(404).send({ error: 'not_found' });
@@ -49,12 +51,12 @@ export async function adminRoutes(app: FastifyInstance, { repos, now }: AppConte
     },
   );
 
-  app.get<{ Querystring: { status?: AccessStatus } }>('/access-requests', { schema: { querystring: statusQuery(ACCESS_STATUSES) }, config: adminLimit }, async (req) =>
+  app.get<{ Querystring: { status?: AccessStatus } }>('/access-requests', { schema: { querystring: statusQuery(ACCESS_STATUSES) } }, async (req) =>
     repos.inbox.listAccessRequests(req.query.status));
 
   app.patch<{ Params: { id: string }; Body: { status: AccessStatus } }>(
     '/access-requests/:id',
-    { schema: { params: idParam, body: accessStatusBody }, config: adminLimit },
+    { schema: { params: idParam, body: accessStatusBody } },
     async (req, reply) => {
       const current = await repos.inbox.getAccessRequest(req.params.id);
       if (!current) return reply.code(404).send({ error: 'not_found' });
@@ -67,7 +69,7 @@ export async function adminRoutes(app: FastifyInstance, { repos, now }: AppConte
     },
   );
 
-  app.get<{ Querystring: { from?: string; to?: string } }>('/stats', { schema: { querystring: statsQuery }, config: adminLimit }, async (req, reply) => {
+  app.get<{ Querystring: { from?: string; to?: string } }>('/stats', { schema: { querystring: statsQuery } }, async (req, reply) => {
     const today = now();
     const to = req.query.to ?? utcDay(today);
     const from = req.query.from ?? utcDay(new Date(today.getTime() - 29 * 86_400_000));
@@ -76,14 +78,14 @@ export async function adminRoutes(app: FastifyInstance, { repos, now }: AppConte
     return { from, to, rows: await repos.stats.summary(from, to) };
   });
 
-  app.get<{ Params: { id: string } }>('/projects/:id', { schema: { params: idParam }, config: adminLimit }, async (req, reply) => {
+  app.get<{ Params: { id: string } }>('/projects/:id', { schema: { params: idParam } }, async (req, reply) => {
     const project = await repos.catalog.getProject(req.params.id, { publishedOnly: false });
     return project ?? reply.code(404).send({ error: 'not_found' });
   });
 
   app.put<{ Params: { id: string }; Body: { project: unknown; published: boolean } }>(
     '/projects/:id',
-    { schema: { params: idParam, body: projectBody }, config: adminLimit },
+    { schema: { params: idParam, body: projectBody } },
     async (req, reply) => {
       try {
         const project = validateProject(req.body.project, new Set(await repos.catalog.listToolIds()));
@@ -98,19 +100,19 @@ export async function adminRoutes(app: FastifyInstance, { repos, now }: AppConte
     },
   );
 
-  app.delete<{ Params: { id: string } }>('/projects/:id', { schema: { params: idParam }, config: adminLimit }, async (req, reply) => {
+  app.delete<{ Params: { id: string } }>('/projects/:id', { schema: { params: idParam } }, async (req, reply) => {
     const deleted = await repos.catalog.deleteProject(req.params.id);
     if (!deleted) return reply.code(404).send({ error: 'not_found' });
     await audit(req, 'project.delete', 'projet', req.params.id);
     return reply.code(204).send();
   });
 
-  app.post('/exports', { config: adminLimit }, async (req, reply) => {
+  app.post('/exports', async (req, reply) => {
     const result = await exportStatic(repos, now(), req.adminId);
     await audit(req, 'export.create', 'export_statique', result.record.id);
     return reply.code(201).send({ export: result.record, snapshot: result.snapshot });
   });
 
-  app.get<{ Querystring: { limit: number } }>('/audit', { schema: { querystring: auditQuery }, config: adminLimit }, async (req) =>
+  app.get<{ Querystring: { limit: number } }>('/audit', { schema: { querystring: auditQuery } }, async (req) =>
     repos.admin.listAudit(req.query.limit));
 }

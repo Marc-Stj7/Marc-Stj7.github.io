@@ -9,7 +9,7 @@ Deux versions, un même code :
 | Version | Contenu | Hébergement |
 |---|---|---|
 | Statique | Tout le site, sans serveur | GitHub Pages |
-| Complète | Le même site, plus contact, demandes de code recruteur, statistiques anonymes et administration (API Fastify et PostgreSQL, dossier `server/`) | GitHub Pages, Render et Neon, offres gratuites |
+| Complète (en cours : l'API est testée, les écrans restent à faire) | Le même site, plus contact, demandes de code recruteur, statistiques anonymes et administration (API Fastify et PostgreSQL, dossier `server/`) | GitHub Pages, Render et Neon, offres gratuites |
 
 ## Lancer
 

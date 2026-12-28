@@ -13,5 +13,5 @@
   - *Fonctions serverless* : connexions PostgreSQL plus délicates, limites d'exécution des offres gratuites.
 - **Conséquences :**
   - Démarrage rapide et faible empreinte mémoire, adaptés à l'offre gratuite.
-  - Le backend Java reste démontré par cypki, l'Orchestrateur PKI et SmartMaterio.
+  - Le backend Java reste démontré par cypki et SmartMaterio.
   - Quatre dépendances de production seulement, auditées en CI (`npm audit`).

@@ -49,7 +49,7 @@ Version 2.0 du 21/12/2026. Les sections marquées **(version complète)** n'exis
 
 | Réf. | Règle |
 |---|---|
-| RG-01 | Un fait non confirmé ne s'affiche pas : le champ reste absent, ou le site affiche « À compléter ». |
+| RG-01 | Un fait non confirmé ne s'affiche pas : le champ ou le bloc est masqué. Seule exception : les commandes `cypki` du terminal, qui disent que la sortie réelle reste à compléter. |
 | RG-02 | Un identifiant est stable : minuscules, chiffres et tirets (`spring-boot`). |
 | RG-03 | Un semestre n'existe que pour un projet académique ou de diplôme. |
 | RG-04 | Les dates d'un projet sont au format `AAAA-MM`, dans l'ordre début, fin du MVP, fin. |
@@ -101,7 +101,7 @@ Barre fixe : Pipeline, Projets, Compétences, Documents, Labo, Accès recruteur.
 | `help` | Liste les commandes |
 | `whoami` | Affiche le profil, la devise et le principe de gouvernance |
 | `mindset` | Affiche la posture d'apprentissage, le principe de gouvernance et l'usage de l'IA |
-| `cypki --help`, `cypki status`, `cypki verify` | Affiche une démonstration de `cypki`, signalée comme simulation |
+| `cypki --help` | Affiche l'aide réelle de `cypki`, recopiée et signalée comme simulation ; les autres commandes de l'outil sont reconnues, sans sortie |
 | `pipeline` | Affiche les 4 phases de travail |
 | `opsec` | Explique la gestion des secrets |
 | `rex` | Résume les retours d'expérience |
@@ -165,7 +165,7 @@ Trois entrées : lien `#access=<code>`, commande `unlock`, bouton « Accès recr
 | Verrouillé | Bouton dans la barre de navigation |
 | Déchiffrement | « Déchiffrement… », bouton inactif |
 | Ouvert | Bandeau avec téléphone, e-mail, disponibilités, liens, et bouton « Verrouiller » |
-| Échec | « Code non reconnu. Vérifiez qu'il est complet ou demandez-en un nouveau. » Version complète : lien « Demander un code » |
+| Échec | « Code non reconnu. Vérifiez qu'il est complet ou demandez-en un nouveau en réponse à ma candidature. » Version complète : lien « Demander un code » |
 
 Le fonctionnement cryptographique est décrit dans [06-securite.md](06-securite.md).
 

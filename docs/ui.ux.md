@@ -9,7 +9,7 @@ Version 1.0 du 21/12/2026. Elle décrit **comment le site se comporte et à quoi
 | Comprendre en 10 secondes | Titre, domaines, devise et projets phares visibles sans défiler sur un écran large |
 | Prouver en 3 minutes | Fiche projet toujours dans le même ordre : problème, architecture, décisions, code, preuves |
 | Statique d'abord | Rien d'affiché n'attend le serveur ; seuls les envois de formulaire l'attendent |
-| Honnêteté visible | « Simulation », « À compléter », rôle de l'IA et avancement affichés tels quels |
+| Honnêteté visible | « Simulation » signalée ; rôle de l'IA et avancement affichés seulement s'ils sont confirmés |
 | Clavier et lecteur d'écran d'abord | Tout est utilisable sans souris ; chaque changement d'état est annoncé |
 | Un seul élément fort | Le terminal attire l'œil ; le reste est sobre |
 | Rien de caché dans le navigateur | Aucun cookie, aucun stockage local de secret ; codes et jetons en mémoire seulement |
@@ -94,7 +94,7 @@ Les textes d'échec existent déjà dans `src/services/dataProvider.ts` : l'écr
 |---|---|
 | Aucun REX publié | Section masquée ; `rex` le dit dans le terminal |
 | Projet sans document | Raison confirmée (dépôt privé, confidentiel, non rédigé) ou « Aucun document n'a encore été ajouté » |
-| Champ non confirmé | Bloc masqué, ou « À compléter » dans les documents |
+| Champ non confirmé | Bloc masqué sur le site ; « À compléter » dans les documents |
 | Filtre sans résultat | Phrase qui le dit, et bouton « Tous » |
 | Version statique | Section Contact réduite aux liens publics, sans formulaire inactif |
 

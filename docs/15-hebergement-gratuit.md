@@ -66,6 +66,8 @@ cd .. && npm run build && cd server
 npm run db:seed -- ../dist/data/catalog.v1.json
 ```
 
+   Attention : `db:seed` remplace tout le catalogue. Un nouvel import efface les brouillons, les modifications faites par l'API et les traductions ; lancer `npm run export:static` avant (il ne sauve que le contenu publié).
+
 5. Créer l'administrateur et son jeton : générer le jeton dans KeePassXC (48 caractères, lettres et chiffres), puis `npm run token:hash` (saisie masquée) et exécuter les deux `INSERT` affichés (`administrateur`, puis `jeton_api` avec une expiration à 90 jours).
 
 ### 2. API sur Render
@@ -81,7 +83,7 @@ npm run db:seed -- ../dist/data/catalog.v1.json
 | `DATABASE_URL` | Chaîne de connexion de `portfolio_app` (`sslmode=require`) |
 | `ALLOWED_ORIGINS` | `https://marc-stj7.github.io` |
 | `IP_HASH_SALT` | 48 caractères aléatoires générés dans KeePassXC |
-| `TRUST_PROXY` | `true` |
+| `TRUST_PROXY` | `1` pour commencer, puis vérifier avec le contrôle « adresse forgée » ci-dessous. Jamais `true` : les limites d'envoi deviennent contournables |
 
 4. Vérifier : `https://<service>.onrender.com/api/health` répond `{"status":"ok","storage":"postgres"}` (première requête lente : réveil).
 
@@ -100,6 +102,7 @@ npm run db:seed -- ../dist/data/catalog.v1.json
 | Appel depuis une autre origine | Refusé par CORS |
 | Route d'administration sans jeton | 401 |
 | 6 envois de formulaire en 10 minutes | Le 6e reçoit 429 |
+| 6 envois avec un en-tête `X-Forwarded-For` différent à chaque fois (adresse forgée) | Le 6e reçoit quand même 429 ; sinon, `TRUST_PROXY` est trop grand |
 
 ## Limites et risques
 
@@ -115,12 +118,12 @@ npm run db:seed -- ../dist/data/catalog.v1.json
 
 | Jour | Tâche | Résultat attendu |
 |---|---|---|
-| Lun. 22/12 | Relire le contenu, publier la **version statique** (priorité absolue) | Site en ligne, recette mobile faite |
-| Mar. 23/12 | Créer la base Neon, migrer, importer le catalogue ; créer le service Render | `/api/health` et `/api/v1/catalog` en ligne |
-| Mer. 24/12 | **Rien de prévu** : examen final de la certification pentest | — |
-| Jeu. 25/12 | Jeton d'administration, contrôles de sécurité du tableau ci-dessus | API vérifiée |
-| Ven. 26/12 | Mettre à jour CV et lettre : liens vers le site, le dépôt et l'API | Candidatures prêtes |
-| Sam. 27/12 | Envoyer les premières candidatures | — |
+| Mar. 22/12 | Relire le contenu, publier la **version statique** (priorité absolue) | Site en ligne, recette mobile faite |
+| Mer. 23/12 | Créer la base Neon, migrer, importer le catalogue ; créer le service Render | `/api/health` et `/api/v1/catalog` en ligne |
+| Jeu. 24/12 | **Rien de prévu** : examen final de la certification pentest | — |
+| Ven. 25/12 | Jeton d'administration, contrôles de sécurité du tableau ci-dessus | API vérifiée |
+| Sam. 26/12 | Mettre à jour CV et lettre : liens vers le site, le dépôt et l'API | Candidatures prêtes |
+| Dim. 27/12 | Envoyer les premières candidatures | — |
 
 Les formulaires de contact et l'écran d'administration (phase 3) viennent après les premières candidatures : la version statique et l'API en ligne suffisent pour les montrer en entretien.
 

@@ -40,7 +40,7 @@ export function Terminal() {
         setEntries((e) => [...e.filter((x) => x.id !== id), entry]);
       };
       show('Déchiffrement…', 'muted');
-      void unlock(r.code).then((ok) => (ok ? show('Coffre ouvert. Les informations sont en haut de la page.', 'ok') : show("Code non reconnu. Vérifiez qu’il est complet ou demandez-en un nouveau.", 'error')));
+      void unlock(r.code).then((ok) => (ok ? show('Coffre ouvert. Les informations sont en haut de la page.', 'ok') : show("Code non reconnu. Vérifiez qu’il est complet ou demandez-en un nouveau en réponse à ma candidature.", 'error')));
       return;
     }
     setEntries((e) => [...e, { id, command, lines: r.lines }]);

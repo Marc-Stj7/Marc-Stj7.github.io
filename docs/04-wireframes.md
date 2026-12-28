@@ -29,8 +29,8 @@ Version 2.0 du 21/12/2026. Les écrans marqués **(version complète)** n'appara
 | Projets  [Tous] [R&D et PKI] [Sécurité op.] [Systèmes et CLI] [IA] [Fondations]|
 |          Cadre : [Tous] [Académiques] [Diplôme] [Personnels]                   |
 | +-----------------------+ +-----------------------+ +------------------------+ |
-| | cypki (phare)         | | Orchestrateur PKI     | | Quizy (phare)          | |
-| | Diplôme · MVP terminé | | (phare)               | | MVP terminé            | |
+| | cypki (phare)         | | Quizy (phare)         | | theportfolio           | |
+| | Diplôme · MVP terminé | | MVP terminé           | | Personnel · En cours   | |
 | +-----------------------+ +-----------------------+ +------------------------+ |
 | +-----------------------+ +-----------------------+ +------------------------+ |
 | | Laboratoire SOC       | | Tests d’intrusion     | | Analyse de risques     | |
@@ -40,7 +40,7 @@ Version 2.0 du 21/12/2026. Les écrans marqués **(version complète)** n'appara
 | | SmartMaterio          | | EcoPoint              | | Automatisation système | |
 | | Académique · S3 · MVP | | MVP terminé           | | en Bash, Python, …     | |
 | +-----------------------+ +-----------------------+ +------------------------+ |
-| … 17 cartes au total, chacune avec un nom précis                               |
+| … 15 cartes au total, chacune avec un nom précis                               |
 +--------------------------------------------------------------------------------+
 | Compétences (par domaine)        | Langues | Centres d'intérêt                 |
 | [Backend Java] [PKI] [SOC] [Gouvernance et risques] …                          |
@@ -61,8 +61,8 @@ Les noms de cartes viennent de `src/data/projects.ts` ; la maquette n'en montre 
 
 ```text
 +--------------------------------------------------------------+
-| Orchestrateur PKI                                  [Fermer]  |
-| Java, Spring Boot                                            |
+| cypki                                              [Fermer]  |
+| Java, Maven, Bouncy Castle, PKI, X.509                       |
 | Avancement : …   Cadre : …   Rôle de l'IA : …                |
 | (chaque valeur affichée seulement si elle est confirmée)     |
 +--------------------------------------------------------------+
@@ -204,7 +204,7 @@ Chaque état a une couleur, une icône et un texte. Le message d'état est annon
 +---------------------------+ +-------------------------+ +---------------------------+
 | Export                    | | Statistiques (30 j)     | | Journal                   |
 | [Exporter le catalogue]   | | page_view   accueil  42 | | 21/12 10:05 contact.read  |
-| 17 projets                | | project_open cypki   9  | | 21/12 09:58 export.create |
+| 15 projets                | | project_open cypki   9  | | 21/12 09:58 export.create |
 | SHA-256 : 3f2a…           | | document_open dat    4  | | …                         |
 | [Télécharger le JSON]     | |                         | |                           |
 +---------------------------+ +-------------------------+ +---------------------------+
@@ -235,7 +235,7 @@ Les chiffres de cette maquette sont des exemples de mise en page, pas des mesure
 | Filtre [Tous           v]  |
 | [cypki                  ]  |
 | [Quizy                  ]  |
-| [Orchestrateur PKI      ]  |
+| [Laboratoire SOC        ]  |
 +----------------------------+
 | Contact (complète)         |
 | [Message] [Code recruteur] |

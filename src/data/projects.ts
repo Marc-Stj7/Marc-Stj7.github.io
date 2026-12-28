@@ -62,7 +62,7 @@ export const deliverableLabels: Record<Deliverable, string> = {
   'infra-tests': 'Tests de conteneurs',
 };
 
-// Faits issus de docs/05-contenu.md et des réponses de l'auteur (21/12/2026). Ne rien ajouter sans confirmation.
+// Faits issus de docs/05-contenu.md et des réponses de l'auteur (21/12/2026 et 27/12/2026). Ne rien ajouter sans confirmation.
 export const projects: Project[] = [
   {
     id: 'cypki',
@@ -72,34 +72,44 @@ export const projects: Project[] = [
     isFlagship: true,
     origin: 'diploma',
     status: 'mvp',
-    aiRole: 'manual',
-    stack: ['java', 'spring-boot', 'pki', 'x509', 'cli'],
-    problem: "Piloter, inspecter et automatiser les opérations d’une infrastructure à clés publiques depuis un terminal.",
-    decisions: [],
-    deliverables: [],
-    securityNotes: [],
+    dates: { start: '2026-04', mvpEnd: '2026-07' },
+    stack: ['java', 'maven', 'bouncy-castle', 'pki', 'x509', 'cli'],
+    problem: "Piloter, inspecter et automatiser les opérations d’une infrastructure à clés publiques depuis un terminal : autorités racines et intermédiaires, certificats finaux, listes de révocation (CRL), signature et chiffrement de documents, diagnostic de la PKI.",
+    decisions: [
+      { choice: 'Architecture découpée en modules Maven', reason: 'Domaine, cryptographie, fichiers, services et ligne de commande sont séparés, pour isoler les responsabilités.' },
+      { choice: 'Aucune clé privée écrite en clair', reason: 'L’écriture est refusée sans mot de passe. La clé est chiffrée en AES-256 (PKCS#8), puis le mot de passe est effacé de la mémoire.' },
+    ],
+    codeSnippet: {
+      language: 'java',
+      filename: 'KeyPairGeneratorService.java (extrait)',
+      code: `public KeyPair generateRSA(int keySize) throws KeyGenerationException {
+    if (keySize < AlgorithmConstants.MIN_RSA_KEY_SIZE) {
+        throw new KeyGenerationException(
+                "Taille de clé RSA insuffisante : " + keySize
+                        + " bits. Minimum : " + AlgorithmConstants.MIN_RSA_KEY_SIZE);
+    }
+    try {
+        KeyPairGenerator generator =
+                KeyPairGenerator.getInstance(AlgorithmConstants.RSA, AlgorithmConstants.BC);
+        generator.initialize(
+                new RSAKeyGenParameterSpec(keySize, RSAKeyGenParameterSpec.F4),
+                SECURE_RANDOM);
+        return generator.generateKeyPair();
+    } catch (NoSuchAlgorithmException | NoSuchProviderException
+             | InvalidAlgorithmParameterException e) {
+        throw new KeyGenerationException(
+                "Échec génération RSA-" + keySize + ". BC initialisé ? "
+                        + "Appeler BouncyCastleProviderInitializer.initialize() d'abord.", e);
+    }
+}
+
+public BigInteger generateSerial() {
+    return new BigInteger(128, SECURE_RANDOM).abs().setBit(0);
+}`,
+    },
+    deliverables: ['cdc', 'daf', 'dat', 'data-model'],
+    securityNotes: ['Clés RSA de moins de 2 048 bits refusées.'],
     documentsAbsence: 'private-repo',
-  },
-  {
-    id: 'orchestrateur-pki',
-    title: 'Orchestrateur PKI',
-    subtitle: 'Un backend Spring Boot pour le cycle de vie des certificats X.509',
-    category: 'pki-security',
-    isFlagship: true,
-    aiRole: 'manual',
-    stack: ['java', 'spring-boot', 'sql', 'docker'],
-    problem: "Émettre des certificats X.509, vérifier leur validité et leur chaîne de confiance, et contrôler leur révocation.",
-    decisions: [],
-    mermaidDiagram: `flowchart LR
-  Client --> API[API Spring Boot]
-  API --> Emission[Émission]
-  API --> Validation[Validation X.509]
-  Validation --> Chaine[Chaîne de confiance]
-  Validation --> Revocation[Révocation CRL et OCSP]
-  Emission --> DB[(Base SQL)]
-  Validation --> DB`,
-    deliverables: [],
-    securityNotes: [],
   },
   {
     id: 'labo-soc-wazuh',
@@ -124,8 +134,9 @@ export const projects: Project[] = [
     subtitle: 'Exploitation de vulnérabilités en laboratoire et rapports de tests d’intrusion rédigés avec un enseignant',
     category: 'security-ops',
     isFlagship: false,
+    origin: 'academic',
     stack: ['metasploit', 'dvwa', 'metasploitable'],
-    problem: 'Exploiter les vulnérabilités d’applications et de systèmes volontairement vulnérables, puis valider et documenter chaque intrusion.',
+    problem: 'Exploiter les vulnérabilités d’applications et de systèmes volontairement vulnérables, puis valider et documenter chaque intrusion. Services attaqués avec Metasploit : Telnet, SMB et HTTP.',
     decisions: [],
     deliverables: [],
     securityNotes: ['Tests réalisés uniquement en laboratoire, sur des cibles conçues pour cela.'],
@@ -152,7 +163,7 @@ export const projects: Project[] = [
     origin: 'personal',
     status: 'design',
     stack: [],
-    problem: 'Disposer d’un terrain d’entraînement isolé où rejouer des attaques et vérifier leur détection.',
+    problem: 'Disposer d’un terrain d’entraînement isolé où rejouer des attaques et vérifier leur détection. Le projet est documenté ; sa réalisation attend des ressources matérielles suffisantes.',
     decisions: [],
     deliverables: [],
     securityNotes: [],
@@ -164,6 +175,8 @@ export const projects: Project[] = [
     category: 'sys-terminal',
     isFlagship: false,
     origin: 'academic',
+    semester: 'S2',
+    status: 'mvp',
     stack: ['java', 'mysql', 'mvc', 'dao', 'cli'],
     problem: "Gérer l’administration d’une école depuis un terminal, en interaction directe avec le système d’exploitation.",
     decisions: [],
@@ -178,7 +191,7 @@ export const projects: Project[] = [
     isFlagship: false,
     aiRole: 'ai-assisted',
     stack: ['linux', 'bash', 'python', 'powershell', 'sqlite'],
-    problem: 'Automatiser les sauvegardes de bases SQL, la surveillance des certificats et les contrôles système ; vérifier les prérequis d’un outil et l’installer quand c’est possible avant de lancer un script ; accélérer le quotidien (variables d’environnement, commande « mysqlite » pour SQLite).',
+    problem: 'Automatiser les sauvegardes de bases SQL, la surveillance des certificats et les contrôles système ; vérifier les prérequis d’un outil et l’installer quand c’est possible avant de lancer un script ; mettre en place un nouveau projet ; accélérer le quotidien (variables d’environnement, commande « mysqlite » pour SQLite).',
     decisions: [],
     deliverables: [],
     securityNotes: [],
@@ -198,11 +211,12 @@ export const projects: Project[] = [
   {
     id: 'notes-personnelles',
     title: 'Gestionnaire de notes et d’articles',
-    subtitle: 'Une application fullstack construite à partir de ses documents',
+    subtitle: 'Une application React construite à partir de ses documents',
     category: 'ai-augmented',
     isFlagship: false,
+    status: 'mvp',
     aiRole: 'ai-assisted',
-    stack: ['fullstack', 'sql'],
+    stack: ['react'],
     problem: "Vérifier qu’une spécification complète permet de confier l’implémentation à l’IA en gardant la maîtrise de l’architecture.",
     decisions: [],
     deliverables: ['cdc', 'daf', 'dat', 'data-model'],
@@ -210,6 +224,7 @@ export const projects: Project[] = [
   },
   {
     id: 'quizy',
+    origin: 'personal',
     title: 'Quizy',
     subtitle: 'Plateforme web et ligne de commande de quiz et d’examens blancs, en React et Node.js',
     category: 'ai-augmented',
@@ -217,7 +232,7 @@ export const projects: Project[] = [
     status: 'mvp',
     dates: { start: '2026-11', mvpEnd: '2026-12' },
     aiRole: 'ai-assisted',
-    stack: ['javascript', 'react', 'vite', 'tailwind', 'nodejs', 'github-actions', 'docker'],
+    stack: ['javascript', 'react', 'vite', 'tailwind', 'nodejs', 'cli', 'github-actions', 'docker'],
     problem: 'Organiser ses révisions, dont celles du CEH, avec un vrai système : questions classées par domaine, cours et section, examens blancs fidèles à l’épreuve réelle et suivi des points faibles.',
     decisions: [
       { choice: 'Règles métier pures, partagées par le site et la CLI', reason: 'La ligne de commande réutilise le domaine sans dépendre du navigateur, et le domaine se teste seul.' },
@@ -256,7 +271,7 @@ export const projects: Project[] = [
   {
     id: 'theportfolio',
     title: 'theportfolio',
-    subtitle: 'Ce site : un terminal interactif et un coffre recruteur chiffré, en version statique et en version complète avec API',
+    subtitle: 'Ce site : un terminal interactif et un coffre recruteur chiffré, avec une version à API en cours de développement',
     category: 'ai-augmented',
     isFlagship: false,
     origin: 'personal',
@@ -268,7 +283,7 @@ export const projects: Project[] = [
       { choice: 'Site statique React, sans serveur', reason: "Hébergement gratuit sur GitHub Pages et aucune surface d’attaque côté serveur." },
       { choice: 'Coffre recruteur chiffré dans le navigateur', reason: "Un code par recruteur, une clé de données commune, tout en mémoire : rien dans le stockage du navigateur." },
       { choice: 'CSP en balise meta et en en-têtes Nginx', reason: "GitHub Pages n’accepte pas d’en-têtes personnalisés : la même politique est portée aux deux endroits." },
-      { choice: 'Version complète : API Fastify et PostgreSQL, statique d’abord', reason: "Les visiteurs lisent toujours le catalogue statique ; l’API ne sert qu’au contact, aux statistiques et à l’administration, donc la mise en veille d’un hébergement gratuit ne gêne personne." },
+      { choice: 'Version complète (en cours) : API Fastify et PostgreSQL, statique d’abord', reason: "Les visiteurs lisent toujours le catalogue statique ; l’API ne servira qu’au contact, aux statistiques et à l’administration, donc la mise en veille d’un hébergement gratuit ne gêne personne." },
     ],
     deliverables: ['cdc', 'daf', 'dat', 'data-model', 'sbom'],
     securityNotes: ['Audit des dépendances npm et SBOM CycloneDX à chaque build.', 'Actions GitHub épinglées par empreinte de commit.'],
@@ -284,6 +299,7 @@ export const projects: Project[] = [
     semester: 'S3',
     status: 'mvp',
     stack: ['php', 'java', 'spring-boot', 'angular', 'typescript', 'mysql'],
+    documentsAbsence: 'private-repo',
     problem: "Faire évoluer une première version en PHP vers une architecture séparée, une API REST Spring Boot et un frontend Angular 19, avec un design amélioré et de nouvelles fonctions.",
     decisions: [],
     deliverables: [],
@@ -295,22 +311,11 @@ export const projects: Project[] = [
     subtitle: 'Une application Android de pointage en Java et XML',
     category: 'foundations',
     isFlagship: false,
+    origin: 'academic',
+    semester: 'S3',
     status: 'mvp',
     stack: ['java', 'android', 'xml'],
     problem: 'Valider les notions Android (structure du projet, organisation des dossiers, gestionnaire de paquets, particularités de la plateforme) à travers une application de pointage.',
-    decisions: [],
-    deliverables: [],
-    securityNotes: [],
-  },
-  {
-    id: 'bookhouse',
-    title: 'BookHouse',
-    subtitle: 'Un projet de fin de semestre (sujet et technologies à compléter)',
-    category: 'foundations',
-    isFlagship: false,
-    status: 'done',
-    stack: [],
-    problem: 'À compléter.',
     decisions: [],
     deliverables: [],
     securityNotes: [],

@@ -31,6 +31,9 @@ jobs:
       - run: npm test
       # Règles des captures d'écran (format, poids, taille, EXIF, légendes). Les images de test restent tolérées ici.
       - run: npm run captures:check
+      # Avant une publication, une image de test devient une erreur.
+      - if: github.event_name == 'workflow_dispatch'
+        run: npm run captures:check -- --strict
       # Version complète si la variable de dépôt VITE_API_URL existe (adresse publique, pas un secret) ; statique sinon.
       - run: npm run build
         env:

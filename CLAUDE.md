@@ -28,7 +28,7 @@ Lancer lint, tests et build (site et, si `server/` change, API) avant d'annoncer
 
 ## Contenu
 
-- Ne jamais inventer une commande, un chiffre, un livrable, un lien ou un entretien. Un fait manquant s'affiche « À compléter » ou reste masqué. Liste : `docs/05-contenu.md` (fichier local, non publié).
+- Ne jamais inventer une commande, un chiffre, un livrable, un lien ou un entretien. Un fait manquant est masqué sur le site et s'écrit « À compléter » dans les documents. Liste : `docs/05-contenu.md` (fichier local, non publié).
 - Captures d'écran : `src/data/screenshots.json` et `public/captures/<projet>/`, règles dans `docs/12-formats-donnees.md` ; `npm run captures:check` (et `-- --strict` avant la mise en ligne : les images de test y sont refusées). Ne jamais publier une capture non relue.
 - Titre de projet : toujours un nom précis (nom propre ou « quoi, avec quoi »), jamais « Projets Angular » ou « Scripts ». Un test signale les titres génériques.
 - `cypki` est simulé dans le terminal et doit être signalé comme tel.

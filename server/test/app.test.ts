@@ -194,6 +194,15 @@ describe('administration', () => {
     expect(res.headers['www-authenticate']).toBe('Bearer');
   });
 
+  it('limite aussi les essais de faux jetons, toutes routes confondues (RG-23)', async () => {
+    const { app } = await makeApp();
+    const codes: number[] = [];
+    for (let i = 0; i < 61; i += 1) codes.push((await app.inject({ method: 'GET', url: i % 2 ? '/api/v1/admin/audit' : '/api/v1/admin/messages' })).statusCode);
+    expect(codes.slice(0, 60).every((c) => c === 401)).toBe(true);
+    expect(codes[60]).toBe(429);
+    expect((await app.inject({ method: 'GET', url: '/api/health' })).statusCode).toBe(200);
+  });
+
   it('fait avancer un message selon ses transitions et trace l’action (RG-21, RG-31)', async () => {
     const { app } = await makeApp();
     await app.inject({ method: 'POST', url: '/api/v1/contact', payload: validContact });

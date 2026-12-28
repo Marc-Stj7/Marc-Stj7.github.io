@@ -1,4 +1,7 @@
 import type { SpokenLanguage } from '../types';
 
-// Seule la langue du site est certaine. Ajouter les autres (et leur niveau) uniquement une fois confirmés.
-export const languages: SpokenLanguage[] = [{ id: 'fr', label: 'Français' }];
+// Langues confirmées par l'auteur (27/12/2026). Pas de niveau inventé.
+export const languages: SpokenLanguage[] = [
+  { id: 'fr', label: 'Français' },
+  { id: 'en', label: 'Anglais', level: 'technique' },
+];

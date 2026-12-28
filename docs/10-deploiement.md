@@ -83,7 +83,7 @@ Exécuter après chaque mise en ligne :
 1. Page d'accueil HTTP 200 et absence d'erreur dans la console navigateur.
 2. En-têtes de sécurité (Docker) ou balise `<meta http-equiv="Content-Security-Policy">` (GitHub Pages) présents.
 3. `/sbom.json` accessible en HTTP 200 et au format JSON valide (CycloneDX).
-4. Ouverture du projet `Orchestrateur PKI` : diagramme Mermaid dessiné sans blocage CSP.
+4. Ouverture du projet `Quizy` : diagramme Mermaid dessiné sans blocage CSP.
 5. Ouverture d'un lien `#access=<code>` réel : fragment supprimé de l'URL, données affichées, bouton « Verrouiller » fonctionnel.
 6. Affichage mobile 360 px sans défilement horizontal.
 7. `dist/data/catalog.v1.json` accessible (HTTP 200, JSON valide, `version: 1`).

@@ -29,7 +29,7 @@ describe('catalogue : documents', () => {
   it('affiche la raison déclarée d’une absence et les livrables existants', () => {
     const sansDocs = projects.find((p) => documentsStatus(p).docs.length === 0 && p.deliverables.length > 0);
     if (!sansDocs) throw new Error('projet sans document avec livrables attendu');
-    expect(sansDocs.id).toBe('notes-personnelles');
+    expect(sansDocs.id).toBe('cypki');
     expect(documentsStatus(sansDocs).reason).toContain('Livrables existants');
     const reason = documentsStatus({ ...sansDocs, documentsAbsence: 'private-repo' }).reason;
     expect(reason).toContain(absenceLabels['private-repo']);

@@ -4,6 +4,24 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 
 ## Non publié
 
+### Modifié (28/12/2026 : réponses de l'auteur)
+- cypki, vérifié dans son code : dates, Maven, Bouncy Castle, décisions, extrait de code, livrables. Spring Boot retiré (le module serveur ne contient pas encore de code) et rôle de l'IA masqué jusqu'à confirmation. Le terminal affiche l'aide réelle ; `cypki status` et `cypki verify`, qui n'existent pas dans l'outil, sont retirées.
+- Orchestrateur PKI retiré du catalogue : sa description ne correspond pas au projet décrit par l'auteur. 15 projets ; compétences PKI, SQL, Docker et Java ajustées.
+- Accroche : ouvert aux stages, emplois et missions freelance (accueil, description de la page, image de partage).
+- Parcours : ECPI Dakar, certification AFP-PE et son lien de vérification. Langue ajoutée : anglais technique.
+- Quizy (personnel), gestion scolaire (S2, MVP), EcoPoint (S3), tests d'intrusion (académique), gestionnaire de notes (React, MVP), mini cyber range et SmartMaterio précisés.
+
+### Corrigé (27/12/2026 : relecture complète)
+- Fiches projet : un fait non confirmé est masqué au lieu d'afficher « À compléter » (RG-01, RG-12).
+- BookHouse retiré du catalogue tant que son sujet et ses technologies ne sont pas connus : 16 projets.
+- Quatre images de test retirées ; le contrôle strict des captures est lancé avant toute publication.
+- Compétences : la chaîne SAST, SCA, secrets, DAST n'est plus attribuée à theportfolio ; libellés Angular et documentation ramenés à ce que les projets prouvent.
+- Orchestrateur PKI : PKI et X.509 ajoutés à la pile ; CRL et OCSP retirés du diagramme tant qu'ils ne sont pas confirmés.
+- Bouton Retour du navigateur : il ferme la fiche ou le document au lieu de quitter le site.
+- Pied de page : liens vers GitHub, le dépôt et `infra/`. Référencement : URL canonique, image de partage et JSON-LD `Person`.
+- API : la limite de 60 requêtes d'administration par minute compte aussi les jetons refusés ; `TRUST_PROXY` recommandé à `1`, plus jamais `true`.
+- `npm run token:hash` affiche les deux `INSERT` annoncés par la documentation ; jours de la semaine corrigés dans le planning.
+
 ### Ajouté (26/12/2026 : captures d'écran et corrections de l'API)
 - **Captures d'écran** : bloc « Captures » dans la fiche projet (`src/data/screenshots.json`, `public/captures/<projet>/`). Règles contrôlées par `npm run captures:check`, `npm test` et la CI : PNG, WebP, JPEG seulement (type lu dans les octets), 500 Ko par fichier et 2 Mo par projet, 6 par projet, 960–2 560 × 540–1 600 px, proportions 1,2–2,4, dimensions déclarées exactes, EXIF interdit, `alt` et légende obligatoires, `reviewed: true` pour une vraie capture, aucun fichier orphelin. Quatre images de test (`placeholder`) étiquetées « Image de test » ; `-- --strict` les refuse avant la mise en ligne. 36 tests.
 - API : `TRUST_PROXY` accepte le nombre de proxys de confiance (ex. `1`), plus sûr que `true`.

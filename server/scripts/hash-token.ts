@@ -16,5 +16,8 @@ if (!/^[A-Za-z0-9._~-]{32,200}$/.test(token)) {
 const hash = sha256Hex(token);
 process.stdout.write(`Empreinte : ${hash}\n`);
 process.stdout.write('Mode mémoire : ADMIN_TOKEN_SHA256=<empreinte> dans .env\n');
-process.stdout.write('PostgreSQL : INSERT INTO jeton_api (administrateur_id, empreinte_sha256, libelle, expire_le)\n');
-process.stdout.write(`  VALUES ('<id administrateur>', '${hash}', 'poste principal', now() + interval '90 days');\n`);
+process.stdout.write('PostgreSQL, première fois seulement :\n');
+process.stdout.write("  INSERT INTO administrateur (identifiant) VALUES ('<identifiant>');\n");
+process.stdout.write('PostgreSQL, à chaque nouveau jeton :\n');
+process.stdout.write('  INSERT INTO jeton_api (administrateur_id, empreinte_sha256, libelle, expire_le)\n');
+process.stdout.write(`  SELECT id, '${hash}', 'poste principal', now() + interval '90 days' FROM administrateur WHERE identifiant = '<identifiant>';\n`);

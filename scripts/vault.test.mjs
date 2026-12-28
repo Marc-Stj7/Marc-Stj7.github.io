@@ -30,7 +30,7 @@ describe('coffre recruteur', async () => {
     const real = await sealVault({ data, codes: [A] });
     expect(real.iterations).toBe(600_000);
     expect(await openVault(real, A)).toEqual(data);
-  });
+  }, 30_000); // Calcul réel et lent : le délai par défaut (5 s) ne suffit pas sur une machine chargée.
   it('refuse les codes faibles ou en double', async () => {
     expect(codeProblem(A)).toBeNull();
     for (const weak of ['DAKAR-SEC-2026', 'a'.repeat(30), `${A} x`]) expect(codeProblem(weak)).not.toBeNull();

@@ -21,7 +21,7 @@ flowchart LR
 
 ## Règles communes
 
-1. Un fait non confirmé ne s'écrit pas : on laisse le champ optionnel absent (le site affiche « À compléter » ou masque le bloc).
+1. Un fait non confirmé ne s'écrit pas : on laisse le champ optionnel absent (le site masque le champ ou le bloc).
 2. Pas de niveau chiffré ni d'adjectif de maîtrise sans preuve.
 3. Un identifiant est stable : minuscules, chiffres et tirets (`spring-boot`). On ne le renomme pas sans mettre à jour toutes ses références ; `npm test` signale celles qui manquent.
 4. Un titre de projet est un nom précis, jamais « Projets Angular » (voir [CLAUDE.md](../CLAUDE.md)).
@@ -62,7 +62,7 @@ flowchart LR
 ## Modèle : compétence (`src/data/skills.ts`)
 
 ```ts
-{ id: 'java-spring-boot', label: 'Backend Java et Spring Boot', domain: 'backend', projectIds: ['orchestrateur-pki'] }
+{ id: 'java-spring-boot', label: 'Backend Java et Spring Boot', domain: 'backend', projectIds: ['smartmaterio'] }
 ```
 
 `domain` : `backend`, `security`, `governance`, `devops`, `systems`, `frontend`, `method`. `projectIds` ne peut pas être vide.

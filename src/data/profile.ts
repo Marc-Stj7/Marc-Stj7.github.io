@@ -3,9 +3,13 @@ import type { EngineerProfile } from '../types';
 export const profile: EngineerProfile = {
   name: 'Marcel M. SOTODJI',
   status: 'Dernière année du cycle ingénieur',
-  seeking: 'Recherche un stage de fin d’études',
-  // Établissement et année : à compléter avant d'afficher plus de détails.
-  education: ['BTS Cybersécurité (Sénégal)'],
+  seeking: 'Ouvert aux opportunités : stage, emploi ou mission freelance',
+  // BTS : établissement et année à confirmer. Certification vérifiée le 27/12/2026 sur le site de l'ACRC.
+  education: [
+    'Ingénierie logicielle et DevSecOps (ECPI, Dakar)',
+    'BTS Cybersécurité (Sénégal)',
+    'Certification AFP-PE Pentester / Ethical Hacker, niveau Foundation (ACRC, 2026)',
+  ],
   role: 'Étudiant en Software et DevSecOps Engineering',
   domains: [
     'Backend Java et Spring Boot',
@@ -28,8 +32,11 @@ export const profile: EngineerProfile = {
     'Gouvernance et risques : EBIOS RM, ISO 27001 et 27002, OWASP Top 10',
     'Automatisation assistée par IA : Claude Code, Python, Bash',
   ],
-  // À compléter : GitHub, LinkedIn, CV. Une liste vide n’affiche aucun lien.
-  links: [],
+  // À compléter : LinkedIn, CV. Seuls les liens confirmés figurent ici.
+  links: [
+    { label: 'GitHub', url: 'https://github.com/Marc-Stj7' },
+    { label: 'Vérifier la certification AFP-PE', url: 'https://cyber4africa.org/fr/certifications/verify?code=ACRC-H884-FEFU' },
+  ],
 };
 
 export const opsec: string[] = [

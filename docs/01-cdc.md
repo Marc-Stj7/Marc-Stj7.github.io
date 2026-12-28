@@ -6,7 +6,7 @@ Version 2.0 du 21/12/2026. Elle ajoute la **version complète** (API Fastify et 
 
 Permettre à un recruteur de comprendre le profil en quelques secondes, et à un responsable technique d'en vérifier le sérieux en quelques minutes.
 
-Objectif du moment : une recherche de **stage de fin d'études**, auprès de la BCEAO, des banques, des fintechs et des ESN.
+Objectif du moment : une **opportunité professionnelle (stage, emploi ou mission freelance)**, auprès de la BCEAO, des banques, des fintechs et des ESN.
 
 ## Positionnement
 
@@ -49,7 +49,7 @@ Inclus dans les deux versions :
 
 1. Accueil avec terminal interactif
 2. Pipeline d'ingénierie en 4 phases
-3. Catalogue de 17 projets en 5 catégories (R&D et PKI, Sécurité opérationnelle, Systèmes et CLI, Assisté par IA, Fondations), avec filtres, avancement et fiche détaillée
+3. Catalogue de 15 projets en 5 catégories (R&D et PKI, Sécurité opérationnelle, Systèmes et CLI, Assisté par IA, Fondations), avec filtres, avancement et fiche détaillée
 4. Compétences prouvées par des projets, langues, centres d'intérêt
 5. Documents lisibles dans le site, sans téléchargement
 6. Labo R&D, veille et retours d'expérience d'entretiens
@@ -109,13 +109,13 @@ Exclus : envoi automatique d'e-mails, comptes visiteurs, commentaires, paiement,
 1. `npm run lint`, `npm test` et `npm run build` passent à la racine.
 2. `npm run typecheck`, `npm test` (avec `TEST_DATABASE_URL`) et `npm run build` passent dans `server/`.
 3. Le parcours de recette de [09-tests-recette.md](09-tests-recette.md) est vérifié sur la version publiée.
-4. Aucun fait inventé : tout champ inconnu est absent ou affiché « À compléter ».
+4. Aucun fait inventé : tout champ inconnu est absent du site.
 
 ## Phases
 
 | Phase | Contenu | État au 21/12/2026 |
 |---|---|---|
-| 1 | Version statique enrichie : 17 projets, avancement, gouvernance, documents | Fait, à publier |
+| 1 | Version statique enrichie : 15 projets, avancement, gouvernance, documents | Fait, à publier |
 | 2 | API, base de données, couche d'accès aux données du site, CI de l'API | Squelette fait et testé |
 | 3 | Écrans : formulaires de contact et de demande d'accès, administration | Maquettes prêtes ([04-wireframes.md](04-wireframes.md)), code à venir |
 | 4 | Anglais, plan du site et flux RSS, vérification des liens, notifications par e-mail | À venir |
