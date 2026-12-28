@@ -100,6 +100,10 @@ Les livrables déjà listés dans `deliverables` s'affichent à la suite de la r
 { id: 'fr', label: 'Français', level: 'optionnel : seulement si confirmé' }
 ```
 
+## Retour d'expérience d'un projet (`src/data/retrospectives.ts`)
+
+Bloc « Retour d'expérience » d'une fiche : ce que le projet m'a appris, les erreurs trouvées ensuite avec leur correctif, la suite prévue. Hors du catalogue `catalog.v1.json`, comme les captures. Uniquement des constats confirmés ; ne jamais décrire ainsi la faille d'un service en ligne.
+
 ## Captures d'écran (`src/data/screenshots.json`)
 
 Les captures illustrent une fiche projet (bloc « Captures »). Elles sont **hors du catalogue** `catalog.v1.json` : la version statique et la version complète les lisent de la même façon, et l'API n'en sait rien.

@@ -3,6 +3,7 @@ import { absenceLabels, documents, documentsStatus } from './documents';
 import { interests } from './interests';
 import { parseMarkdown, headingsOf } from '../utils/markdown';
 import { datesLabel, formatMonth, MONTH, projects } from './projects';
+import { retrospectiveOf, retrospectives } from './retrospectives';
 import { skills } from './skills';
 import { tools } from './tools';
 
@@ -33,6 +34,15 @@ describe('catalogue : documents', () => {
     expect(documentsStatus(sansDocs).reason).toContain('Livrables existants');
     const reason = documentsStatus({ ...sansDocs, documentsAbsence: 'private-repo' }).reason;
     expect(reason).toContain(absenceLabels['private-repo']);
+  });
+  it('a au plus un retour d’expérience par projet existant, avec un correctif pour chaque constat', () => {
+    expect(new Set(retrospectives.map((r) => r.projectId)).size).toBe(retrospectives.length);
+    for (const r of retrospectives) {
+      expect(projectIds).toContain(r.projectId);
+      expect(r.findings.length, r.projectId).toBeGreaterThan(0);
+      for (const f of r.findings) expect(f.fix.length, f.problem).toBeGreaterThan(10);
+    }
+    expect(retrospectiveOf('projet-inconnu')).toBeUndefined();
   });
   it('a des centres d’intérêt uniques', () => {
     expect(new Set(interests.map((i) => i.id)).size).toBe(interests.length);

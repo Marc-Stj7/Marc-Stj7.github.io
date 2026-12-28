@@ -1,4 +1,23 @@
 {
   "_regles": "Voir docs/12-formats-donnees.md, « Captures d'écran ». Contrôle : npm run captures:check (avec -- --strict avant la mise en ligne).",
-  "captures": []
+  "captures": [
+    {
+      "projectId": "smartmaterio",
+      "file": "catalogue.webp",
+      "alt": "Catalogue de SmartMaterio : filtres par disponibilité et par catégorie, cartes de caméras, d'objectifs et de microphones avec leur prix par jour.",
+      "caption": "Le catalogue se filtre par disponibilité et par catégorie.",
+      "width": 1600,
+      "height": 756,
+      "reviewed": true
+    },
+    {
+      "projectId": "smartmaterio",
+      "file": "tableau-de-bord.webp",
+      "alt": "Tableau de bord d'administration : nombre de réservations, chiffre d'affaires, courbe sur six mois et répartition par statut.",
+      "caption": "L'administrateur suit les réservations (données de test).",
+      "width": 1600,
+      "height": 756,
+      "reviewed": true
+    }
+  ]
 }

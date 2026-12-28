@@ -5,6 +5,7 @@ import { documentsStatus } from '../../data/documents';
 import { illustrations } from '../../data/illustrations';
 import { scrollToProjects } from '../../utils/scroll';
 import { aiRoleLabels, datesLabel, deliverableLabels, originLabel, statusLabels } from '../../data/projects';
+import { retrospectiveOf } from '../../data/retrospectives';
 import { screenshotsOf } from '../../data/screenshots';
 import { skillsOf } from '../../data/skills';
 import { stackLabels } from '../../data/tools';
@@ -26,6 +27,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
   const skillList = skillsOf(project.id);
   const { docs, reason } = documentsStatus(project);
   const captures = screenshotsOf(project.id);
+  const retrospective = retrospectiveOf(project.id);
   // RG-01, RG-12 : un fait non confirmé est masqué, jamais annoncé comme manquant.
   const facts = [
     { label: 'Technologies', value: stackLabels(project.stack) },
@@ -82,6 +84,13 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
         {project.codeSnippet && (
           <Block title={project.codeSnippet.filename}>
             <pre tabIndex={0} aria-label={`Extrait de ${project.codeSnippet.filename}`} className="overflow-x-auto rounded bg-deep p-4 font-mono text-sm"><code>{project.codeSnippet.code}</code></pre>
+          </Block>
+        )}
+        {retrospective && (
+          <Block title="Retour d’expérience">
+            <p className="max-w-prose">{retrospective.context}</p>
+            <dl className="mt-3 space-y-3">{retrospective.findings.map((f) => <div key={f.problem}><dt className="font-bold">{f.problem}</dt><dd>{f.fix}</dd></div>)}</dl>
+            <p className="mt-3 max-w-prose"><span className="font-bold">Suite prévue :</span> {retrospective.next}</p>
           </Block>
         )}
         {proofs.length > 0 && (
