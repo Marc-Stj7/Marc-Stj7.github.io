@@ -65,6 +65,27 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   check('Échap ferme le document et rend le focus', (await page.getByRole('dialog').count()) === 0 && (await visualiser.evaluate((e) => e === document.activeElement)));
+  // Mouvement : tout finit par s'afficher, l'en-tête suit la lecture, et rien ne bouge en mouvement réduit.
+  const masques = (p) => p.evaluate(() => [...document.querySelectorAll('#projets li, #pipeline span')].filter((e) => window.getComputedStyle(e).opacity === '0').length);
+  const libre = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await libre.goto(url);
+  const attente = await masques(libre);
+  await libre.evaluate(async () => { for (let y = 0; y <= document.body.scrollHeight; y += 500) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => window.setTimeout(r, 60)); } });
+  await libre.waitForTimeout(700);
+  check('les projets apparaissent au défilement', attente > 0 && (await masques(libre)) === 0, `${attente} en attente au départ`);
+  check('trait de lecture complet en bas de page', /scaleX\((1|0\.99\d*)\)/.test(await libre.locator('[data-progress]').getAttribute('style')));
+  check('une icône par projet', (await libre.locator('#projets li [data-icon] svg').count()) === (await libre.locator('#projets li').count()));
+  await libre.evaluate(() => document.getElementById('competences').scrollIntoView({ behavior: 'instant' }));
+  await libre.waitForTimeout(300);
+  check('section en cours signalée dans la navigation', (await libre.locator('nav a[aria-current]').innerText()) === 'Compétences');
+  await libre.getByRole('button', { name: 'Fondations' }).click();
+  await libre.waitForTimeout(600);
+  check('filtre animé : résultat exact', (await libre.locator('#projets ul > li').count()) === 3 && (await masques(libre)) === 0);
+  await libre.close();
+  const calme = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } });
+  await calme.goto(url);
+  check('mouvement réduit : rien de masqué ni d’animé', (await masques(calme)) === 0 && (await calme.evaluate(() => document.getAnimations().length)) === 0);
+  await calme.close();
   // Bouton Retour du navigateur : il ferme la fiche ou le document, sans quitter le site.
   const sansFiche = page.url();
   const carte = page.locator('#projets li button').first();

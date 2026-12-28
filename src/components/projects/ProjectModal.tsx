@@ -12,6 +12,7 @@ import { stackLabels } from '../../data/tools';
 import type { Project } from '../../types';
 import { Dialog } from '../ui/Dialog';
 import { MermaidDiagram } from './MermaidDiagram';
+import { ProjectIcon } from './ProjectIcon';
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -41,7 +42,10 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
   return (
     <Dialog title={project.title} closeLabel="Fermer la fiche" onClose={onClose}>
         <img src={illustrations[project.category]} alt="" width={640} height={240} decoding="async" className="mt-4 aspect-[8/3] w-full rounded border border-line object-cover" />
-        <p className="mt-4 text-lg">{project.subtitle}</p>
+        <div className="mt-4 flex items-center gap-4">
+          <ProjectIcon projectId={project.id} large />
+          <p className="text-lg">{project.subtitle}</p>
+        </div>
         <dl className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
           {facts.map((f) => <Fragment key={f.label}><dt className="text-mist">{f.label}</dt><dd>{f.value}</dd></Fragment>)}
         </dl>
@@ -89,7 +93,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
         {retrospective && (
           <Block title="Retour d’expérience">
             <p className="max-w-prose">{retrospective.context}</p>
-            <dl className="mt-3 space-y-3">{retrospective.findings.map((f) => <div key={f.problem}><dt className="font-bold">{f.problem}</dt><dd>{f.fix}</dd></div>)}</dl>
+            {retrospective.findings.length > 0 && <dl className="mt-3 space-y-3">{retrospective.findings.map((f) => <div key={f.problem}><dt className="font-bold">{f.problem}</dt><dd>{f.fix}</dd></div>)}</dl>}
             {retrospective.next && <p className="mt-3 max-w-prose"><span className="font-bold">Suite prévue :</span> {retrospective.next}</p>}
           </Block>
         )}

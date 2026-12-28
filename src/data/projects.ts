@@ -37,7 +37,8 @@ export function datesLabel(dates: ProjectDates | undefined): string | null {
     dates.mvpEnd && `fin du MVP ${formatMonth(dates.mvpEnd)}`,
     dates.end && `fin ${formatMonth(dates.end)}`,
   ].filter((p): p is string => Boolean(p));
-  return parts.length ? parts.join(', ') : null;
+  const label = parts.join(', ');
+  return label ? label.charAt(0).toUpperCase() + label.slice(1) : null;
 }
 
 export const aiRoleLabels: Record<AiRole, string> = {
@@ -117,6 +118,7 @@ public BigInteger generateSerial() {
     subtitle: 'Une mini-autorité de certification en Bash, pilotée avec OpenSSL',
     category: 'pki-security',
     isFlagship: true,
+    origin: 'personal',
     status: 'mvp',
     dates: { mvpEnd: '2026-02' },
     aiRole: 'ai-assisted',

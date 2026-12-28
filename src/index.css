@@ -22,6 +22,8 @@
   body { color: var(--color-paper); font-size: 1.0625rem; line-height: 1.6; }
   h1, h2, h3 { font-weight: 700; line-height: 1.15; text-wrap: balance; }
   section[id], main { scroll-margin-top: 5rem; }
+  /* Sur mobile, l'en-tête passe sur trois lignes. */
+  @media (width < 48rem) { section[id], main { scroll-margin-top: 7.5rem; } }
   button, a { touch-action: manipulation; }
   button:not(:disabled) { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-brass); outline-offset: 3px; }
@@ -34,6 +36,29 @@
   dialog[open] { animation: dialog-in 180ms ease-out; }
   dialog[open]::backdrop { animation: backdrop-in 180ms ease-out; }
 }
+/* Icône de projet : même tuile partout, elle répond au survol et au focus de la carte. */
+.project-icon {
+  display: inline-grid; place-items: center; flex-shrink: 0; border: 1px solid var(--color-line); border-radius: 4px;
+  background: var(--color-petrol); color: var(--color-brass); transition: background-color 180ms, color 180ms, transform 180ms;
+}
+.group:is(:hover, :focus-visible) .project-icon { background: var(--color-brass); color: var(--color-deep); }
+
+/* Section en cours : le trait s'étire sous le lien. */
+.nav-link { background: linear-gradient(var(--color-brass), var(--color-brass)) left calc(50% + 0.8rem) / 0 2px no-repeat; transition: background-size 220ms ease-out; }
+.nav-link:is(:hover, [aria-current]) { background-size: 100% 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Le terminal répond ligne par ligne, comme une vraie commande. */
+  .terminal-line { animation: line-in 1ms linear backwards; animation-delay: calc(var(--line) * 45ms); }
+  .group:is(:hover, :focus-visible) .project-icon { transform: rotate(-6deg) scale(1.08); }
+  .btn:active:not(:disabled), .group:active { transform: scale(0.98); }
+}
+@media (prefers-reduced-motion: reduce) { .project-icon, .nav-link { transition: none; } }
+
+/* Filtres : les cartes glissent vers leur nouvelle place. L'en-tête reste au-dessus. */
+::view-transition-group(*) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+@keyframes line-in { from { opacity: 0; } }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(0.75rem) scale(0.985); } }
 @keyframes backdrop-in { from { opacity: 0; } }
 

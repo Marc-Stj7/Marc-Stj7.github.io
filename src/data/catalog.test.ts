@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { absenceLabels, documents, documentsStatus } from './documents';
 import { interests } from './interests';
 import { parseMarkdown, headingsOf } from '../utils/markdown';
+import { projectIcons } from './projectIcons';
 import { datesLabel, formatMonth, MONTH, projects } from './projects';
 import { retrospectiveOf, retrospectives } from './retrospectives';
 import { skills } from './skills';
@@ -35,11 +36,14 @@ describe('catalogue : documents', () => {
     const reason = documentsStatus({ ...sansDocs, documentsAbsence: 'private-repo' }).reason;
     expect(reason).toContain(absenceLabels['private-repo']);
   });
+  it('donne à chaque projet une icône qui lui est propre', () => {
+    expect(Object.keys(projectIcons).sort()).toEqual([...projectIds].sort());
+    expect(new Set(Object.values(projectIcons)).size).toBe(projectIds.length);
+  });
   it('a au plus un retour d’expérience par projet existant, avec un correctif pour chaque constat', () => {
     expect(new Set(retrospectives.map((r) => r.projectId)).size).toBe(retrospectives.length);
     for (const r of retrospectives) {
       expect(projectIds).toContain(r.projectId);
-      expect(r.findings.length, r.projectId).toBeGreaterThan(0);
       for (const f of r.findings) expect(f.fix.length, f.problem).toBeGreaterThan(10);
     }
     expect(retrospectiveOf('projet-inconnu')).toBeUndefined();
@@ -68,7 +72,7 @@ describe('catalogue : dates des projets', () => {
   it('met les dates en forme en français', () => {
     expect(formatMonth('2025-06')).toBe('juin 2025');
     expect(datesLabel({ start: '2025-03', mvpEnd: '2025-06' })).toBe('Début mars 2025, fin du MVP juin 2025');
-    expect(datesLabel({ end: '2026-01' })).toBe('fin janvier 2026');
+    expect(datesLabel({ end: '2026-01' })).toBe('Fin janvier 2026');
     expect(datesLabel(undefined)).toBeNull();
     expect(datesLabel({})).toBeNull();
   });

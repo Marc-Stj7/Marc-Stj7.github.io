@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type SyntheticEvent } from 'react';
 import { useVault } from '../../context/VaultContext';
 import { runCommand, type OutputLine, type Tone } from './commands';
 
@@ -67,7 +67,7 @@ export function Terminal() {
           <div key={entry.id} className="mb-3">
             <p className="break-words"><span className="text-brass">{PROMPT}</span> {entry.command}</p>
             {entry.lines.map((l, i) => (
-              <p key={i} className={`break-words whitespace-pre-wrap ${TONES[l.tone]}`}>{l.text}</p>
+              <p key={i} style={{ '--line': Math.min(i, 24) } as CSSProperties} className={`terminal-line break-words whitespace-pre-wrap ${TONES[l.tone]}`}>{l.text}</p>
             ))}
           </div>
         ))}

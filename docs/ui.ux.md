@@ -51,6 +51,22 @@ Corps de texte à 17 px (`1.0625rem`), interligne 1,6. Titres équilibrés (`tex
 
 `lucide-react`, importées une à une. Une icône accompagne un texte ; seule, elle a un `aria-label`. Icônes d'état : succès `CheckCircle`, erreur `AlertTriangle`, information `Info`, attente `Loader` (animation coupée si `prefers-reduced-motion`).
 
+**Icône de projet** : une par projet (`src/data/projectIcons.ts`), dans une tuile `brass` sur `petrol`, toujours à côté du titre. Pas d'emoji : son dessin change d'un appareil à l'autre.
+
+### Mouvement
+
+Chaque animation montre quelque chose ; elle ne décore pas. Code commun : `src/utils/motion.ts`. Tout est coupé si `prefers-reduced-motion` vaut `reduce`, et rien n'est masqué sans JavaScript.
+
+| Où | Ce qui bouge | Ce que cela dit |
+|---|---|---|
+| Terminal | Les lignes arrivent une à une | La commande répond |
+| Pipeline | Les quatre traits se tracent à la suite | Les étapes se suivent |
+| Projets | La carte monte, l'icône se pose comme un cachet, une seule fois | Un nouveau projet arrive |
+| Filtres | Les cartes glissent vers leur place | Ce qui reste et ce qui part |
+| En-tête | Trait de lecture, lien de la section en cours | Où l'on en est dans la page |
+
+Durées de 180 à 480 ms, uniquement sur `transform` et `opacity` pour rester fluide.
+
 ## Composants
 
 | Composant | Existant | Règles |

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useView } from '../../context/ViewContext';
 import { documentKindLabels, documentsStatus } from '../../data/documents';
 import { categories, originLabel, projects } from '../../data/projects';
+import { ProjectIcon } from '../projects/ProjectIcon';
 
 /** Cartographie des projets : un clic révèle les documents lisibles, ou la raison de leur absence. */
 export function DocumentsSection() {
@@ -29,7 +30,8 @@ export function DocumentsSection() {
                   const panelId = `documents-${p.id}`;
                   return (
                     <li key={p.id}>
-                      <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpenId(open ? null : p.id)} className="flex min-h-14 w-full items-center gap-4 py-3 text-left transition-colors hover:bg-deep md:px-3">
+                      <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpenId(open ? null : p.id)} className="group flex min-h-14 w-full items-center gap-4 py-3 text-left transition-colors hover:bg-deep md:px-3">
+                        <ProjectIcon projectId={p.id} />
                         <span className="min-w-0 flex-1">
                           <span className="block text-lg font-bold">{p.title}</span>
                           {originLabel(p) && <span className="block text-sm text-brass">{originLabel(p)}</span>}

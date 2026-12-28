@@ -11,6 +11,8 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 - « Gestion scolaire en terminal » devient CentreExamens, d'après son code : fonctions, décisions, Maven, version de juillet 2025.
 - Bloc « Retour d'expérience » dans la fiche projet (`src/data/retrospectives.ts`) : erreurs trouvées, correctifs et suite prévue pour CentreExamens.
 - SmartMaterio, d'après son code : location de matériel audiovisuel, Angular 18 (et non 19), décisions, sécurité, travail de groupe, deux vraies captures recadrées et relues.
+- Interface animée : icône par projet, apparition au défilement, filtres fluides, trait de lecture, section en cours, pipeline tracé, terminal ligne par ligne. Sans nouvelle dépendance, coupé en mouvement réduit.
+- Orchestrateur PKI : projet personnel ; préparation (exercices et examens de PKI) racontée ici et dans la fiche cypki.
 - Parcours : ECPI Dakar, certification AFP-PE et son lien de vérification. Langue ajoutée : anglais technique.
 - Quizy (personnel), gestion scolaire (S2, MVP), EcoPoint (S3), tests d'intrusion (académique), gestionnaire de notes (React, MVP), mini cyber range et SmartMaterio précisés.
 
