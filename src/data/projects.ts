@@ -118,6 +118,7 @@ public BigInteger generateSerial() {
     category: 'pki-security',
     isFlagship: true,
     status: 'mvp',
+    dates: { mvpEnd: '2026-02' },
     aiRole: 'ai-assisted',
     stack: ['bash', 'openssl', 'pki', 'x509', 'cli'],
     problem: 'Créer une autorité racine et une autorité intermédiaire, puis émettre, vérifier et révoquer des certificats X.509 serveur et client, sans base de données.',

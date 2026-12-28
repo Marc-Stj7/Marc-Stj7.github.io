@@ -90,7 +90,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
           <Block title="Retour d’expérience">
             <p className="max-w-prose">{retrospective.context}</p>
             <dl className="mt-3 space-y-3">{retrospective.findings.map((f) => <div key={f.problem}><dt className="font-bold">{f.problem}</dt><dd>{f.fix}</dd></div>)}</dl>
-            <p className="mt-3 max-w-prose"><span className="font-bold">Suite prévue :</span> {retrospective.next}</p>
+            {retrospective.next && <p className="mt-3 max-w-prose"><span className="font-bold">Suite prévue :</span> {retrospective.next}</p>}
           </Block>
         )}
         {proofs.length > 0 && (

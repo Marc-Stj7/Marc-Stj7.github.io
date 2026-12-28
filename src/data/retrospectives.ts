@@ -3,11 +3,19 @@ export interface ProjectRetrospective {
   projectId: string;
   context: string;
   findings: { problem: string; fix: string }[];
-  next: string;
+  /** Absent tant qu'aucune suite n'est décidée. */
+  next?: string;
 }
 
 // Hors du catalogue v1, comme les captures : l'API n'en sait rien. Uniquement des constats confirmés par l'auteur ou lus dans le code.
 export const retrospectives: ProjectRetrospective[] = [
+  {
+    projectId: 'orchestrateur-pki',
+    context: 'Le précurseur de cypki : il m’a permis de poser mes idées et m’a guidé vers la bibliothèque Bouncy Castle.',
+    findings: [
+      { problem: 'La première version, terminée en février 2026, a été perdue après une erreur de manipulation', fix: 'Je l’ai reconstruite en décembre 2026 avec l’aide de l’IA. Cette fiche décrit la version reconstruite.' },
+    ],
+  },
   {
     projectId: 'gestion-scolaire',
     context: 'Mon premier projet de ce type, conçu et prototypé seul. Il m’a appris les relations entre les tables et leurs subtilités. L’IA (Claude) m’a aidé à comprendre et à intégrer les couleurs dans le terminal. En le relisant avec du recul, j’y ai trouvé des erreurs :',
