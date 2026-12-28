@@ -32,8 +32,9 @@ export const profile: EngineerProfile = {
     'Gouvernance et risques : EBIOS RM, ISO 27001 et 27002, OWASP Top 10',
     'Automatisation assistée par IA : Claude Code, Python, Bash',
   ],
-  // À compléter : LinkedIn, CV. Seuls les liens confirmés figurent ici.
+  // À compléter : CV. Seuls les liens confirmés figurent ici.
   links: [
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/marcel-m-sotodji-88794a33b' },
     { label: 'GitHub', url: 'https://github.com/Marc-Stj7' },
     { label: 'Vérifier la certification AFP-PE', url: 'https://cyber4africa.org/fr/certifications/verify?code=ACRC-H884-FEFU' },
   ],
