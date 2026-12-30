@@ -22,7 +22,7 @@ export const skills: Skill[] = [
   { id: 'virtualisation', label: 'Virtualisation VMware et VirtualBox', domain: 'systems', projectIds: ['infra-virtualisation', 'labo-soc-wazuh'] },
   { id: 'soc-monitoring', label: 'Supervision de sécurité (Wazuh, pfSense, Sysmon)', domain: 'security', projectIds: ['labo-soc-wazuh'] },
   { id: 'pentest-lab', label: 'Tests d’intrusion en laboratoire', domain: 'security', projectIds: ['pentest-dvwa-metasploitable'] },
-  { id: 'risk-governance', label: 'Analyse de risques EBIOS RM, ISO 27001 et 27002', domain: 'governance', projectIds: ['analyse-risques-ebios'] },
+  { id: 'risk-governance', label: 'Analyse de risques et threat modeling (ISO 27005 et 27001, étudiées en BTS)', domain: 'governance', projectIds: ['analyse-risques'] },
   { id: 'docker', label: 'Conteneurisation Docker', domain: 'devops', projectIds: ['quizy'] },
   { id: 'devsecops-pipeline', label: 'Chaîne CI/CD DevSecOps : SAST, SCA, secrets, DAST, SBOM', domain: 'devops', projectIds: ['quizy'] },
   { id: 'angular', label: 'Développement Angular', domain: 'frontend', projectIds: ['smartmaterio', 'discovery-of-css'] },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { absenceLabels, documents, documentsStatus } from './documents';
+import { absenceLabels, documentByFile, documentGroups, documentKindLabels, documents, documentsStatus } from './documents';
 import { interests } from './interests';
 import { parseMarkdown, headingsOf } from '../utils/markdown';
 import { projectIcons } from './projectIcons';
@@ -19,6 +19,17 @@ describe('catalogue : documents', () => {
   it('ne contient jamais le fichier privé 05-contenu.md', () => {
     for (const d of documents) expect(d.file).not.toMatch(/05-contenu\.md$/);
   });
+  it('ne montre de Quizy que ce qui est réalisé', async () => {
+    for (const d of documents.filter((x) => x.projectId === 'quizy')) expect(await d.load(), d.id).not.toMatch(/🔜|📅|⏳|🟡|[Pp]hase [34]/);
+  });
+  it('range chaque type de document dans un seul thème', () => {
+    const kinds = documentGroups.flatMap((g) => g.kinds);
+    expect([...kinds].sort()).toEqual(Object.keys(documentKindLabels).sort());
+  });
+  it('résout un lien dans le même projet seulement', () => {
+    expect(documentByFile('DAT.md', 'quizy')?.id).toBe('quizy-dat');
+    expect(documentByFile('DAT.md', 'theportfolio')).toBeUndefined();
+  });
   it('appartient à un seul projet existant', () => {
     for (const d of documents) expect(projectIds, d.id).toContain(d.projectId);
   });
@@ -31,7 +42,7 @@ describe('catalogue : documents', () => {
   it('affiche la raison déclarée d’une absence et les livrables existants', () => {
     const sansDocs = projects.find((p) => documentsStatus(p).docs.length === 0 && p.deliverables.length > 0);
     if (!sansDocs) throw new Error('projet sans document avec livrables attendu');
-    expect(sansDocs.id).toBe('cypki');
+    expect(sansDocs.id).toBe('notes-personnelles');
     expect(documentsStatus(sansDocs).reason).toContain('Livrables existants');
     const reason = documentsStatus({ ...sansDocs, documentsAbsence: 'private-repo' }).reason;
     expect(reason).toContain(absenceLabels['private-repo']);

@@ -274,7 +274,7 @@ Généré depuis le MPD, puis complété par la signification de chaque colonne.
 | `role` | varchar(150) | oui |  | Titre affiché |
 | `localisation` | varchar(200) | oui |  | Ville, pays, mode de travail |
 | `devise` | varchar(200) | oui |  | Devise |
-| `principe` | varchar(200) | non |  | Principe de gouvernance |
+| `principe` | varchar(200) | non |  | Principe de travail |
 | `approche_ia` | text | oui |  | Usage déclaré de l’IA |
 | `ouverture` | text | oui |  | Ouverture (présentiel, distance…) |
 | `modifie_le` | timestamptz | oui | défaut now() | Dernière modification |

@@ -15,22 +15,22 @@ export const profile: EngineerProfile = {
     'Backend Java et Spring Boot',
     'PKI et certificats X.509',
     'Linux et Docker',
-    'Gouvernance et risques : EBIOS RM, ISO 27001 et 27002',
+    'Analyse de risques et threat modeling (ISO 27005 et 27001, étudiées en BTS)',
     'Tests d’intrusion en laboratoire',
   ],
   location: 'Dakar, Sénégal. Présentiel ou à distance.',
   motto: 'Apprendre, désapprendre et réapprendre en continu.',
-  principle: 'Sans normes, c’est la dérive.',
+  principle: 'La sécurité se conçoit avant la première ligne de code.',
   aiApproach:
-    "J’utilise Claude Code pour accélérer le développement et la documentation. J’écris la spécification avant, je relis et j’audite le code après.",
+    "J’utilise des agents IA et des LLM, encadrés par un harnais (règles, tests, contrôles), pour accélérer le développement et la documentation. J’écris la spécification avant, je relis et j’audite le code après.",
   openness:
     "Je m’adapte aux processus de l’équipe. Les revues de code et les remarques techniques sont bienvenues.",
   corePillars: [
     'Documentation et données : CDC, DAF, DAT, MCD, MLD, MPD',
     'Backend et cryptographie : Java, Spring Boot, PKI, cypki',
     "DevSecOps : Docker, Linux, SBOM, SCA, tests d’infrastructure",
-    'Gouvernance et risques : EBIOS RM, ISO 27001 et 27002, OWASP Top 10',
-    'Automatisation assistée par IA : Claude Code, Python, Bash',
+    'Analyse de risques et threat modeling : ISO 27005 et 27001 (étudiées en BTS), OWASP Top 10',
+    'Automatisation assistée par IA : agents IA, LLM, Python, Bash',
   ],
   // À compléter : CV. Seuls les liens confirmés figurent ici.
   links: [

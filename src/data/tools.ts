@@ -16,6 +16,8 @@ export const tools: Tool[] = [
   { id: 'spring-boot', label: 'Spring Boot', kind: 'framework' },
   { id: 'maven', label: 'Maven', kind: 'infra' },
   { id: 'openssl', label: 'OpenSSL', kind: 'security' },
+  { id: 'picocli', label: 'Picocli', kind: 'framework' },
+  { id: 'junit', label: 'JUnit 5', kind: 'framework' },
   { id: 'bouncy-castle', label: 'Bouncy Castle', kind: 'security' },
   { id: 'mysql', label: 'MySQL', kind: 'database' },
   { id: 'docker', label: 'Docker', kind: 'infra' },
@@ -50,8 +52,9 @@ export const tools: Tool[] = [
   { id: 'metasploitable', label: 'Metasploitable', kind: 'security' },
   { id: 'vmware', label: 'VMware', kind: 'infra' },
   { id: 'virtualbox', label: 'VirtualBox', kind: 'infra' },
-  { id: 'ebios-rm', label: 'EBIOS RM', kind: 'concept' },
-  { id: 'iso-27001', label: 'ISO 27001 et 27002', kind: 'concept' },
+  { id: 'threat-modeling', label: 'Threat modeling', kind: 'concept' },
+  { id: 'iso-27005', label: 'ISO 27005', kind: 'concept' },
+  { id: 'iso-27001', label: 'ISO 27001', kind: 'concept' },
   { id: 'mvc', label: 'MVC', kind: 'concept' },
   { id: 'dao', label: 'DAO', kind: 'concept' },
 ];
@@ -59,5 +62,7 @@ export const tools: Tool[] = [
 const byId = new Map(tools.map((t) => [t.id, t]));
 
 export const toolLabel = (id: string): string => byId.get(id)?.label ?? id;
+
+export const stackList = (stack: string[]): string[] => stack.map(toolLabel);
 
 export const stackLabels = (stack: string[]): string => stack.map(toolLabel).join(', ');

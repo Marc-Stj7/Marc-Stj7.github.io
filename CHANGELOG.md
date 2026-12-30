@@ -4,6 +4,33 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 
 ## Non publié
 
+### Ajouté (29/12/2026 : cypki et SmartMaterio)
+- cypki : présentation technique lisible dans le site, architecture, choix de sécurité et leçons, d'après le document de l'auteur.
+- SmartMaterio : trois captures de plus, recadrées sur l'application seule.
+
+### Ajouté (29/12/2026 : couleurs et apparition)
+- Bouton rond dans la barre de navigation : trois palettes au choix du visiteur, gardées d'une visite à l'autre.
+- Apparition douce des sections et des cartes au premier passage, sans bibliothèque ; coupée en mouvement réduit et à l'impression.
+
+### Modifié (29/12/2026 : page allégée)
+- Normes : ISO 27005 (référentiel de l'analyse de risques) et ISO 27001 présentées comme étudiées en BTS, sans certification ; ISO 27002 retirée des compétences et citée seulement comme prochaine norme à apprendre.
+- Usage de l'IA : agents IA, LLM et harnais, sans nom de produit.
+- Documents : une carte par projet, qui ouvre un dossier rangé par thème. Huit documents de Quizy ajoutés depuis son dépôt public, limités à ce qui est réalisé. Les liens entre documents d'un même projet se suivent.
+- Textes : nouvelle accroche et nouveau principe ; la page se conclut par « Travaillons ensemble » (développer, sécuriser, automatiser, avec une preuve pour chacun) et un appel au contact.
+- Même style de carte dans toutes les sections. Accueil : texte plus large, terminal plus petit.
+- Analyse de risques : étude de cours selon ISO 27005, reliée à STRIDE et au threat modeling ; la fiche précise que ce n'est pas une certification.
+- Méthode : quatre cartes, avec security by design, shift left et threat modeling ; chaque étape dit ce que la sécurité y apporte.
+- Projets : 3 projets phares et 4 autres d'abord, le reste à la demande ; illustrations répétées retirées des cartes. Compétences : la liste de projets de chacune s’ouvre par le filtre. Documents : seulement ce qui se lit. Piliers et bouton du manifeste retirés.
+- Défilement : plus de calque permanent par projet.
+- EBIOS RM remplacé par analyse de risques, threat modeling et ISO 27005, à la demande de l'auteur ; aucune certification revendiquée sur ce sujet.
+- Lien « Vérifier » à côté de la certification AFP-PE. Linux, Git et GitHub ajoutés à la bannière.
+
+### Ajouté (29/12/2026 : identité MARCODY)
+- Bannière au-dessus de la navigation, dessinée en code (nom, icônes des technologies nommées au survol, boucle DevOps ; réduite au nom sur mobile), emblème M-C et MARCODY à la place de `~/theportfolio`, nouvelle favicon et image de partage.
+- Barre de navigation d'après la maquette MARCODY : pleine largeur et alignée sur le contenu, trait bleu et or, icônes, bouton « Me contacter », menu mobile utilisable au clavier.
+- Palette bleu nuit et or, relevée sur le logo. Test des contrastes sur trois palettes.
+- Bouton « Accès recruteur » masqué tant que le coffre ne contient pas les vraies coordonnées (`src/data/release.ts`).
+
 ### Modifié (28/12/2026 : réponses de l'auteur)
 - cypki, vérifié dans son code : dates, Maven, Bouncy Castle, décisions, extrait de code, livrables. Spring Boot retiré (le module serveur ne contient pas encore de code) et rôle de l'IA masqué jusqu'à confirmation. Le terminal affiche l'aide réelle ; `cypki status` et `cypki verify`, qui n'existent pas dans l'outil, sont retirées.
 - Orchestrateur PKI réécrit d'après son code : script Bash et OpenSSL, avec registre et CRL (et non une API Spring Boot avec base SQL). Première version de février 2026 perdue, reconstruite en décembre 2026 : la fiche le dit. 16 projets ; compétences SQL, Docker et Java ajustées.

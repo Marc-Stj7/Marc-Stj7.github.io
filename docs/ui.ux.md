@@ -20,23 +20,24 @@ Version 1.0 du 21/12/2026. Elle décrit **comment le site se comporte et à quoi
 
 | Token | Rôle | Règle |
 |---|---|---|
-| `petrol` | Fond principal | — |
+| `petrol` | Fond principal (bleu nuit ; le nom du token vient de la première palette) | — |
 | `deep` | Surfaces sombres : terminal, code, diagrammes, texte sur bouton principal | — |
 | `line` | Bordures | Jamais pour du texte (contraste insuffisant) |
 | `paper` | Texte principal | — |
 | `mist` | Texte secondaire, aides de champ | — |
-| `brass` | Accent : bouton principal, focus, principe de gouvernance | Une action principale par zone |
+| `brass` | Accent : bouton principal, focus, principe de travail | Une action principale par zone |
+| `azure` | Icônes de navigation, trait de la barre | Jamais pour une action principale |
 | `seal` | Erreur, alerte | Toujours avec une icône et un texte |
 | `valid` | Succès, avancement | Toujours avec une icône et un texte |
 
-Contrastes vérifiés (WCAG 2.1, AA au minimum, AAA pour la plupart) : voir le tableau de [04-wireframes.md](04-wireframes.md). Aucune couleur en dur dans les composants : seulement les tokens (exception existante : le survol du bouton principal).
+Contrastes vérifiés (WCAG 2.1, AA au minimum, AAA pour la plupart) : voir le tableau de [04-wireframes.md](04-wireframes.md). Aucune couleur en dur dans les composants : seulement les tokens.
 
 ### Typographie
 
 | Usage | Police | Graisse |
 |---|---|---|
 | Texte courant, titres | National Park | 400, 700 |
-| Terminal, code, identifiants, `~/theportfolio` | Red Hat Mono | 400 |
+| Terminal, code, identifiants | Red Hat Mono | 400 |
 
 Corps de texte à 17 px (`1.0625rem`), interligne 1,6. Titres équilibrés (`text-wrap: balance`). Polices auto-hébergées : aucune requête vers un service tiers.
 
@@ -44,7 +45,7 @@ Corps de texte à 17 px (`1.0625rem`), interligne 1,6. Titres équilibrés (`tex
 
 - Conteneur `wrap` : 76 rem au plus, marges latérales de 1,25 rem.
 - Zones tactiles de 44 px au moins (`min-h-11`, utilitaire `btn`).
-- Projets phares en cartes : 1 colonne, puis 2 à partir de 768 px ; les autres projets en liste.
+- Projets phares en cartes : 1 colonne, puis 2 à partir de 768 px et 3 à partir de 1024 px ; les autres projets en cartes sur 2 colonnes.
 - Rayon de 4 px, bordure de 1 px `line` : un style d'outil, pas de carte arrondie.
 
 ### Icônes
@@ -57,20 +58,24 @@ Corps de texte à 17 px (`1.0625rem`), interligne 1,6. Titres équilibrés (`tex
 
 Chaque animation montre quelque chose ; elle ne décore pas. Code commun : `src/utils/motion.ts`. Tout est coupé si `prefers-reduced-motion` vaut `reduce`, et rien n'est masqué sans JavaScript.
 
+Apparition au défilement : chaque bloc ou carte monte de 20 px avec un fondu de 500 ms, une seule fois, en cascade de 70 ms entre cartes voisines (`revealSections`). Le titre principal n'attend pas.
+
 | Où | Ce qui bouge | Ce que cela dit |
 |---|---|---|
+| Bannière | La boucle Dev et Ops se trace une fois ; le contenu s'efface en quittant l'écran | La sécurité relie les deux moitiés |
+| Icônes de la bannière | L'icône se lève, son nom sort au coin haut droit | Le nom de la technologie |
 | Terminal | Les lignes arrivent une à une | La commande répond |
-| Pipeline | Les quatre traits se tracent à la suite | Les étapes se suivent |
-| Projets | La carte monte, l'icône se pose comme un cachet, une seule fois | Un nouveau projet arrive |
+| Pipeline | La flèche « shift left » se trace de droite à gauche | La sécurité remonte du contrôle à la conception |
 | Filtres | Les cartes glissent vers leur place | Ce qui reste et ce qui part |
 | En-tête | Trait de lecture, lien de la section en cours | Où l'on en est dans la page |
 
-Durées de 180 à 480 ms, uniquement sur `transform` et `opacity` pour rester fluide.
+Durées de 180 à 500 ms, uniquement sur `transform` et `opacity` pour rester fluide (exception : le tracé de la boucle, 2 × 700 ms, une seule fois).
 
 ## Composants
 
 | Composant | Existant | Règles |
 |---|---|---|
+| Carte et étiquette | `card`, `tag` | Même carte dans toutes les sections : icône `azure`, titre, texte ; `brass` au survol si elle s'ouvre |
 | Bouton | `btn`, `btn-main` | Un seul `btn-main` par zone ; libellé verbe + objet (« Ouvrir le coffre ») ; désactivé pendant un envoi |
 | Filtre | Boutons à état `aria-pressed` | L'état actif figure dans l'URL ; « Tous » remet à zéro |
 | Carte projet | `ProjectGrid` | Titre précis, sous-titre, catégorie ; cadre, dates et avancement seulement s'ils sont confirmés |
@@ -131,9 +136,9 @@ Les textes d'échec existent déjà dans `src/services/dataProvider.ts` : l'écr
 
 | Largeur | Comportement |
 |---|---|
-| Moins de 768 px | Une colonne ; liens de navigation et boutons de filtre qui passent à la ligne ; boutons de commandes sous le terminal ; champs et boutons pleine largeur |
+| Moins de 768 px | Une colonne ; bannière réduite au nom et au domaine ; menu replié jusqu'à 1023 px ; boutons de filtre qui passent à la ligne ; boutons de commandes sous le terminal ; champs et boutons pleine largeur |
 | 768 à 1023 px | Projets phares sur deux colonnes ; accueil empilé (texte puis terminal) |
-| 1024 px et plus | Accueil en deux colonnes (texte, terminal) |
+| 1024 px et plus | Navigation dépliée ; accueil en deux colonnes (texte, terminal) |
 
 ## Administration (phase 3)
 

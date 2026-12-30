@@ -24,7 +24,7 @@ flowchart LR
 1. Un fait non confirmé ne s'écrit pas : on laisse le champ optionnel absent (le site masque le champ ou le bloc).
 2. Pas de niveau chiffré ni d'adjectif de maîtrise sans preuve.
 3. Un identifiant est stable : minuscules, chiffres et tirets (`spring-boot`). On ne le renomme pas sans mettre à jour toutes ses références ; `npm test` signale celles qui manquent.
-4. Un titre de projet est un nom précis, jamais « Projets Angular » (voir [CLAUDE.md](../CLAUDE.md)).
+4. Un titre de projet est un nom précis, jamais « Projets Angular ».
 
 ## Modèle : projet (`src/data/projects.ts`)
 
@@ -79,6 +79,8 @@ Un document Markdown de `docs/` devient lisible dans le site (bouton « Visualis
 `projectId` est obligatoire : un document appartient à un seul projet. Il faut aussi ajouter le fichier à la **liste explicite** `import.meta.glob([...])` de `src/data/documents.ts`. Elle est volontairement sans motif `*.md` : un motif embarquerait `docs/05-contenu.md` (réponses d'entretien), et le test refuse ce fichier. Un test vérifie que les deux listes sont identiques. Le document apparaît dans la rubrique Documents, sous son projet, et dans la fiche du projet. `kind` : `cdc`, `daf`, `dat`, `wireframes`, `security`, `tests`, `data`, `uml`, `identity`, `ux`, `hosting`.
 
 Le lecteur rend titres, listes, tableaux, code, citations et diagrammes Mermaid. Il ne suit que les liens `https://` et les liens vers les autres documents consultables ; tout le reste (chemins, `javascript:`) s'affiche comme du texte.
+
+Documents d'un autre projet : les copier dans `docs/projets/<projet>/`, seulement si son dépôt est public, après relecture. Ceux de Quizy viennent de `Marc-Stj7/quizy-platform`, commit `14a9fcc` du 27/12/2026, **sans ce qui n'est pas encore réalisé** (exigences prévues, plateforme, préférences) ; une note en tête le dit et renvoie au dépôt. Son DAF et son guide, qui décrivent surtout la version visée, ne sont pas repris. Celui de cypki vient de `img/cypki/portfolio-cypki.md`, sans son annexe privée, ni les témoignages vides, ni les passages à compléter.
 
 Pour un projet sans document lisible, la rubrique affiche une raison. Elle se déclare sur la fiche du projet, **seulement si elle est confirmée** :
 

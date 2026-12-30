@@ -4,7 +4,7 @@ import { emptyView, readView, writeView } from './projectUrl';
 
 describe('vue des projets dans l’URL', () => {
   it('relit ce qu’elle écrit', () => {
-    const view = { category: 'pki-security', origin: 'academic', skill: 'pki-x509', projectId: 'cypki', docId: 'cdc' } as const;
+    const view = { category: 'pki-security', origin: 'academic', skill: 'pki-x509', projectId: 'cypki', docId: 'cdc', folderId: 'quizy' } as const;
     expect(readView(writeView('', view))).toEqual(view);
   });
   it('ignore les valeurs inconnues', () => expect(readView('?categorie=x&projet=<script>')).toEqual(emptyView));
@@ -12,6 +12,7 @@ describe('vue des projets dans l’URL', () => {
     const v = readView('?competence=x&doc=../../etc/passwd');
     expect(v.skill).toBeNull();
     expect(v.docId).toBeNull();
+    expect(readView('?dossier=smartmaterio').folderId).toBeNull();
   });
   it('ignore un type inconnu', () => expect(readView('?type=pirate').origin).toBeNull());
   it('garde les autres paramètres', () => expect(writeView('?a=1&projet=cypki', emptyView)).toBe('?a=1'));

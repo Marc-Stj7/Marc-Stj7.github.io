@@ -12,9 +12,9 @@ Objectif du moment : une **opportunité professionnelle (stage, emploi ou missio
 
 - **Titre :** Étudiant en Software et DevSecOps Engineering, dernière année du cycle ingénieur. Jamais « ingénieur » avant l'obtention du diplôme.
 - **Lieu :** Dakar, Sénégal. Présentiel ou à distance.
-- **Domaines :** backend Java et Spring Boot, PKI et X.509, sécurité opérationnelle (SOC, pentest en laboratoire), gouvernance et risques (EBIOS RM, ISO 27001 et 27002), Linux, Docker, DevSecOps.
+- **Domaines :** backend Java et Spring Boot, PKI et X.509, sécurité opérationnelle (SOC, pentest en laboratoire), gouvernance et risques (threat modeling, ISO 27005 et 27001, étudiées en BTS), Linux, Docker, DevSecOps.
 - **Devise :** « Apprendre, désapprendre et réapprendre en continu. »
-- **Principe de gouvernance :** « Sans normes, c'est la dérive. »
+- **Principe de travail :** « La sécurité se conçoit avant la première ligne de code. »
 - **Usage de l'IA :** déclaré ouvertement, cadré par une spécification avant et une revue de sécurité après. Chaque projet indique le rôle de l'IA quand il est confirmé.
 
 L'identité complète (ton, messages clés, règles de présentation) est dans [identity.md](identity.md).

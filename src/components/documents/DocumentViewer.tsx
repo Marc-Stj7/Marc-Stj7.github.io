@@ -43,7 +43,7 @@ export default function DocumentViewer({ doc, onClose, onOpenDoc }: Props) {
               </ul>
             </nav>
           )}
-          <div className="min-w-0"><MarkdownView blocks={state.blocks} onOpenDoc={onOpenDoc} /></div>
+          <div className="min-w-0"><MarkdownView blocks={state.blocks} projectId={doc.projectId} onOpenDoc={onOpenDoc} /></div>
         </div>
       )}
     </Dialog>

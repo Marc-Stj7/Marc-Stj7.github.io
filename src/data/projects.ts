@@ -68,18 +68,27 @@ export const projects: Project[] = [
   {
     id: 'cypki',
     title: 'cypki',
-    subtitle: 'Une interface en ligne de commande pour piloter une PKI',
+    subtitle: 'Une PKI en ligne de commande : créer, gérer et vérifier des certificats',
     category: 'pki-security',
     isFlagship: true,
     origin: 'diploma',
     status: 'mvp',
     dates: { start: '2026-04', mvpEnd: '2026-07' },
-    stack: ['java', 'maven', 'bouncy-castle', 'pki', 'x509', 'cli'],
+    stack: ['java', 'maven', 'bouncy-castle', 'picocli', 'junit', 'pki', 'x509', 'cli'],
     problem: "Piloter, inspecter et automatiser les opérations d’une infrastructure à clés publiques depuis un terminal : autorités racines et intermédiaires, certificats finaux, listes de révocation (CRL), signature et chiffrement de documents, diagnostic de la PKI.",
     decisions: [
       { choice: 'Architecture découpée en modules Maven', reason: 'Domaine, cryptographie, fichiers, services et ligne de commande sont séparés, pour isoler les responsabilités.' },
       { choice: 'Aucune clé privée écrite en clair', reason: 'L’écriture est refusée sans mot de passe. La clé est chiffrée en AES-256 (PKCS#8), puis le mot de passe est effacé de la mémoire.' },
+      { choice: 'Chiffrement hybride des documents', reason: 'AES-256-GCM chiffre le contenu avec une clé à usage unique, que RSA-OAEP protège pour le destinataire.' },
+      { choice: 'Résultats vérifiés avec OpenSSL', reason: 'Un outil indépendant confirme que les certificats et les chaînes sont conformes.' },
     ],
+    mermaidDiagram: `flowchart TD
+  CLI[CLI, Picocli] --> Services[Services métier]
+  Shell[Shell interactif, JLine] --> Services
+  Services --> Crypto[Cryptographie, Bouncy Castle]
+  Services --> Stockage[(Stockage fichier)]
+  Services --> Audit[Journal d’audit]
+  Services --> Formats[Formats PEM, DER, PKCS#12]`,
     codeSnippet: {
       language: 'java',
       filename: 'KeyPairGeneratorService.java (extrait)',
@@ -109,8 +118,7 @@ public BigInteger generateSerial() {
 }`,
     },
     deliverables: ['cdc', 'daf', 'dat', 'data-model'],
-    securityNotes: ['Clés RSA de moins de 2 048 bits refusées.'],
-    documentsAbsence: 'private-repo',
+    securityNotes: ['Clés RSA de moins de 2 048 bits refusées.', 'Révocation contrôlée à chaque niveau de la chaîne, et signature des CRL vérifiée avant usage.', '296 tests automatisés, dont des contrôles avec OpenSSL (décembre 2026).'],
   },
   {
     id: 'orchestrateur-pki',
@@ -177,14 +185,14 @@ public BigInteger generateSerial() {
     securityNotes: ['Tests réalisés uniquement en laboratoire, sur des cibles conçues pour cela.'],
   },
   {
-    id: 'analyse-risques-ebios',
-    title: 'Analyse de risques EBIOS RM',
-    subtitle: 'Une étude de risques menée dans le cours de management de la sécurité des SI, avec les mesures ISO 27001 et 27002',
+    id: 'analyse-risques',
+    title: 'Analyse de risques et threat modeling',
+    subtitle: 'Une étude de cours selon ISO 27005, reliée au threat modeling et à la démarche DevSecOps',
     category: 'security-ops',
     isFlagship: false,
     origin: 'academic',
-    stack: ['ebios-rm', 'iso-27001'],
-    problem: 'Identifier et traiter les risques d’un système d’information avec une méthode reconnue, puis choisir les mesures de sécurité adaptées.',
+    stack: ['threat-modeling', 'iso-27005', 'iso-27001'],
+    problem: 'Apprendre à mener une analyse de risques : identifier les menaces qui pèsent sur un système d’information, évaluer et traiter les risques, puis choisir les mesures adaptées.',
     decisions: [],
     deliverables: [],
     securityNotes: [],

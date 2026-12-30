@@ -173,7 +173,7 @@ export type SkillDomain = 'backend' | 'security' | 'governance' | 'devops' | 'sy
 export type DocumentKind = 'cdc' | 'daf' | 'dat' | 'wireframes' | 'security' | 'tests' | 'data' | 'uml' | 'identity' | 'ux' | 'hosting';
 
 export interface Project { /* … */ status?: ProjectStatus }   // absent tant que non confirmé
-export interface EngineerProfile { /* … */ principle?: string } // « Sans normes, c'est la dérive. »
+export interface EngineerProfile { /* … */ principle?: string } // « La sécurité se conçoit avant la première ligne de code. »
 export type DocumentMeta = Omit<DocumentEntry, 'load'>;
 export interface CatalogSnapshot { version: 1; generatedAt: string; profile: EngineerProfile; projects: Project[];
   tools: Tool[]; skills: Skill[]; documents: DocumentMeta[]; languages: SpokenLanguage[];

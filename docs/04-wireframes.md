@@ -6,7 +6,9 @@ Version 2.0 du 21/12/2026. Les écrans marqués **(version complète)** n'appara
 
 ```text
 +--------------------------------------------------------------------------------+
-| ~/theportfolio   Pipeline  Projets  Compétences  Documents  Labo  [Accès rec.] |
+| MARCEL M. SOTODJI      Java Spring React MySQL PostgreSQL Docker     (Dev∞Ops) |
++--------------------------------------------------------------------------------+
+| (MC) MARCODY   Pipeline  Projets  Compétences  Documents  Labo  [Me contacter] |
 |                                                    (complète : Contact)        |
 +--------------------------------------------------------------------------------+
 | Coffre ouvert : Tél. | E-mail | Disponibilités | Dossiers        [Verrouiller] |
@@ -18,13 +20,15 @@ Version 2.0 du 21/12/2026. Les écrans marqués **(version complète)** n'appara
 |                                      | user@devsecops:~$ cypki --help          |
 | Apprendre, désapprendre et           | [simulation] …                          |
 | réapprendre en continu.              |                                         |
-| Principe : Sans normes, c'est la     | user@devsecops:~$ _                     |
-| dérive.                              |                                         |
+| Je conçois des logiciels fiables,    | user@devsecops:~$ _                     |
+| sécurisés dès la conception.         |                                         |
 | [Explorer les projets]               |                                         |
-| [Lire le manifeste IA]               |                                         |
+| [Me contacter sur LinkedIn]          |                                         |
 +--------------------------------------------------------------------------------+
 | Pipeline d'ingénierie                                                          |
-| 1 Conception  >  2 Données  >  3 Réalisation  >  4 Sécurité                    |
+| <------------------------------------------------------------------ Shift left |
+| [1 Conception]   [2 Données]   [3 Réalisation]   [4 Sécurité]                  |
+| chaque carte finit par une ligne « sécurité » (security by design)             |
 +--------------------------------------------------------------------------------+
 | Projets  [Tous] [R&D et PKI] [Sécurité op.] [Systèmes et CLI] [IA] [Fondations]|
 |          Cadre : [Tous] [Académiques] [Diplôme] [Personnels]                   |
@@ -34,18 +38,18 @@ Version 2.0 du 21/12/2026. Les écrans marqués **(version complète)** n'appara
 | +-----------------------+ +-----------------------+ +------------------------+ |
 | +-----------------------+ +-----------------------+ +------------------------+ |
 | | Laboratoire SOC       | | Tests d’intrusion     | | Analyse de risques     | |
-| | Wazuh, pfSense…       | | DVWA, Metasploitable  | | EBIOS RM · Académique  | |
+| | Wazuh, pfSense…       | | DVWA, Metasploitable  | | ISO 27005 · Académique | |
 | +-----------------------+ +-----------------------+ +------------------------+ |
 | +-----------------------+ +-----------------------+ +------------------------+ |
 | | SmartMaterio          | | EcoPoint              | | Automatisation système | |
 | | Académique · S3 · MVP | | MVP terminé           | | en Bash, Python, …     | |
 | +-----------------------+ +-----------------------+ +------------------------+ |
-| … 16 cartes au total, chacune avec un nom précis                               |
+| 7 projets d'abord, puis [Voir les 9 autres projets] ; chacun a un nom précis     |
 +--------------------------------------------------------------------------------+
 | Compétences (par domaine)        | Langues | Centres d'intérêt                 |
 | [Backend Java] [PKI] [SOC] [Gouvernance et risques] …                          |
 +--------------------------------------------------------------------------------+
-| Documents : projets par catégorie, [Visualiser] ou raison de l'absence         |
+| Documents : une carte par projet, puis son dossier ; non publiés à part        |
 +--------------------------------------------------------------------------------+
 | Labo R&D et veille                    | Retours d'expérience (masqué si vide)  |
 +--------------------------------------------------------------------------------+
@@ -216,12 +220,14 @@ Les chiffres de cette maquette sont des exemples de mise en page, pas des mesure
 
 ```text
 +----------------------------+
-| ~/theportfolio      [Menu] |
+| MARCEL M. SOTODJI          |
++----------------------------+
+| (MC) MARCODY        [Menu] |
 +----------------------------+
 | Étudiant en Software et    |
 | DevSecOps Engineering      |
-| Sans normes, c'est la      |
-| dérive.                    |
+| Logiciels fiables,         |
+| sécurisés dès la conception|
 | [Explorer les projets]     |
 +----------------------------+
 | user@devsecops:~$ _        |
@@ -248,7 +254,7 @@ Les chiffres de cette maquette sont des exemples de mise en page, pas des mesure
 
 Sur mobile, des boutons lancent les commandes courantes sans clavier. Les champs de formulaire occupent toute la largeur, avec des zones tactiles de 44 px au moins.
 
-Écart avec le site actuel : au lieu d'un bouton « Menu » et d'une liste déroulante de filtres, les liens de navigation et les boutons de filtre passent à la ligne. Le résultat reste sans défilement horizontal à 360 px (E1) ; le menu replié reste une option.
+Écart avec le site actuel : au lieu d'une liste déroulante, les boutons de filtre passent à la ligne. Le résultat reste sans défilement horizontal à 360 px (E1).
 
 ## Direction visuelle
 
@@ -257,19 +263,22 @@ Implémentée dans [src/index.css](../src/index.css). Règles d'usage : [ui.ux.m
 - Thème sombre de type terminal, demandé dans le cahier des charges.
 - Un seul élément fort : le terminal. Le reste est sobre.
 - **Polices** (auto-hébergées dans `public/fonts/`, licence OFL) : `National Park` (400, 700) pour le texte courant et les titres ; `Red Hat Mono` (400) réservée au terminal et au code.
-- **Focus et mouvement** : contour `:focus-visible` de 3 px en `brass` (`#e3b758`, décalage 3 px) ; `scroll-behavior: auto` si `prefers-reduced-motion: reduce`.
+- **Focus et mouvement** : contour `:focus-visible` de 3 px en `brass` (`#f6aa23`, décalage 3 px) ; `scroll-behavior: auto` si `prefers-reduced-motion: reduce`.
 
 ### Palette et contrastes WCAG 2.1
 
 | Token | Hex | Usage | Contraste sur `petrol` | Contraste sur `deep` |
 |---|---|---|---|---|
-| `petrol` | `#10282f` | Fond principal | — | — |
-| `deep` | `#0a1b21` | Surfaces sombres (terminal, code, diagrammes) | — | — |
-| `line` | `#35545c` | Bordures décoratives uniquement (non textuel) | 1,88:1 | 2,16:1 |
-| `paper` | `#e8eeea` | Texte principal | 13,06:1 (AAA) | 14,98:1 (AAA) |
-| `mist` | `#a9bfc1` | Texte secondaire | 7,98:1 (AAA) | 9,15:1 (AAA) |
-| `brass` | `#e3b758` | Accent, bouton principal, anneau de focus | 8,18:1 (AAA) | 9,38:1 (AAA) |
-| `seal` | `#f2958a` | Erreurs / alertes | 6,91:1 (AA) | 7,92:1 (AAA) |
-| `valid` | `#86cfab` | Validation / succès | 8,43:1 (AAA) | 9,67:1 (AAA) |
+| `petrol` | `#06152b` | Fond principal | — | — |
+| `deep` | `#040d1c` | Surfaces sombres (barre, terminal, code, diagrammes) | — | — |
+| `line` | `#2a4668` | Bordures décoratives uniquement (non textuel) | 1,89:1 | 2,01:1 |
+| `paper` | `#f4f7fc` | Texte principal | 17,01:1 (AAA) | 18,12:1 (AAA) |
+| `mist` | `#aebbd0` | Texte secondaire | 9,41:1 (AAA) | 10,02:1 (AAA) |
+| `brass` | `#f6aa23` | Accent, bouton principal, anneau de focus | 9,30:1 (AAA) | 9,91:1 (AAA) |
+| `azure` | `#3ea6ff` | Icônes de navigation et trait de la barre | 7,05:1 (AAA) | 7,51:1 (AAA) |
+| `seal` | `#f2958a` | Erreurs / alertes | 8,21:1 (AAA) | 8,75:1 (AAA) |
+| `valid` | `#86cfab` | Validation / succès | 10,02:1 (AAA) | 10,68:1 (AAA) |
 
-Texte sur bouton principal (`deep` sur `brass`) : **9,38:1** (AAA).
+Texte sur bouton principal (`deep` sur `brass`) : **9,91:1** (AAA).
+
+Palette par défaut : B, « MARCODY », relevée sur le logo. Le bouton rond de la barre propose aussi A (pétrole et laiton) et C (claire) ; le choix est gardé dans le navigateur. Un test (`scripts/palettes.test.mjs`) contrôle les contrastes des trois.

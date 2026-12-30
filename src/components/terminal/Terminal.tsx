@@ -8,8 +8,8 @@ const TONES: Record<Tone, string> = { normal: 'text-paper', muted: 'text-mist', 
 
 interface Entry { id: number; command: string; lines: OutputLine[] }
 
-const result = runCommand('whoami');
-const INITIAL: Entry[] = [{ id: 0, command: 'whoami', lines: result.kind === 'output' ? result.lines : [] }];
+const result = runCommand('help');
+const INITIAL: Entry[] = [{ id: 0, command: 'help', lines: result.kind === 'output' ? result.lines : [] }];
 
 const isUnlock = (text: string) => /^\s*unlock\s/i.test(text);
 
@@ -61,8 +61,8 @@ export function Terminal() {
   }
 
   return (
-    <div className="min-w-0 rounded-lg border border-line bg-deep shadow-[0_24px_60px_-24px_#000]">
-      <div ref={screen} role="log" aria-label="Sortie du terminal" aria-live="polite" tabIndex={0} className="h-72 overflow-y-auto overscroll-contain px-4 pt-4 font-mono text-[0.9rem] leading-relaxed sm:h-96">
+    <div className="min-w-0 rounded-lg border border-line bg-deep ">
+      <div ref={screen} role="log" aria-label="Sortie du terminal" aria-live="polite" tabIndex={0} className="h-56 overflow-y-auto overscroll-contain px-4 pt-4 font-mono text-[0.8125rem] leading-relaxed sm:h-60">
         {entries.map((entry) => (
           <div key={entry.id} className="mb-3">
             <p className="break-words"><span className="text-brass">{PROMPT}</span> {entry.command}</p>
@@ -78,9 +78,9 @@ export function Terminal() {
         </label>
         <input id="terminal-input" name="command" type={isUnlock(value) ? 'password' : 'text'} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKeyDown} placeholder="Tapez help…" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" className="min-h-12 w-full min-w-0 bg-transparent font-mono text-base placeholder:text-mist focus-visible:outline-none" />
       </form>
-      <div className="flex flex-wrap gap-2 border-t border-line p-3">
+      <div className="flex flex-wrap gap-2 border-t border-line p-2">
         {SHORTCUTS.map((c) => (
-          <button key={c} type="button" onClick={() => execute(c)} className="min-h-11 rounded border border-line px-3 font-mono text-sm hover:border-brass">{c}</button>
+          <button key={c} type="button" onClick={() => execute(c)} className="min-h-11 rounded border border-line px-2.5 font-mono text-[0.8125rem] hover:border-brass">{c}</button>
         ))}
       </div>
     </div>

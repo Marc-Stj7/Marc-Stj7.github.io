@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './palettes.css';
 
 @font-face { font-family: 'National Park'; src: url('/fonts/NationalPark-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'National Park'; src: url('/fonts/NationalPark-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
@@ -7,12 +8,13 @@
 @theme {
   --font-sans: 'National Park', system-ui, sans-serif;
   --font-mono: 'Red Hat Mono', ui-monospace, Consolas, monospace;
-  --color-petrol: #10282f;
-  --color-deep: #0a1b21;
-  --color-line: #35545c;
-  --color-paper: #e8eeea;
-  --color-mist: #a9bfc1;
-  --color-brass: #e3b758;
+  --color-petrol: #06152b;
+  --color-deep: #040d1c;
+  --color-line: #2a4668;
+  --color-paper: #f4f7fc;
+  --color-mist: #aebbd0;
+  --color-brass: #f6aa23;
+  --color-azure: #3ea6ff;
   --color-seal: #f2958a;
   --color-valid: #86cfab;
 }
@@ -21,9 +23,7 @@
   html { color-scheme: dark; scroll-behavior: smooth; background: var(--color-petrol); }
   body { color: var(--color-paper); font-size: 1.0625rem; line-height: 1.6; }
   h1, h2, h3 { font-weight: 700; line-height: 1.15; text-wrap: balance; }
-  section[id], main { scroll-margin-top: 5rem; }
-  /* Sur mobile, l'en-tête passe sur trois lignes. */
-  @media (width < 48rem) { section[id], main { scroll-margin-top: 7.5rem; } }
+  section[id], main { scroll-margin-top: 5.5rem; }
   button, a { touch-action: manipulation; }
   button:not(:disabled) { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-brass); outline-offset: 3px; }
@@ -43,6 +43,45 @@
 }
 .group:is(:hover, :focus-visible) .project-icon { background: var(--color-brass); color: var(--color-deep); }
 
+/* Bannière : toujours sombre, même si une palette claire est choisie. */
+.banner {
+  --color-line: #2a4668; --color-petrol: #06152b; --color-deep: #040d1c; --color-paper: #f4f7fc; --color-mist: #aebbd0; --color-brass: #f6aa23; --color-azure: #3ea6ff;
+  color: var(--color-paper); background: radial-gradient(ellipse at 50% 130%, #0d3a6e, transparent 60%), var(--color-deep);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* La boucle Dev puis Ops se trace une seule fois, au chargement. */
+  .loop { stroke-dasharray: 1; animation: loop-in 700ms ease-in-out backwards; }
+  .loop-ops { animation-delay: 700ms; }
+  /* Le contenu s'efface en douceur quand la bannière quitte l'écran. Sans JavaScript ; ignoré par les navigateurs anciens. */
+  @supports (animation-timeline: view()) {
+    .banner-content { animation: banner-out linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  }
+}
+@keyframes loop-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes banner-out { to { opacity: 0; transform: translateY(1.5rem); } }
+
+/* Technologies : au survol, l'icône se lève et son nom sort au coin haut droit. */
+.stack-icon {
+  position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-line); border-radius: 8px;
+  background: var(--color-petrol); transition: transform 180ms ease-out, border-color 180ms;
+}
+.stack-icon:hover { z-index: 1; border-color: var(--color-brass); transform: translateY(-2px); }
+.stack-name {
+  position: absolute; bottom: calc(100% - 0.75rem); left: calc(100% - 0.75rem); padding: 0.125rem 0.5rem; border-radius: 4px; background: var(--color-brass); color: var(--color-deep);
+  font-size: 0.8125rem; font-weight: 700; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-0.25rem, 0.25rem); transition: opacity 180ms, transform 180ms ease-out;
+}
+.stack-icon:hover .stack-name { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .stack-icon, .stack-name { transition: none; } .stack-icon:hover { transform: none; } }
+
+/* Barre de navigation : pleine largeur, alignée sur le contenu, soulignée d'un trait bleu et or. */
+.topbar { border-bottom: 1px solid; border-image: linear-gradient(90deg, var(--color-line), var(--color-azure) 30%, var(--color-brass) 70%, var(--color-line)) 1; }
+@media (width < 64rem) {
+  .topbar-menu {
+    position: absolute; inset: calc(100% + 0.5rem) 1.25rem auto; padding: 1rem; border: 1px solid var(--color-line); border-radius: 12px;
+    background: var(--color-deep); max-height: calc(100dvh - 7rem); overflow-y: auto;
+  }
+}
+
 /* Section en cours : le trait s'étire sous le lien. */
 .nav-link { background: linear-gradient(var(--color-brass), var(--color-brass)) left calc(50% + 0.8rem) / 0 2px no-repeat; transition: background-size 220ms ease-out; }
 .nav-link:is(:hover, [aria-current]) { background-size: 100% 2px; }
@@ -55,7 +94,16 @@
 }
 @media (prefers-reduced-motion: reduce) { .project-icon, .nav-link { transition: none; } }
 
-/* Filtres : les cartes glissent vers leur nouvelle place. L'en-tête reste au-dessus. */
+/* Élément qui attend son entrée (utils/motion.ts). Jamais à l'impression, ni en mouvement réduit, ni sans JavaScript. */
+@media screen and (prefers-reduced-motion: no-preference) { [data-attente] { opacity: 0; } }
+
+/* Pastille : les trois couleurs principales de la palette posée sur elle, ou de celle du site. */
+.palette-dot { border-radius: 50%; border: 2px solid var(--color-line); background: conic-gradient(var(--color-brass) 0 33%, var(--color-azure) 0 66%, var(--color-petrol) 0); }
+
+/* Filtres : les cartes glissent vers leur nouvelle place. L'en-tête reste au-dessus.
+   Les noms n'existent que pendant la transition : permanents, ils créeraient un calque par projet et alourdiraient le défilement. */
+[data-transition] .topbar { view-transition-name: entete; }
+[data-transition] [data-projet] { view-transition-name: var(--projet); }
 ::view-transition-group(*) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
 @keyframes line-in { from { opacity: 0; } }
@@ -70,6 +118,9 @@
 }
 @utility btn-main {
   background: var(--color-brass); border-color: var(--color-brass); color: var(--color-deep);
-  &:hover:not(:disabled) { background: #f0ca78; }
+  &:hover:not(:disabled) { background: color-mix(in srgb, var(--color-brass) 82%, var(--color-paper)); }
 }
+/* Carte et étiquette : le même style dans toutes les sections. */
+@utility card { border: 1px solid var(--color-line); border-radius: 0.5rem; background: var(--color-deep); padding: 1.25rem; }
+@utility tag { display: inline-block; border: 1px solid var(--color-line); border-radius: 4px; padding: 0.125rem 0.5rem; color: var(--color-mist); font-size: 0.875rem; line-height: 1.5; }
 @utility wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }

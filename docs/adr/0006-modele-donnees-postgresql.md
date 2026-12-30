@@ -8,7 +8,7 @@
   - PostgreSQL 16 : contraintes `CHECK` pour les règles de gestion (RG-03, RG-04, RG-09, RG-30), clés étrangères, `uuid` pour les identifiants exposés à l'administration.
   - Migrations SQL versionnées (`server/db/migrations/NNN_*.sql`), appliquées dans une transaction ; un test vérifie que le MLD documenté et le MPD ont les mêmes tables et colonnes.
 - **Alternatives écartées :**
-  - *Stockage JSON unique (une colonne `jsonb`)* : simple, mais aucune contrainte ni intégrité référentielle ; contraire au principe « sans normes, c'est la dérive ».
+  - *Stockage JSON unique (une colonne `jsonb`)* : simple, mais aucune contrainte ni intégrité référentielle ; contraire à une démarche guidée par les normes.
   - *ORM avec génération du schéma* : dépendance de plus, et le schéma deviendrait une conséquence du code au lieu d'être conçu.
   - *SQLite* : pas d'offre gratuite gérée comparable, et le système de fichiers de Render est éphémère.
 - **Conséquences :**

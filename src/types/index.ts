@@ -133,7 +133,7 @@ export interface EngineerProfile {
   domains: string[];
   location: string;
   motto: string;
-  /** Principe de gouvernance, affiché sous la devise. */
+  /** Principe de travail, affiché en conclusion de la page. */
   principle?: string;
   aiApproach: string;
   openness: string;

@@ -6,7 +6,7 @@ export const projectIcons: Record<string, LucideIcon> = {
   'orchestrateur-pki': Stamp,
   'labo-soc-wazuh': Radar,
   'pentest-dvwa-metasploitable': Bug,
-  'analyse-risques-ebios': Scale,
+  'analyse-risques': Scale,
   'mini-cyber-range': Swords,
   'gestion-scolaire': GraduationCap,
   'scripts-sysadmin': ScrollText,

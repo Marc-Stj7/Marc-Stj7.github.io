@@ -1,3 +1,4 @@
+import { recruiterVaultReady } from '../../data/release';
 import { interviewRex } from '../../data/interviewRex';
 import { phases } from '../../data/pipeline';
 import { opsec, profile } from '../../data/profile';
@@ -12,11 +13,12 @@ const output = (...lines: OutputLine[]): CommandResult => ({ kind: 'output', lin
 const HELP: [string, string][] = [
   ['whoami', 'profil et devise'],
   ['mindset', "apprentissage et usage de l’IA"],
-  ['cypki --help', 'simulation : l’aide réelle de cypki, recopiée'],
+  ['cypki --help', 'aide de cypki (simulation)'],
   ['pipeline', 'les 4 phases de travail'],
   ['opsec', 'gestion des secrets'],
   ['rex', "retours d’expérience d’entretiens"],
-  ['unlock <code>', 'ouvrir le coffre recruteur'],
+  // Annoncée seulement quand le coffre contient les vraies coordonnées.
+  ...(recruiterVaultReady ? [['unlock <code>', 'ouvrir le coffre recruteur'] as [string, string]] : []),
   ['clear', "vider l’écran"],
 ];
 

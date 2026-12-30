@@ -30,8 +30,9 @@ export function ViewProvider({ children }: { children: ReactNode }) {
     setView(next);
     const { pathname, search, hash } = window.location;
     const url = pathname + writeView(search, next) + hash;
-    const opened = (!previous.projectId && next.projectId) || (!previous.docId && next.docId);
-    const onlyCloses = Object.values(change).every((v) => v === null) && ((previous.projectId && !next.projectId) || (previous.docId && !next.docId));
+    // Passer du dossier à la fiche remplace l'entrée au lieu d'en ajouter une.
+    const opened = (!previous.projectId && next.projectId && !previous.folderId) || (!previous.docId && next.docId) || (!previous.folderId && next.folderId);
+    const onlyCloses = Object.values(change).every((v) => v === null) && ((previous.projectId && !next.projectId) || (previous.docId && !next.docId) || (previous.folderId && !next.folderId));
     // Ouvrir une fiche ou un document ajoute une entrée : le bouton Retour la ferme au lieu de quitter le site.
     if (opened) window.history.pushState({ overlay: true }, '', url);
     // Fermer revient à l'entrée d'avant, sauf si la page a été ouverte directement sur la fiche.

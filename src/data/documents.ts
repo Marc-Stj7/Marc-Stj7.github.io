@@ -16,6 +16,13 @@ export const documentKindLabels: Record<DocumentKind, string> = {
   hosting: 'Hébergement',
 };
 
+/** Thèmes du dossier d'un projet. Chaque type de document appartient à un seul thème. */
+export const documentGroups: { label: string; kinds: DocumentKind[] }[] = [
+  { label: 'Conception', kinds: ['cdc', 'daf', 'dat', 'wireframes', 'data', 'uml'] },
+  { label: 'Sécurité et tests', kinds: ['security', 'tests'] },
+  { label: 'Usage, interface et hébergement', kinds: ['ux', 'identity', 'hosting'] },
+];
+
 // Liste explicite : seuls ces fichiers entrent dans le site. Ne jamais utiliser un motif `docs/*.md`,
 // qui embarquerait aussi le fichier local docs/05-contenu.md (réponses d'entretien).
 // Elle doit rester identique à documentMetas.ts (vérifié par catalog.test.ts).
@@ -33,6 +40,15 @@ const sources = import.meta.glob(
     '../../docs/15-hebergement-gratuit.md',
     '../../docs/identity.md',
     '../../docs/ui.ux.md',
+    '../../docs/projets/cypki/PRESENTATION.md',
+    '../../docs/projets/quizy/CAHIER-DES-CHARGES.md',
+    '../../docs/projets/quizy/DAT.md',
+    '../../docs/projets/quizy/WIREFRAMES.md',
+    '../../docs/projets/quizy/FORMATS-IMPORT-EXPORT.md',
+    '../../docs/projets/quizy/SECURITY.md',
+    '../../docs/projets/quizy/THREAT-MODEL.md',
+    '../../docs/projets/quizy/GUIDE-CICD-SECURITE.md',
+    '../../docs/projets/quizy/CLI.md',
   ],
   { query: '?raw', import: 'default' },
 ) as Record<string, () => Promise<string>>;
@@ -65,4 +81,6 @@ export function documentsStatus(project: Project): { docs: DocumentEntry[]; reas
 
 export const documentsOf = (projectId: string): DocumentEntry[] => documents.filter((d) => d.projectId === projectId);
 
-export const documentByFile = (file: string): DocumentEntry | undefined => documents.find((d) => d.file === file);
+/** Résout un lien par nom de fichier, dans les documents du même projet seulement. */
+export const documentByFile = (file: string, projectId: string): DocumentEntry | undefined =>
+  documents.find((d) => d.projectId === projectId && d.file.split('/').at(-1) === file);

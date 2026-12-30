@@ -53,7 +53,9 @@ describe('markdown : inline et liens', () => {
     expect(classifyLink('https://example.org/a')).toEqual({ type: 'external', url: 'https://example.org/a' });
     expect(classifyLink('04-wireframes.md')).toEqual({ type: 'doc', file: '04-wireframes.md' });
     expect(classifyLink('03-dat.md#tests')).toEqual({ type: 'doc', file: '03-dat.md' });
+    expect(classifyLink('../security/THREAT-MODEL.md#3')).toEqual({ type: 'doc', file: 'THREAT-MODEL.md' });
     for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'http://x.org', '../src/a.ts', '//evil.org', 'JaVaScRiPt:1']) expect(classifyLink(bad)).toEqual({ type: 'none' });
   });
+  it('remplace une image par sa description', () => expect(plainText(parseInline('![Écran](a/b.png)'))).toBe('Image : Écran'));
   it('produit des identifiants sans accent', () => expect(slugify('Écrire à la main : « Test »')).toBe('ecrire-a-la-main-test'));
 });

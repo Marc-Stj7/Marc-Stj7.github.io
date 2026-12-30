@@ -92,15 +92,15 @@ Barre fixe : Pipeline, Projets, Compétences, Documents, Labo, Accès recruteur.
 
 ## Accueil
 
-À gauche : titre, domaines, devise, principe de gouvernance, boutons « Explorer les projets » et « Lire le manifeste IA ». À droite : le terminal.
+À gauche : titre, accroche, formation, domaines, boutons « Explorer les projets » et « Me contacter sur LinkedIn ». À droite : le terminal.
 
 ## Terminal
 
 | Commande | Effet |
 |---|---|
 | `help` | Liste les commandes |
-| `whoami` | Affiche le profil, la devise et le principe de gouvernance |
-| `mindset` | Affiche la posture d'apprentissage, le principe de gouvernance et l'usage de l'IA |
+| `whoami` | Affiche le profil, la devise et le principe de travail |
+| `mindset` | Affiche la posture d'apprentissage, le principe de travail et l'usage de l'IA |
 | `cypki --help` | Affiche l'aide réelle de `cypki`, recopiée et signalée comme simulation ; les autres commandes de l'outil sont reconnues, sans sortie |
 | `pipeline` | Affiche les 4 phases de travail |
 | `opsec` | Explique la gestion des secrets |
@@ -118,18 +118,20 @@ Règles :
 
 ## Pipeline d'ingénierie
 
-La numérotation est justifiée : c'est une séquence.
+La numérotation est justifiée : c'est une séquence. La sécurité n'est pas réservée à la dernière étape (**security by design**) : chaque carte dit ce qu'elle y apporte, et la flèche « shift left » va du contrôle vers la conception.
 
-1. **Conception.** CDC, DAF, DAT et wireframes en Markdown, rédigés puis relus.
-2. **Données.** MCD, puis MLD, puis MPD, avant toute création de table ([13-modele-donnees.md](13-modele-donnees.md)).
-3. **Réalisation.** Briques critiques écrites à la main ; prototypes assistés par IA, avec audit du code généré.
-4. **Sécurité.** SBOM, analyse des dépendances (SCA), tests d'infrastructure des conteneurs, secrets gérés dans KeePassXC.
+1. **Conception.** CDC, DAF, DAT et wireframes en Markdown, rédigés puis relus. Sécurité : threat modeling avant d'écrire le code.
+2. **Données.** MCD, puis MLD, puis MPD, avant toute création de table ([13-modele-donnees.md](13-modele-donnees.md)). Sécurité : données minimisées, accès décidés.
+3. **Réalisation.** Briques critiques écrites à la main ; prototypes assistés par IA, avec audit du code généré. Sécurité : aucun secret dans Git, relecture et tests.
+4. **Sécurité.** SBOM, analyse des dépendances (SCA), tests d'infrastructure des conteneurs, secrets gérés dans KeePassXC. Le résultat est confronté au modèle de menaces.
 
 ## Projets
 
 Filtres de catégorie : Tous, R&D et PKI, Sécurité opérationnelle, Systèmes et CLI, Assisté par IA, Fondations. Filtre de cadre (académique, diplôme, personnel) dès qu'un projet est classé. Les filtres actifs figurent dans l'URL.
 
-Chaque carte affiche le titre, le sous-titre, la catégorie et, s'ils sont confirmés, le cadre, les dates et l'avancement (En conception, En cours, MVP terminé, Terminé).
+La page montre d'abord les 3 projets phares et 4 autres ; « Voir les autres projets » ou un filtre affiche le reste.
+
+Chaque carte affiche le titre, le sous-titre et, s'ils sont confirmés, le cadre, les dates et l'avancement (En conception, En cours, MVP terminé, Terminé).
 
 Chaque fiche suit le même ordre :
 
@@ -147,7 +149,7 @@ La fiche s'ouvre dans une fenêtre modale : focus piégé, fermeture avec Échap
 
 - **Compétences** : regroupées par domaine (backend, sécurité, gouvernance et risques, DevOps, systèmes, frontend, méthode). Chaque compétence est un bouton qui filtre la liste des projets (`?competence=`) et affiche les projets qui la prouvent. Une compétence sans projet n'existe pas (RG-06).
 - **Langues** : liste courte, niveau affiché seulement s'il est confirmé.
-- **Documents** : cartographie de tous les projets, par catégorie. Un clic sur un projet révèle ses documents lisibles (bouton « Visualiser », Markdown rendu avec sommaire, tableaux et diagrammes, sans téléchargement, `?doc=`) ou la raison de leur absence : dépôt privé, documents confidentiels, rien de rédigé, ou « aucun document ajouté pour l'instant ».
+- **Documents** : une carte par projet qui a des documents lisibles. Elle ouvre le dossier du projet (paramètre `dossier` de l'adresse), rangé par thème : conception, sécurité et tests, usage. Chaque document se lit sur place (Markdown rendu avec sommaire, tableaux et diagrammes). Les projets dont les documents sont rédigés mais non publiés ont une carte plus petite, qui mène à leur fiche.
 - **Centres d'intérêt** : liste courte, avec les compétences et les langues.
 
 ## Labo, veille et retours d'expérience

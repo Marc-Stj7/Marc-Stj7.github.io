@@ -4,45 +4,69 @@ import { flushSync } from 'react-dom';
 export const motionAllowed = (): boolean => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-type Entrance = (element: HTMLElement) => void;
+const STAGGER = 70;
+type Entrance = (element: HTMLElement, delay: number) => void;
 const waiting = new Map<Element, Entrance>();
 let observer: IntersectionObserver | undefined;
 
-function show(element: Element): void {
-  const enter = waiting.get(element);
+function forget(element: Element): void {
   waiting.delete(element);
   observer?.unobserve(element);
-  if (element instanceof HTMLElement) { element.style.opacity = ''; enter?.(element); }
+  element.removeAttribute('data-attente');
 }
 
-/**
- * Joue une entrée la première fois que l'élément arrive à l'écran. Seul un élément situé sous l'écran est masqué
- * en attendant : ce qui est déjà visible ne clignote pas, et rien n'est masqué sans JavaScript ou en mouvement réduit.
- */
+/** Les frères qui arrivent ensemble à l'écran entrent en cascade : le délai repart de zéro à chaque rangée. */
+function onSeen(entries: IntersectionObserverEntry[]): void {
+  const ranks = new Map<Element | null, number>();
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    const rank = ranks.get(target.parentElement) ?? 0;
+    ranks.set(target.parentElement, rank + 1);
+    const enter = waiting.get(target);
+    forget(target);
+    if (target instanceof HTMLElement) enter?.(target, Math.min(rank, 5) * STAGGER);
+  }
+}
+
+/** Joue une entrée une seule fois, au premier passage à l'écran. Sans JavaScript ou en mouvement réduit, rien n'est masqué. */
 function whenSeen(element: HTMLElement | null, enter: Entrance): (() => void) | undefined {
-  if (!element || !motionAllowed() || element.getBoundingClientRect().top < window.innerHeight) return undefined;
-  observer ??= new IntersectionObserver((entries) => { for (const e of entries) if (e.isIntersecting) show(e.target); });
-  element.style.opacity = '0';
+  if (!element || !motionAllowed() || !('IntersectionObserver' in window)) return undefined;
+  observer ??= new IntersectionObserver(onSeen, { rootMargin: '0px 0px -5% 0px' });
+  element.setAttribute('data-attente', '');
   waiting.set(element, enter);
   observer.observe(element);
-  return () => { waiting.delete(element); observer?.unobserve(element); element.style.opacity = ''; };
+  return () => forget(element);
 }
 
-/** Une carte ou une ligne de projet monte à sa place, puis son icône se pose comme un cachet. */
-export const revealProject = (element: HTMLElement | null) => whenSeen(element, (el) => {
-  el.animate([{ opacity: 0, transform: 'translateY(1.25rem)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE });
-  el.querySelector('[data-icon]')?.animate([{ transform: 'scale(1.5) rotate(-14deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: 120, easing: EASE, fill: 'backwards' });
-});
+const rise: Entrance = (element, delay) => {
+  element.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay, easing: EASE, fill: 'backwards' });
+};
 
-/** Trace un trait de gauche à droite. Le rang décale le départ : les étapes se suivent. */
-const drawStep = (rank: number) => (element: HTMLElement | null) => whenSeen(element, (el) => {
-  el.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 450, delay: rank * 260, easing: EASE, fill: 'backwards' });
+/**
+ * Apparition au défilement de toutes les sections de la page : chaque carte d'une grille, sinon chaque bloc.
+ * Le titre principal reste affiché d'emblée. À appeler avant le premier affichage (useLayoutEffect) ;
+ * les cartes ajoutées ensuite par un filtre s'affichent tout de suite.
+ */
+export function revealSections(root: HTMLElement | null): () => void {
+  const blocks = [...(root?.querySelectorAll<HTMLElement>('section[id] > :not(h1, dialog)') ?? [])];
+  const targets = blocks.flatMap((block) => {
+    const grids = block.matches('.grid') ? [block] : [...block.querySelectorAll('.grid')];
+    return grids.length > 0 ? grids.flatMap((g) => [...g.children]) : [block];
+  }).filter((e) => e instanceof HTMLElement);
+  const stops = targets.map((e) => whenSeen(e, rise));
+  return () => { for (const stop of stops) stop?.(); };
+}
+
+/** Trace la flèche « shift left » de droite à gauche : du contrôle vers la conception. */
+export const drawShiftLeft = (element: HTMLElement | null) => whenSeen(element, (el) => {
+  el.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 480, easing: EASE });
 });
-/** Références stables, une par étape : React ne relance pas le tracé à chaque rendu. */
-export const drawSteps = [0, 1, 2, 3].map(drawStep);
 
 /** Applique un changement d'état avec une transition de vue, si le navigateur la propose. */
 export function withTransition(change: () => void): void {
   if (!motionAllowed() || typeof document.startViewTransition !== 'function') return change();
-  document.startViewTransition(() => flushSync(change));
+  const root = document.documentElement;
+  root.dataset.transition = '';
+  const end = () => { delete root.dataset.transition; };
+  document.startViewTransition(() => flushSync(change)).finished.then(end, end);
 }

@@ -5,16 +5,20 @@ export function ScrollProgress() {
   const bar = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     let frame = 0;
+    // Hauteur gardée en mémoire : la relire à chaque image forcerait un calcul de mise en page pendant le défilement.
+    let total = 0;
     const draw = () => {
       frame = 0;
-      const total = document.documentElement.scrollHeight - window.innerHeight;
       if (bar.current) bar.current.style.transform = `scaleX(${total > 0 ? Math.min(1, window.scrollY / total) : 0})`;
     };
     const plan = () => { frame ||= window.requestAnimationFrame(draw); };
-    draw();
+    const measure = () => { total = document.documentElement.scrollHeight - window.innerHeight; plan(); };
+    const size = new ResizeObserver(measure);
+    size.observe(document.body);
+    measure();
     window.addEventListener('scroll', plan, { passive: true });
-    window.addEventListener('resize', plan);
-    return () => { window.cancelAnimationFrame(frame); window.removeEventListener('scroll', plan); window.removeEventListener('resize', plan); };
+    window.addEventListener('resize', measure);
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener('scroll', plan); window.removeEventListener('resize', measure); size.disconnect(); };
   }, []);
   return <span ref={bar} data-progress aria-hidden="true" className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brass" style={{ transform: 'scaleX(0)' }} />;
 }

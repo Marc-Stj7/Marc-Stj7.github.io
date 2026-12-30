@@ -46,7 +46,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
           <ProjectIcon projectId={project.id} large />
           <p className="text-lg">{project.subtitle}</p>
         </div>
-        <dl className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
+        <dl className="mt-4 grid card gap-x-6 gap-y-1 bg-petrol sm:grid-cols-[auto_1fr]">
           {facts.map((f) => <Fragment key={f.label}><dt className="text-mist">{f.label}</dt><dd>{f.value}</dd></Fragment>)}
         </dl>
         {skillList.length > 0 && (

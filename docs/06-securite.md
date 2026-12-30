@@ -39,7 +39,7 @@ Les entrées publiées ne portent aucun nom d'entreprise. La correspondance entr
 
 1. Générer le code dans KeePassXC et l'enregistrer dans le dossier `Portfolio/Recruteurs`.
 2. Lancer `scripts/encrypt-vault.mjs`. Il lit les données dans un fichier JSON placé hors du dépôt et demande les codes en saisie masquée, **jamais en argument** : un argument reste dans l'historique du shell et la liste des processus.
-3. Vérifier que `src/data/recruiterVault.ts` ne contient que des valeurs Base64, puis publier.
+3. Vérifier que `src/data/recruiterVault.ts` ne contient que des valeurs Base64, passer `recruiterVaultReady` à `true` dans `src/data/release.ts` (le bouton « Accès recruteur » apparaît), puis publier.
 4. Envoyer le lien `https://<username>.github.io/#access=<code>`.
 
 Retirer un code ne supprime pas les versions déjà publiées : elles restent dans l'historique Git et dans d'éventuelles copies. Si une information ne doit plus être accessible, il faut la changer.
@@ -47,7 +47,7 @@ Retirer un code ne supprime pas les versions déjà publiées : elles restent da
 ### Côté navigateur
 
 - Le fragment `#access=` est lu, puis effacé de l'URL avec `history.replaceState`.
-- Code et données restent en mémoire : ni `localStorage`, ni cookie, ni journal de console.
+- Code et données restent en mémoire : ni `localStorage`, ni cookie, ni journal de console. Le site ne garde dans `localStorage` que le nom de la palette choisie.
 - Recharger la page ou cliquer sur « Verrouiller » referme le coffre.
 - Le lien contient le code : qui le reçoit peut ouvrir le coffre.
 
