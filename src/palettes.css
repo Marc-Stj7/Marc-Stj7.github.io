@@ -1,0 +1,15 @@
+/* Palettes au choix du visiteur. B, MARCODY, est celle par défaut : mêmes valeurs que @theme dans index.css.
+   L'attribut se pose sur <html>, ou sur une pastille pour en montrer les couleurs. Contrastes : scripts/palettes.test.mjs. */
+[data-palette='b'] {
+  --color-petrol: #06152b; --color-deep: #040d1c; --color-line: #2a4668; --color-paper: #f4f7fc; --color-mist: #aebbd0;
+  --color-brass: #f6aa23; --color-azure: #3ea6ff; --color-seal: #f2958a; --color-valid: #86cfab;
+}
+[data-palette='a'] {
+  --color-petrol: #10282f; --color-deep: #0a1b21; --color-line: #35545c; --color-paper: #e8eeea; --color-mist: #a9bfc1;
+  --color-brass: #e3b758; --color-azure: #7fb8c9; --color-seal: #f2958a; --color-valid: #86cfab;
+}
+[data-palette='c'] {
+  --color-petrol: #f6f8fb; --color-deep: #e6ecf4; --color-line: #b3c0d1; --color-paper: #0b1f3a; --color-mist: #44566f;
+  --color-brass: #855c00; --color-azure: #0b5fb0; --color-seal: #a8231b; --color-valid: #17633f;
+}
+:root[data-palette='c'] { color-scheme: light; }

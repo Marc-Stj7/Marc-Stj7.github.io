@@ -21,7 +21,7 @@ export function UnlockModal() {
           <input ref={input} id="code-recruteur" name="code" type={visible ? 'text' : 'password'} value={code} onChange={(e) => setCode(e.target.value)} required autoComplete="off" autoCapitalize="none" spellCheck={false} aria-invalid={failed} aria-describedby="code-aide code-erreur" className="min-h-11 w-full min-w-0 rounded border border-line bg-deep px-3 font-mono" />
           <button type="button" aria-pressed={visible} onClick={() => setVisible((v) => !v)} className="btn">Afficher</button>
         </div>
-        <p id="code-erreur" role="alert" className="mt-2 text-seal">{failed && 'Code non reconnu. Vérifiez qu’il est complet ou demandez-en un nouveau.'}</p>
+        <p id="code-erreur" role="alert" className="mt-2 text-seal">{failed && 'Code non reconnu. Vérifiez qu’il est complet ou demandez-en un nouveau en réponse à ma candidature.'}</p>
         <p id="code-aide" className="mt-3 text-mist">Le déchiffrement se fait dans votre navigateur. Le code n’est pas envoyé.</p>
         <button type="submit" disabled={busy} className="btn btn-main mt-5">{busy ? 'Déchiffrement…' : 'Ouvrir le coffre'}</button>
       </form>

@@ -18,7 +18,7 @@ export type Block =
   | { t: 'table'; head: Inline[][]; rows: Inline[][][] }
   | { t: 'hr' };
 
-const INLINE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\[[^\]]+\]\([^)\s]+\))|(\*[^*\s][^*]*\*)/;
+const INLINE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(!?\[[^\]]+\]\([^)\s]+\))|(\*[^*\s][^*]*\*)/;
 
 export function parseInline(source: string): Inline[] {
   const out: Inline[] = [];
@@ -32,7 +32,9 @@ export function parseInline(source: string): Inline[] {
     else if (m[2]) out.push({ t: 'strong', c: parseInline(token.slice(2, -2)) });
     else if (m[3]) {
       const close = token.indexOf('](');
-      out.push({ t: 'link', href: token.slice(close + 2, -1), c: parseInline(token.slice(1, close)) });
+      // Les images ne sont pas reprises : leur description les remplace.
+      if (token.startsWith('!')) out.push({ t: 'em', c: [{ t: 'text', v: `Image : ${token.slice(2, close)}` }] });
+      else out.push({ t: 'link', href: token.slice(close + 2, -1), c: parseInline(token.slice(1, close)) });
     } else out.push({ t: 'em', c: parseInline(token.slice(1, -1)) });
     rest = rest.slice(m.index + token.length);
   }
@@ -48,10 +50,10 @@ export function slugify(text: string): string {
 
 export type LinkTarget = { type: 'external'; url: string } | { type: 'doc'; file: string } | { type: 'none' };
 
-/** Seuls https et les fichiers .md voisins sont suivis. Tout le reste (javascript:, data:, chemins) devient du texte. */
+/** Seuls https et les fichiers .md sont suivis ; d'un chemin relatif, seul le nom du fichier est gardé. Tout le reste (javascript:, data:, chemins) devient du texte. */
 export function classifyLink(href: string): LinkTarget {
   if (/^https:\/\/[^\s]+$/i.test(href)) return { type: 'external', url: href };
-  const file = /^(?:\.\/)?([A-Za-z0-9._-]+\.md)(?:#.*)?$/.exec(href);
+  const file = /^(?:[A-Za-z0-9._-]+\/)*([A-Za-z0-9._-]+\.md)(?:#.*)?$/.exec(href);
   if (file?.[1]) return { type: 'doc', file: file[1] };
   return { type: 'none' };
 }
@@ -103,7 +105,7 @@ export function parseMarkdown(source: string): Block[] {
     if (line.startsWith('>')) {
       const body: string[] = [];
       while (i < lines.length && (lines[i] ?? '').startsWith('>')) { body.push((lines[i] ?? '').replace(/^>\s?/, '')); i++; }
-      blocks.push({ t: 'quote', c: parseInline(body.join(' ').trim()) });
+      blocks.push({ t: 'quote', c: parseInline(body.map((l, n) => (n > 0 && l.startsWith('**') ? '\n' : ' ') + l).join('').trim()) });
       continue;
     }
 

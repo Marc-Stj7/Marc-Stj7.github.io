@@ -1,0 +1,50 @@
+{
+  "_regles": "Voir docs/12-formats-donnees.md, « Captures d'écran ». Contrôle : npm run captures:check (avec -- --strict avant la mise en ligne).",
+  "captures": [
+    {
+      "projectId": "smartmaterio",
+      "file": "catalogue.webp",
+      "alt": "Catalogue de SmartMaterio : filtres par disponibilité et par catégorie, cartes de caméras, d'objectifs et de microphones avec leur prix par jour.",
+      "caption": "Le catalogue se filtre par disponibilité et par catégorie.",
+      "width": 1600,
+      "height": 756,
+      "reviewed": true
+    },
+    {
+      "projectId": "smartmaterio",
+      "file": "tableau-de-bord.webp",
+      "alt": "Tableau de bord d'administration : nombre de réservations, chiffre d'affaires, courbe sur six mois et répartition par statut.",
+      "caption": "L'administrateur suit les réservations (données de test).",
+      "width": 1600,
+      "height": 756,
+      "reviewed": true
+    },
+    {
+      "projectId": "smartmaterio",
+      "file": "inscription.webp",
+      "alt": "Page d’inscription de SmartMaterio : nom complet, adresse e-mail, mot de passe et confirmation, à côté d’une présentation du service.",
+      "caption": "Création de compte (textes de démonstration).",
+      "width": 1600,
+      "height": 756,
+      "reviewed": true
+    },
+    {
+      "projectId": "smartmaterio",
+      "file": "gestion.webp",
+      "alt": "Bas du tableau de bord d’administration : histogramme par mois et raccourcis vers les équipements, les réservations et les catégories.",
+      "caption": "L’administrateur gère le catalogue et valide ou refuse les réservations.",
+      "width": 1600,
+      "height": 756,
+      "reviewed": true
+    },
+    {
+      "projectId": "smartmaterio",
+      "file": "affichage-etroit.webp",
+      "alt": "Tableau de bord dans une fenêtre étroite, en deux vues : les indicateurs passent sur deux colonnes, et le menu s’ouvre par-dessus la page.",
+      "caption": "L’interface s’adapte aux écrans étroits (deux captures côte à côte).",
+      "width": 1800,
+      "height": 837,
+      "reviewed": true
+    }
+  ]
+}

@@ -10,12 +10,14 @@ export function MermaidDiagram({ source, label }: { source: string; label: strin
     async function draw() {
       try {
         const { default: mermaid } = await import('mermaid');
+        const css = getComputedStyle(document.documentElement);
+        const color = (name: string) => css.getPropertyValue(`--color-${name}`).trim();
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'strict',
           suppressErrorRendering: true,
           theme: 'base',
-          themeVariables: { darkMode: true, background: '#0a1b21', primaryColor: '#10282f', primaryTextColor: '#e8eeea', primaryBorderColor: '#e3b758', lineColor: '#a9bfc1', fontFamily: 'National Park, system-ui, sans-serif' },
+          themeVariables: { darkMode: css.colorScheme !== 'light', background: color('deep'), primaryColor: color('petrol'), primaryTextColor: color('paper'), primaryBorderColor: color('brass'), lineColor: color('mist'), fontFamily: 'National Park, system-ui, sans-serif' },
         });
         const { svg } = await mermaid.render(id, source);
         if (!active || !target.current) return;

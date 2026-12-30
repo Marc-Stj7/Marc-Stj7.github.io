@@ -1,15 +1,14 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type SyntheticEvent } from 'react';
 import { useVault } from '../../context/VaultContext';
-import { runCommand, type OutputLine, type Tone } from './commands';
+import { runCommand, shortcuts, type OutputLine, type Tone } from './commands';
 
 const PROMPT = 'user@devsecops:~$';
-const SHORTCUTS = ['help', 'whoami', 'cypki --help', 'pipeline'];
 const TONES: Record<Tone, string> = { normal: 'text-paper', muted: 'text-mist', error: 'text-seal', ok: 'text-valid' };
 
 interface Entry { id: number; command: string; lines: OutputLine[] }
 
-const result = runCommand('whoami');
-const INITIAL: Entry[] = [{ id: 0, command: 'whoami', lines: result.kind === 'output' ? result.lines : [] }];
+const result = runCommand('help');
+const INITIAL: Entry[] = [{ id: 0, command: 'help', lines: result.kind === 'output' ? result.lines : [] }];
 
 const isUnlock = (text: string) => /^\s*unlock\s/i.test(text);
 
@@ -40,7 +39,7 @@ export function Terminal() {
         setEntries((e) => [...e.filter((x) => x.id !== id), entry]);
       };
       show('Déchiffrement…', 'muted');
-      void unlock(r.code).then((ok) => (ok ? show('Coffre ouvert. Les informations sont en haut de la page.', 'ok') : show("Code non reconnu. Vérifiez qu’il est complet ou demandez-en un nouveau.", 'error')));
+      void unlock(r.code).then((ok) => (ok ? show('Coffre ouvert. Les informations sont en haut de la page.', 'ok') : show("Code non reconnu. Vérifiez qu’il est complet ou demandez-en un nouveau en réponse à ma candidature.", 'error')));
       return;
     }
     setEntries((e) => [...e, { id, command, lines: r.lines }]);
@@ -61,13 +60,13 @@ export function Terminal() {
   }
 
   return (
-    <div className="min-w-0 rounded-lg border border-line bg-deep shadow-[0_24px_60px_-24px_#000]">
-      <div ref={screen} role="log" aria-label="Sortie du terminal" aria-live="polite" tabIndex={0} className="h-72 overflow-y-auto overscroll-contain px-4 pt-4 font-mono text-[0.9rem] leading-relaxed sm:h-96">
+    <div className="min-w-0 rounded-lg border border-line bg-deep ">
+      <div ref={screen} role="log" aria-label="Sortie du terminal" aria-live="polite" tabIndex={0} className="h-56 overflow-y-auto overscroll-contain px-4 pt-4 font-mono text-[0.8125rem] leading-relaxed sm:h-60">
         {entries.map((entry) => (
           <div key={entry.id} className="mb-3">
             <p className="break-words"><span className="text-brass">{PROMPT}</span> {entry.command}</p>
             {entry.lines.map((l, i) => (
-              <p key={i} className={`break-words whitespace-pre-wrap ${TONES[l.tone]}`}>{l.text}</p>
+              <p key={i} style={{ '--line': Math.min(i, 24) } as CSSProperties} className={`terminal-line break-words whitespace-pre-wrap ${TONES[l.tone]}`}>{l.text}</p>
             ))}
           </div>
         ))}
@@ -78,9 +77,9 @@ export function Terminal() {
         </label>
         <input id="terminal-input" name="command" type={isUnlock(value) ? 'password' : 'text'} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKeyDown} placeholder="Tapez help…" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" className="min-h-12 w-full min-w-0 bg-transparent font-mono text-base placeholder:text-mist focus-visible:outline-none" />
       </form>
-      <div className="flex flex-wrap gap-2 border-t border-line p-3">
-        {SHORTCUTS.map((c) => (
-          <button key={c} type="button" onClick={() => execute(c)} className="min-h-11 rounded border border-line px-3 font-mono text-sm hover:border-brass">{c}</button>
+      <div className="flex flex-wrap gap-2 border-t border-line p-2">
+        {shortcuts.map((c) => (
+          <button key={c} type="button" onClick={() => execute(c)} className="min-h-11 rounded border border-line px-2.5 font-mono text-[0.8125rem] hover:border-brass">{c}</button>
         ))}
       </div>
     </div>

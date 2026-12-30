@@ -1,6 +1,6 @@
 # ADR-0001 — React 19 et Vite en SPA statique
 
-- **Statut :** Acceptée
+- **Statut :** Acceptée ; complétée par [ADR-0007](0007-deux-versions-un-catalogue.md) (21/12/2026) : la version statique reste sans backend, la version complète ajoute une API facultative.
 - **Contexte :** Le portfolio doit être hébergé gratuitement sur GitHub Pages (fichiers statiques uniquement), rester simple à maintenir et être défendable en entretien.
 - **Décision :** Construire le site en React 19, TypeScript strict, Tailwind CSS 4 et Vite, avec chargement paresseux de Mermaid.
 - **Alternatives écartées :**

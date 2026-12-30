@@ -24,8 +24,21 @@ flowchart LR
     CO --> SN --> CI --> AUD --> LINT --> TEST --> BLD --> E2E --> UPL
   end
 
+  subgraph Server["Job : server (ubuntu-24.04, service PostgreSQL 16)"]
+    direction TB
+    SCI["npm ci (server/)"]
+    SAUD["npm audit --audit-level=high"]
+    STC["npm run typecheck"]
+    STE["npm test (TEST_DATABASE_URL : base jetable)"]
+    SBL["npm run build"]
+    SCI --> SAUD --> STC --> STE --> SBL
+  end
+
   UPL --> Deploy["Job : deploy (github-pages, OIDC)"]
+  SBL --> Deploy
 ```
+
+Le job `deploy` attend `build` **et** `server`. L'API n'est pas déployée par GitHub Actions : Render construit `server/` lui-même. L'étape `npm run build` du job `build` reçoit la variable de dépôt `VITE_API_URL` : absente, le site reste en version statique.
 
 ## 2. Caractéristiques de sécurité déjà en place
 

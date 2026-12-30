@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T08:00:00.000Z",
+  "profile": {
+    "name": "Marcel M. SOTODJI",
+    "status": "Dernière année du cycle ingénieur",
+    "seeking": "Recherche un stage de fin d’études",
+    "education": ["BTS Cybersécurité (Sénégal)"],
+    "role": "Étudiant en Software et DevSecOps Engineering",
+    "domains": ["Backend Java et Spring Boot", "PKI et certificats X.509"],
+    "location": "Dakar, Sénégal. Présentiel ou à distance.",
+    "motto": "Apprendre, désapprendre et réapprendre en continu.",
+    "principle": "Sans normes, c’est la dérive.",
+    "aiApproach": "Spécification avant, audit après.",
+    "openness": "Les revues de code sont bienvenues.",
+    "corePillars": ["Documentation et données : CDC, DAF, DAT, MCD, MLD, MPD"],
+    "links": []
+  },
+  "projects": [
+    {
+      "id": "cypki",
+      "title": "cypki",
+      "subtitle": "Une interface en ligne de commande pour piloter une PKI",
+      "category": "pki-security",
+      "isFlagship": true,
+      "origin": "diploma",
+      "status": "mvp",
+      "aiRole": "manual",
+      "stack": ["java", "pki"],
+      "problem": "Piloter une PKI depuis un terminal.",
+      "decisions": [],
+      "deliverables": [],
+      "securityNotes": [],
+      "documentsAbsence": "private-repo"
+    },
+    {
+      "id": "theportfolio",
+      "title": "theportfolio",
+      "subtitle": "Ce site",
+      "category": "ai-augmented",
+      "isFlagship": false,
+      "origin": "personal",
+      "dates": { "start": "2026-11", "mvpEnd": "2026-12" },
+      "aiRole": "ai-assisted",
+      "stack": ["react", "fastify"],
+      "problem": "Présenter un profil vérifiable.",
+      "decisions": [{ "choice": "Statique d’abord", "reason": "Hébergement gratuit." }],
+      "codeSnippet": { "language": "ts", "filename": "app.ts", "code": "export const ok = true;" },
+      "deliverables": ["cdc", "dat"],
+      "securityNotes": ["SBOM à chaque build."],
+      "repoUrl": "https://github.com/Marc-Stj7/Marc-Stj7.github.io"
+    }
+  ],
+  "tools": [
+    { "id": "java", "label": "Java", "kind": "language" },
+    { "id": "pki", "label": "PKI", "kind": "security" },
+    { "id": "react", "label": "React", "kind": "framework" },
+    { "id": "fastify", "label": "Fastify", "kind": "framework", "description": "Serveur HTTP Node.js." }
+  ],
+  "skills": [
+    { "id": "pki-x509", "label": "PKI et certificats X.509", "domain": "security", "projectIds": ["cypki"] },
+    { "id": "react-typescript", "label": "React et TypeScript", "domain": "frontend", "projectIds": ["theportfolio"] }
+  ],
+  "documents": [
+    { "id": "cdc", "file": "01-cdc.md", "kind": "cdc", "title": "Cahier des charges", "summary": "Objectifs et exigences.", "projectId": "theportfolio" }
+  ],
+  "languages": [{ "id": "fr", "label": "Français" }],
+  "interests": [{ "id": "veille", "label": "Lecture et veille technologique" }],
+  "interviewRex": []
+}

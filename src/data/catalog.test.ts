@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { absenceLabels, documents, documentsStatus } from './documents';
+import { absenceLabels, documentByFile, documentGroups, documentKindLabels, documents, documentsStatus } from './documents';
 import { interests } from './interests';
 import { parseMarkdown, headingsOf } from '../utils/markdown';
+import { projectIcons } from './projectIcons';
 import { datesLabel, formatMonth, MONTH, projects } from './projects';
+import { retrospectiveOf, retrospectives } from './retrospectives';
 import { skills } from './skills';
 import { tools } from './tools';
 
@@ -16,6 +18,17 @@ describe('catalogue : documents', () => {
   });
   it('ne contient jamais le fichier privé 05-contenu.md', () => {
     for (const d of documents) expect(d.file).not.toMatch(/05-contenu\.md$/);
+  });
+  it('ne montre de Quizy que ce qui est réalisé', async () => {
+    for (const d of documents.filter((x) => x.projectId === 'quizy')) expect(await d.load(), d.id).not.toMatch(/🔜|📅|⏳|🟡|[Pp]hase [34]/);
+  });
+  it('range chaque type de document dans un seul thème', () => {
+    const kinds = documentGroups.flatMap((g) => g.kinds);
+    expect([...kinds].sort()).toEqual(Object.keys(documentKindLabels).sort());
+  });
+  it('résout un lien dans le même projet seulement', () => {
+    expect(documentByFile('DAT.md', 'quizy')?.id).toBe('quizy-dat');
+    expect(documentByFile('DAT.md', 'theportfolio')).toBeUndefined();
   });
   it('appartient à un seul projet existant', () => {
     for (const d of documents) expect(projectIds, d.id).toContain(d.projectId);
@@ -33,6 +46,18 @@ describe('catalogue : documents', () => {
     expect(documentsStatus(sansDocs).reason).toContain('Livrables existants');
     const reason = documentsStatus({ ...sansDocs, documentsAbsence: 'private-repo' }).reason;
     expect(reason).toContain(absenceLabels['private-repo']);
+  });
+  it('donne à chaque projet une icône qui lui est propre', () => {
+    expect(Object.keys(projectIcons).sort()).toEqual([...projectIds].sort());
+    expect(new Set(Object.values(projectIcons)).size).toBe(projectIds.length);
+  });
+  it('a au plus un retour d’expérience par projet existant, avec un correctif pour chaque constat', () => {
+    expect(new Set(retrospectives.map((r) => r.projectId)).size).toBe(retrospectives.length);
+    for (const r of retrospectives) {
+      expect(projectIds).toContain(r.projectId);
+      for (const f of r.findings) expect(f.fix.length, f.problem).toBeGreaterThan(10);
+    }
+    expect(retrospectiveOf('projet-inconnu')).toBeUndefined();
   });
   it('a des centres d’intérêt uniques', () => {
     expect(new Set(interests.map((i) => i.id)).size).toBe(interests.length);
@@ -58,7 +83,7 @@ describe('catalogue : dates des projets', () => {
   it('met les dates en forme en français', () => {
     expect(formatMonth('2025-06')).toBe('juin 2025');
     expect(datesLabel({ start: '2025-03', mvpEnd: '2025-06' })).toBe('Début mars 2025, fin du MVP juin 2025');
-    expect(datesLabel({ end: '2026-01' })).toBe('fin janvier 2026');
+    expect(datesLabel({ end: '2026-01' })).toBe('Fin janvier 2026');
     expect(datesLabel(undefined)).toBeNull();
     expect(datesLabel({})).toBeNull();
   });

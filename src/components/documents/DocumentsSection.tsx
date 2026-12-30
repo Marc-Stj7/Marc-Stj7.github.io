@@ -1,69 +1,57 @@
-import { ChevronDown, FileText } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowRight, Lock } from 'lucide-react';
 import { useView } from '../../context/ViewContext';
-import { documentKindLabels, documentsStatus } from '../../data/documents';
-import { categories, originLabel, projects } from '../../data/projects';
+import { documentGroups, documentsOf } from '../../data/documents';
+import { deliverableLabels, projects } from '../../data/projects';
+import { ProjectIcon } from '../projects/ProjectIcon';
+import { ProjectDocuments } from './ProjectDocuments';
 
-/** Cartographie des projets : un clic révèle les documents lisibles, ou la raison de leur absence. */
+const readable = projects.filter((p) => documentsOf(p.id).length > 0);
+/** Documents rédigés mais non publiés : la carte le dit et mène à la fiche, qui en donne la raison. */
+const unpublished = projects.filter((p) => documentsOf(p.id).length === 0 && p.deliverables.length > 0);
+
+const countLabel = (n: number): string => (n > 1 ? `${n} documents` : '1 document');
+
+/** Une carte par projet ; elle ouvre le dossier de ses documents. */
 export function DocumentsSection() {
-  const { update } = useView();
-  const [openId, setOpenId] = useState<string | null>(null);
-  const withDocs = projects.filter((p) => documentsStatus(p).docs.length > 0).length;
-
+  const { view, update } = useView();
+  const folder = readable.find((p) => p.id === view.folderId);
   return (
-    <section id="documents" aria-labelledby="documents-titre" className="wrap py-16">
+    <section id="documents" aria-labelledby="documents-titre" className="wrap py-14">
       <h2 id="documents-titre" className="text-3xl sm:text-4xl">Documents</h2>
-      <p className="mt-3 max-w-prose text-mist">Tous les projets réalisés. Choisissez-en un pour voir les documents qui se lisent ici, sans téléchargement, ou la raison pour laquelle il n’y en a pas. Pour le moment, {withDocs} projet{withDocs > 1 ? 's' : ''} sur {projects.length} {withDocs > 1 ? 'ont' : 'a'} des documents lisibles.</p>
-
-      <div className="mt-8 space-y-10">
-        {categories.map((c) => {
-          const list = projects.filter((p) => p.category === c.id);
-          if (list.length === 0) return null;
+      <p className="mt-3 max-w-prose text-mist">Choisissez un projet pour ouvrir son dossier. Tout se lit ici, sans téléchargement.</p>
+      <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {readable.map((p) => {
+          const docs = documentsOf(p.id);
           return (
-            <div key={c.id}>
-              <h3 className="border-b border-line pb-2 text-xl">{c.label}</h3>
-              <ul className="divide-y divide-line">
-                {list.map((p) => {
-                  const { docs, reason } = documentsStatus(p);
-                  const open = openId === p.id;
-                  const panelId = `documents-${p.id}`;
-                  return (
-                    <li key={p.id}>
-                      <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpenId(open ? null : p.id)} className="flex min-h-14 w-full items-center gap-4 py-3 text-left transition-colors hover:bg-deep md:px-3">
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-lg font-bold">{p.title}</span>
-                          {originLabel(p) && <span className="block text-sm text-brass">{originLabel(p)}</span>}
-                        </span>
-                        <span className={`shrink-0 text-sm ${docs.length > 0 ? 'text-valid' : 'text-mist'}`}>{docs.length > 0 ? `${docs.length} document${docs.length > 1 ? 's' : ''}` : 'Aucun document'}</span>
-                        <ChevronDown aria-hidden="true" size={20} className={`shrink-0 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
-                      </button>
-                      {open && (
-                        <div id={panelId} className="pb-5 md:px-3">
-                          {docs.length > 0 ? (
-                            <ul className="grid gap-3 md:grid-cols-2">
-                              {docs.map((d) => (
-                                <li key={d.id} className="flex flex-col rounded-lg border border-line bg-deep p-4">
-                                  <p className="text-sm text-brass">{documentKindLabels[d.kind]}</p>
-                                  <p className="mt-1 text-lg font-bold">{d.title}</p>
-                                  <p className="mt-1 text-mist">{d.summary}</p>
-                                  <button type="button" onClick={() => update({ docId: d.id })} aria-label={`Visualiser : ${d.title}`} className="btn mt-4 self-start"><FileText aria-hidden="true" size={18} className="mr-2" />Visualiser</button>
-                                </li>
-                              ))}
-                            </ul>
-                          ) : (
-                            <p className="max-w-prose rounded border border-line bg-deep p-4 text-mist">{reason}</p>
-                          )}
-                          <button type="button" onClick={() => update({ projectId: p.id })} className="mt-4 text-brass underline underline-offset-4">Ouvrir la fiche du projet</button>
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+            <li key={p.id}>
+              <button type="button" onClick={() => update({ folderId: p.id })} aria-label={`Ouvrir le dossier ${p.title} (${countLabel(docs.length)})`} className="flex h-full w-full card flex-col text-left transition-colors hover:border-brass">
+                <span className="flex items-center gap-4"><ProjectIcon projectId={p.id} /><span className="text-2xl font-bold">{p.title}</span></span>
+                <span className="mt-4 mb-5 block">{p.subtitle}</span>
+                <span className="mt-auto flex flex-wrap gap-2">
+                  {documentGroups.map((g) => ({ label: g.label, n: docs.filter((d) => g.kinds.includes(d.kind)).length })).filter((g) => g.n > 0).map((g) => <span key={g.label} className="tag">{g.label} : {g.n}</span>)}
+                </span>
+                <span className="mt-5 flex items-center gap-2 border-t border-line pt-4 font-bold text-brass">{docs.length > 1 ? `Lire les ${countLabel(docs.length)}` : 'Lire le document'}<ArrowRight aria-hidden="true" size={18} /></span>
+              </button>
+            </li>
           );
         })}
-      </div>
+      </ul>
+      {unpublished.length > 0 && (
+        <>
+          <h3 className="mt-10 text-xl">Rédigés, mais non publiés</h3>
+          <ul className="mt-4 grid gap-4 md:grid-cols-2">
+            {unpublished.map((p) => (
+              <li key={p.id}>
+                <button type="button" onClick={() => update({ projectId: p.id })} aria-label={`Voir la fiche ${p.title}`} className="flex h-full w-full card gap-3 p-4 text-left transition-colors hover:border-brass">
+                  <Lock aria-hidden="true" size={20} className="mt-1 shrink-0 text-mist" />
+                  <span><span className="block font-bold">{p.title}</span><span className="block text-sm text-mist">{p.deliverables.map((d) => deliverableLabels[d]).join(', ')}</span></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {folder && <ProjectDocuments project={folder} />}
     </section>
   );
 }
