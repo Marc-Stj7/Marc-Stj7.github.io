@@ -66,7 +66,7 @@ Le job `deploy` attend `build`, `server`, `secrets` et `image`. L'API n'est pas 
 
 Relevé le 30/12/2026 :
 
-- [x] **`main` protégée** (ruleset) : pull request obligatoire, contrôles `build`, `server`, `secrets` et `image` verts, ni force-push ni suppression. Aucune approbation exigée : l'auteur est seul et ne peut pas approuver ses propres pull requests.
+- [x] **`main` protégée** (ruleset) : pull request obligatoire, contrôles `build`, `server`, `secrets`, `image-site` et `image-api` verts, ni force-push ni suppression. Aucune approbation exigée : l'auteur est seul et ne peut pas approuver ses propres pull requests.
 - [x] **Pages** : publication par GitHub Actions ; environnement `github-pages` limité à `main`.
 - [x] **Secrets** : détection et blocage à l'envoi activés.
 - [x] **Dependabot** : alertes et correctifs de sécurité activés.

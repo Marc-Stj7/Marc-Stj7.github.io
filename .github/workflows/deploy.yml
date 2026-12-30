@@ -109,6 +109,7 @@ jobs:
 
   # Images Docker du site et de l'API : construction, exécution sans root, failles corrigeables graves ou critiques.
   image:
+    name: image-${{ matrix.nom }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
