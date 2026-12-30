@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # API de la version complète. Depuis server/ : docker build -t theportfolio-api .
-# Non testé dans l'environnement de rédaction (pas de Docker) : à vérifier avant usage.
+# Construite et analysée à chaque pull request (job image de deploy.yml).
 FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -11,6 +11,8 @@ COPY scripts ./scripts
 RUN npm run build && npm prune --omit=dev
 
 FROM node:26-alpine
+# Correctifs de sécurité de l'image de base ; npm ne sert plus à l'exécution, ses propres failles non plus.
+RUN apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /app/package.json ./

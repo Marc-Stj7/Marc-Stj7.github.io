@@ -4,6 +4,11 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 
 ## Non publié
 
+### Ajouté (30/12/2026 : CI/CD)
+- Deux contrôles à chaque pull request : recherche de secrets (gitleaks) et analyse des images Docker (Trivy, exécution sans root). La publication les attend.
+- Images : correctifs de l'image de base, npm retiré de l'image de l'API, documents de projets ajoutés à l'image du site.
+- `SECURITY.md` : signalement privé des failles.
+
 ### Ajouté (30/12/2026 : Quizy en ligne)
 - Bouton « Ouvrir Quizy » dans la fiche du projet et lien en bas de page.
 

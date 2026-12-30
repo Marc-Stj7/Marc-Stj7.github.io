@@ -34,11 +34,21 @@ flowchart LR
     SCI --> SAUD --> STC --> STE --> SBL
   end
 
+  subgraph Controles["Jobs : secrets et image"]
+    direction TB
+    GL["gitleaks : tout l'historique"]
+    TV["Images du site et de l'API : construction, non-root, Trivy"]
+  end
+
+  Push --> Controles
+  PR --> Controles
+  Dispatch --> Controles
+  Controles --> Deploy
   UPL --> Deploy["Job : deploy (github-pages, OIDC)"]
   SBL --> Deploy
 ```
 
-Le job `deploy` attend `build` **et** `server`. L'API n'est pas déployée par GitHub Actions : Render construit `server/` lui-même. L'étape `npm run build` du job `build` reçoit la variable de dépôt `VITE_API_URL` : absente, le site reste en version statique.
+Le job `deploy` attend `build`, `server`, `secrets` et `image`. L'API n'est pas déployée par GitHub Actions : Render construit `server/` lui-même. L'étape `npm run build` du job `build` reçoit la variable de dépôt `VITE_API_URL` : absente, le site reste en version statique.
 
 ## 2. Caractéristiques de sécurité déjà en place
 
@@ -54,27 +64,25 @@ Le job `deploy` attend `build` **et** `server`. L'API n'est pas déployée par G
 
 ## 3. Réglages attendus sur le dépôt GitHub
 
-À vérifier manuellement dans l'interface GitHub (non vérifiables depuis les fichiers du dépôt) :
+Relevé le 30/12/2026 :
 
-- [ ] **Branch protection / Ruleset sur `main`** : interdire les push directs non voulus et les force-push, exiger la réussite du check `build` avant fusion d'une PR.
-- [ ] **Settings > Pages > Source** : `GitHub Actions` (et non « Deploy from a branch », qui publierait le code source brut).
-- [ ] **Settings > Environments > `github-pages`** : restreindre les branches autorisées à `main`.
-- [ ] **Settings > Code security** : activer *Secret scanning* et *Push protection* (mentionné dans [06-securite.md](06-securite.md)).
-- [ ] **Dependabot alerts / security updates** : activer les alertes sur les vulnérabilités npm.
-- [ ] **Actions permissions** : autoriser uniquement les actions nécessaires et privilégier les workflows en lecture seule par défaut.
+- [x] **`main` protégée** (ruleset) : pull request obligatoire, contrôles `build`, `server`, `secrets` et `image` verts, ni force-push ni suppression. Aucune approbation exigée : l'auteur est seul et ne peut pas approuver ses propres pull requests.
+- [x] **Pages** : publication par GitHub Actions ; environnement `github-pages` limité à `main`.
+- [x] **Secrets** : détection et blocage à l'envoi activés.
+- [x] **Dependabot** : alertes et correctifs de sécurité activés.
+- [x] **CodeQL** : analyse par défaut activée (JavaScript, TypeScript, GitHub Actions).
+- [x] **Signalement privé de vulnérabilités** activé ([SECURITY.md](../SECURITY.md)).
+- [x] **Actions** : jeton en lecture seule par défaut.
 
 ## 4. Écarts entre le pipeline actuel et [06-securite.md](06-securite.md)
 
 | Contrôle attendu | État actuel | Piste de mise en œuvre |
 |---|---|---|
 | Analyse des secrets avant commit | Non configuré dans le dépôt | Ajouter un hook pre-commit (ex. `gitleaks` via `.pre-commit-config.yaml` ou hook Git local). |
-| Analyse des secrets en CI | Absente de `deploy.yml` | Ajouter un job dédié (`gitleaks` ou équivalent, épinglé par SHA) sur `push` et `pull_request`. |
-| Scan de l'image Docker et test non-root | Absent de `deploy.yml` | Ajouter un job construisant `infra/Dockerfile`, vérifiant `id` (`101:101`) et lançant un scanner d'image (ex. Trivy). |
 | Analyse et archivage du SBOM (`dist/sbom.json`) | Généré par `postbuild` et publié dans `dist/` | Option : publier `dist/sbom.json` en artefact CI et lancer un scan SCA complémentaire (OSV-Scanner / Grype / Trivy) sur ce SBOM. |
 | Tests navigateur / E2E / accessibilité | E2E en place (`e2e/site.e2e.mjs` : titre, 360 px, masquage du code, refus d'un faux code). Accessibilité (axe), clavier, Mermaid et `#access=` non couverts en CI | Étendre `e2e/` avec axe-core (nouvelle dépendance, accord requis), le parcours clavier et le lien magique. |
-| Mise à jour automatisée des dépendances et Actions | En place : `.github/dependabot.yml` (npm, github-actions, docker, chaque semaine) | Vérifier le suivi dans Insights > Dependency graph > Dependabot ; activer aussi les alertes de sécurité. |
+| Mise à jour automatisée des dépendances et Actions | En place : `.github/dependabot.yml` (npm, github-actions, docker, chaque semaine) | Vérifier le suivi dans Insights > Dependency graph > Dependabot . |
 | Épinglage des images Docker de base | Tags flottants (`node:26-alpine`, `nginx:stable-alpine`) | Épingler par digest `@sha256:...` dans [infra/Dockerfile](../infra/Dockerfile) et laisser Dependabot proposer les mises à jour. |
-| Alignement de version Node locale | Pas de `.nvmrc` ni `.node-version` | Ajouter `.nvmrc` (`26`) ou aligner `engines` / CI / Dockerfile selon la version retenue. |
 
 ## 5. Procédure de mise à jour des Actions GitHub
 
