@@ -11,11 +11,11 @@ const STACK = [
 
 /**
  * Bannière au-dessus de la barre de navigation, dessinée en code : nette à toute taille, le nom reste du vrai texte.
- * Elle garde ses couleurs sombres dans toutes les palettes. Elle défile avec la page ; la barre reste.
+ * Elle garde ses couleurs sombres dans toutes les palettes. Au défilement, la barre glisse par-dessus et la remplace (index.css).
  */
 export function Banner() {
   return (
-    <div data-banner className="banner relative overflow-hidden">
+    <div data-banner className="banner overflow-hidden">
       <svg aria-hidden="true" viewBox="0 0 1440 112" preserveAspectRatio="xMidYMid slice" fill="none" strokeWidth="1.5" className="absolute inset-0 size-full">
         {/* Les circuits restent dans les 16 px du haut et du bas : rien ne passe derrière le texte. */}
         <g className="stroke-azure" opacity=".5">

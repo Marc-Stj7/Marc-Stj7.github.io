@@ -23,7 +23,9 @@
   html { color-scheme: dark; scroll-behavior: smooth; background: var(--color-petrol); }
   body { color: var(--color-paper); font-size: 1.0625rem; line-height: 1.6; }
   h1, h2, h3 { font-weight: 700; line-height: 1.15; text-wrap: balance; }
-  section[id], main { scroll-margin-top: 5.5rem; }
+  section[id] { scroll-margin-top: 5.5rem; }
+  /* Le logo ramène tout en haut, bannière comprise. */
+  main { scroll-margin-top: 12rem; }
   button, a { touch-action: manipulation; }
   button:not(:disabled) { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-brass); outline-offset: 3px; }
@@ -44,21 +46,28 @@
 .group:is(:hover, :focus-visible) .project-icon { background: var(--color-brass); color: var(--color-deep); }
 
 /* Bannière : toujours sombre, même si une palette claire est choisie. */
+/* Hauteur : 5rem sur mobile, 7rem au-delà (min-h-20 et sm:min-h-28 dans Banner.tsx). */
+.banner, .topbar { --banner-height: 5rem; @media (width >= 40rem) { --banner-height: 7rem; } }
 .banner {
   --color-line: #2a4668; --color-petrol: #06152b; --color-deep: #040d1c; --color-paper: #f4f7fc; --color-mist: #aebbd0; --color-brass: #f6aa23; --color-azure: #3ea6ff;
-  color: var(--color-paper); background: radial-gradient(ellipse at 50% 130%, #0d3a6e, transparent 60%), var(--color-deep);
+  position: relative; color: var(--color-paper); background: radial-gradient(ellipse at 50% 130%, #0d3a6e, transparent 60%), var(--color-deep);
 }
 @media (prefers-reduced-motion: no-preference) {
   /* La boucle Dev puis Ops se trace une seule fois, au chargement. */
   .loop { stroke-dasharray: 1; animation: loop-in 700ms ease-in-out backwards; }
   .loop-ops { animation-delay: 700ms; }
-  /* Le contenu s'efface en douceur quand la bannière quitte l'écran. Sans JavaScript ; ignoré par les navigateurs anciens. */
-  @supports (animation-timeline: view()) {
-    .banner-content { animation: banner-out linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  /* Bascule : la bannière reste épinglée, la barre de navigation (4rem) glisse par-dessus et prend sa place.
+     Le décalage négatif la fait tenir tout entière derrière la barre : rien ne dépasse sur le contenu. */
+  @media screen { .banner { position: sticky; top: calc(4rem - var(--banner-height)); } }
+  /* Le fondu suit le défilement, dans les deux sens. Sans JavaScript ; sans lui, la barre recouvre quand même la bannière. */
+  @supports (animation-timeline: scroll()) {
+    .banner-content { animation: banner-out linear both; animation-timeline: scroll(root); animation-range: 0 var(--banner-height); }
+    .topbar::after { animation: shade-in linear both; animation-timeline: scroll(root); animation-range: 0 var(--banner-height); }
   }
 }
 @keyframes loop-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes banner-out { to { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes banner-out { to { opacity: 0; transform: translateY(1rem) scale(0.94); } }
+@keyframes shade-in { from { opacity: 0; } }
 
 /* Technologies : au survol, l'icône se lève et son nom sort au coin haut droit. */
 .stack-icon {
@@ -100,6 +109,8 @@
 
 /* Barre de navigation : pleine largeur, alignée sur le contenu, soulignée d'un trait bleu et or. */
 .topbar { border-bottom: 1px solid; border-image: linear-gradient(90deg, var(--color-line), var(--color-azure) 30%, var(--color-brass) 70%, var(--color-line)) 1; }
+/* Ombre sous la barre, une fois en place. */
+.topbar::after { content: ''; position: absolute; inset: calc(100% + 1px) 0 auto; height: 0.75rem; background: linear-gradient(color-mix(in srgb, var(--color-deep) 70%, transparent), transparent); pointer-events: none; }
 @media (width < 64rem) {
   .topbar-menu {
     position: absolute; inset: calc(100% + 0.5rem) 1.25rem auto; padding: 1rem; border: 1px solid var(--color-line); border-radius: 12px;

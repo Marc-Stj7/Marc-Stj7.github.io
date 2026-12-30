@@ -1,6 +1,7 @@
 import { FileText } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
 import { useView } from '../../context/ViewContext';
+import { demos } from '../../data/demos';
 import { documentsStatus } from '../../data/documents';
 import { illustrations } from '../../data/illustrations';
 import { scrollToProjects } from '../../utils/scroll';
@@ -29,6 +30,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
   const { docs, reason } = documentsStatus(project);
   const captures = screenshotsOf(project.id);
   const retrospective = retrospectiveOf(project.id);
+  const demo = demos[project.id];
   // RG-01, RG-12 : un fait non confirmé est masqué, jamais annoncé comme manquant.
   const facts = [
     { label: 'Technologies', value: stackLabels(project.stack) },
@@ -109,7 +111,12 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             </ul>
           )}
         </Block>
-        {project.repoUrl && <a href={project.repoUrl} className="btn btn-main mt-8">Voir le dépôt</a>}
+        {(demo || project.repoUrl) && (
+          <div className="mt-8 flex flex-wrap gap-3">
+            {demo && <a href={demo} className="btn btn-main">Ouvrir {project.title}</a>}
+            {project.repoUrl && <a href={project.repoUrl} className={`btn ${demo ? '' : 'btn-main'}`}>Voir le dépôt</a>}
+          </div>
+        )}
     </Dialog>
   );
 }

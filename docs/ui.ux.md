@@ -62,7 +62,8 @@ Apparition au défilement : chaque bloc ou carte monte de 20 px avec un fondu de
 
 | Où | Ce qui bouge | Ce que cela dit |
 |---|---|---|
-| Bannière | La boucle Dev et Ops se trace une fois ; le contenu s'efface en quittant l'écran | La sécurité relie les deux moitiés |
+| Bannière | La boucle Dev et Ops se trace une fois | La sécurité relie les deux moitiés |
+| Bannière puis barre | Au défilement, la barre glisse par-dessus la bannière, qui s'efface ; tout revient en haut de page | La navigation prend le relais |
 | Icônes de la bannière | L'icône se lève, son nom sort au coin haut droit | Le nom de la technologie |
 | Nuage de l'accueil | Les cinq principes de sécurité tournent autour, un tour en 30 s ; pause au survol, par un bouton et hors de l'écran | Ce que la sécurité protège |
 | Terminal | Les lignes arrivent une à une | La commande répond |

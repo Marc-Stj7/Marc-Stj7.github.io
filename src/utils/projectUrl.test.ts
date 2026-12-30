@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { demos } from '../data/demos';
 import { originLabel, projects } from '../data/projects';
 import { emptyView, readView, writeView } from './projectUrl';
 
@@ -40,5 +41,6 @@ describe('données des projets', () => {
   });
   it('n’a que des dépôts en https', () => {
     for (const p of projects) if (p.repoUrl) expect(p.repoUrl).toMatch(/^https:\/\//);
+    for (const [id, link] of Object.entries(demos)) { expect(projects.some((p) => p.id === id), id).toBe(true); expect(link).toMatch(/^https:\/\//); }
   });
 });

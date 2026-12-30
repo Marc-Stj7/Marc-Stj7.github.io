@@ -17,7 +17,7 @@
     "e2e": "npm run build && node e2e/site.e2e.mjs"
   },
   "dependencies": {
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.96.0",
     "mermaid": "^13.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

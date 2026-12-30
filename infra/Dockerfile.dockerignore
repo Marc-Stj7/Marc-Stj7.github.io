@@ -10,4 +10,5 @@
 !infra/nginx.full.conf
 # Documents lus par le site, sauf le fichier privé (réponses d'entretien).
 !docs/*.md
+!docs/projets
 docs/05-contenu.md
