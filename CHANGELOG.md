@@ -4,6 +4,17 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 
 ## Non publié
 
+### Ajouté (30/12/2026 : CI/CD)
+- Deux contrôles à chaque pull request : recherche de secrets (gitleaks) et analyse des images Docker (Trivy, exécution sans root). La publication les attend.
+- Images : correctifs de l'image de base, npm retiré de l'image de l'API, documents de projets ajoutés à l'image du site.
+- `SECURITY.md` : signalement privé des failles.
+
+### Ajouté (30/12/2026 : Quizy en ligne)
+- Bouton « Ouvrir Quizy » dans la fiche du projet et lien en bas de page.
+
+### Modifié (30/12/2026 : bascule de l'en-tête)
+- Au défilement, la barre de navigation glisse par-dessus la bannière et la remplace ; les deux reviennent en haut de page. Le logo ramène tout en haut, bannière comprise. En mouvement réduit, la bannière défile simplement.
+
 ### Modifié (30/12/2026 : commandes du terminal)
 - Un registre unique décrit les commandes. Chacune est essayée avant d'être annoncée : sans contenu ou en erreur, elle disparaît de l'aide, des boutons et du terminal, et revient seule dès qu'elle répond. `rex` est donc masquée pour le moment.
 
