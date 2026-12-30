@@ -73,6 +73,31 @@
 .stack-icon:hover .stack-name { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .stack-icon, .stack-name { transition: none; } .stack-icon:hover { transform: none; } }
 
+/* Principes de sécurité en orbite autour du nuage. Deux va-et-vient décalés d'un quart de tour (horizontal, vertical)
+   dessinent l'ovale : que des « transform », et les noms restent droits. Sans animation, chacun garde sa place sur l'ovale. */
+.orbit { position: relative; container-type: size; height: 16.5rem; max-width: 30rem; margin: 0 auto 2rem; }
+.orbit-cloud { position: absolute; inset: 0; margin: auto; width: clamp(4.75rem, 28cqw - 1rem, 8.5rem); }
+.orbit-x { position: absolute; top: 50%; left: 50%; }
+.orbit-y { display: block; }
+.orbit-x { --angle: calc(var(--i) * 72deg - 90deg); --rx: calc(50cqw - 3.25rem); transform: translateX(calc(cos(var(--angle)) * var(--rx))); }
+.orbit-y { --ry: calc(50cqh - 1.625rem); transform: translateY(calc(sin(var(--angle)) * var(--ry))); }
+.orbit-label { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 0.125rem; font-size: 0.875rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.orbit-pause {
+  position: absolute; right: 0; bottom: -1.5rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--color-mist);
+  &:hover { color: var(--color-brass); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Un tour dure 30 s. Le délai négatif place chaque principe à son angle dès le départ. */
+  .orbit-x { animation: orbit-x 15s cubic-bezier(0.37, 0, 0.63, 1) calc(-22.5s - var(--i) * 6s) infinite alternate; }
+  .orbit-y { animation: orbit-y 15s cubic-bezier(0.37, 0, 0.63, 1) calc(-15s - var(--i) * 6s) infinite alternate; }
+  [data-orbit='pause'] :is(.orbit-x, .orbit-y) { animation-play-state: paused; }
+  @media (hover: hover) { .orbit:hover :is(.orbit-x, .orbit-y) { animation-play-state: paused; } }
+}
+@media (prefers-reduced-motion: reduce) { .orbit-pause { display: none; } }
+@container (width < 24rem) { .orbit-label { font-size: 0.8125rem; } }
+@keyframes orbit-x { from { transform: translateX(var(--rx)); } to { transform: translateX(calc(-1 * var(--rx))); } }
+@keyframes orbit-y { from { transform: translateY(var(--ry)); } to { transform: translateY(calc(-1 * var(--ry))); } }
+
 /* Barre de navigation : pleine largeur, alignée sur le contenu, soulignée d'un trait bleu et or. */
 .topbar { border-bottom: 1px solid; border-image: linear-gradient(90deg, var(--color-line), var(--color-azure) 30%, var(--color-brass) 70%, var(--color-line)) 1; }
 @media (width < 64rem) {

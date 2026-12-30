@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type SyntheticEvent } from 'react';
 import { useVault } from '../../context/VaultContext';
-import { runCommand, type OutputLine, type Tone } from './commands';
+import { runCommand, shortcuts, type OutputLine, type Tone } from './commands';
 
 const PROMPT = 'user@devsecops:~$';
-const SHORTCUTS = ['help', 'whoami', 'cypki --help', 'pipeline'];
 const TONES: Record<Tone, string> = { normal: 'text-paper', muted: 'text-mist', error: 'text-seal', ok: 'text-valid' };
 
 interface Entry { id: number; command: string; lines: OutputLine[] }
@@ -79,7 +78,7 @@ export function Terminal() {
         <input id="terminal-input" name="command" type={isUnlock(value) ? 'password' : 'text'} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKeyDown} placeholder="Tapez help…" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" className="min-h-12 w-full min-w-0 bg-transparent font-mono text-base placeholder:text-mist focus-visible:outline-none" />
       </form>
       <div className="flex flex-wrap gap-2 border-t border-line p-2">
-        {SHORTCUTS.map((c) => (
+        {shortcuts.map((c) => (
           <button key={c} type="button" onClick={() => execute(c)} className="min-h-11 rounded border border-line px-2.5 font-mono text-[0.8125rem] hover:border-brass">{c}</button>
         ))}
       </div>

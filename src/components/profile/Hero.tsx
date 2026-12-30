@@ -2,6 +2,7 @@ import { BadgeCheck, GraduationCap, MapPin } from 'lucide-react';
 import { tagline } from '../../data/pitch';
 import { profile } from '../../data/profile';
 import { Terminal } from '../terminal/Terminal';
+import { SecurityOrbit } from './SecurityOrbit';
 
 const linkedin = profile.links.find((l) => l.label === 'LinkedIn');
 const certificate = profile.links.find((l) => l.label.startsWith('Vérifier la certification'));
@@ -9,11 +10,11 @@ const certificate = profile.links.find((l) => l.label.startsWith('Vérifier la c
 export function Hero({ primary }: { primary?: { label: string; url: string } }) {
   return (
     <section aria-labelledby="titre" className="wrap py-10 lg:py-14">
-      <h1 id="titre" className="text-[clamp(2rem,5vw,3.5rem)] tracking-tight">{profile.role}</h1>
-      <p className="mt-4 text-xl text-mist sm:text-2xl">{tagline}</p>
-      <div className="mt-6 grid items-start gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
+      <div className="grid items-start gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
         <div className="min-w-0">
-          <p className="text-xl"><span className="font-bold">{profile.name}</span>, {profile.status.toLowerCase()}</p>
+          <h1 id="titre" className="text-[clamp(2rem,5vw,3.5rem)] tracking-tight">{profile.role}</h1>
+          <p className="mt-4 text-xl text-mist sm:text-2xl">{tagline}</p>
+          <p className="mt-6 text-xl"><span className="font-bold">{profile.name}</span>, {profile.status.toLowerCase()}</p>
           <p className="mt-2 text-xl font-bold text-brass">{profile.seeking}</p>
           <ul className="mt-6 space-y-2">
             {profile.education.map((e) => {
@@ -36,7 +37,10 @@ export function Hero({ primary }: { primary?: { label: string; url: string } }) 
             {linkedin && <a href={linkedin.url} rel="noreferrer" className="btn">Me contacter sur LinkedIn</a>}
           </div>
         </div>
-        <Terminal />
+        <div className="min-w-0">
+          <SecurityOrbit />
+          <Terminal />
+        </div>
       </div>
     </section>
   );

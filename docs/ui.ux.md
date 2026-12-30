@@ -64,12 +64,13 @@ Apparition au défilement : chaque bloc ou carte monte de 20 px avec un fondu de
 |---|---|---|
 | Bannière | La boucle Dev et Ops se trace une fois ; le contenu s'efface en quittant l'écran | La sécurité relie les deux moitiés |
 | Icônes de la bannière | L'icône se lève, son nom sort au coin haut droit | Le nom de la technologie |
+| Nuage de l'accueil | Les cinq principes de sécurité tournent autour, un tour en 30 s ; pause au survol, par un bouton et hors de l'écran | Ce que la sécurité protège |
 | Terminal | Les lignes arrivent une à une | La commande répond |
 | Pipeline | La flèche « shift left » se trace de droite à gauche | La sécurité remonte du contrôle à la conception |
 | Filtres | Les cartes glissent vers leur place | Ce qui reste et ce qui part |
 | En-tête | Trait de lecture, lien de la section en cours | Où l'on en est dans la page |
 
-Durées de 180 à 500 ms, uniquement sur `transform` et `opacity` pour rester fluide (exception : le tracé de la boucle, 2 × 700 ms, une seule fois).
+Durées de 180 à 500 ms, uniquement sur `transform` et `opacity` pour rester fluide (exception : le tracé de la boucle, 2 × 700 ms, une seule fois ; et l'orbite de l'accueil, continue mais lente, avec un bouton pause).
 
 ## Composants
 
@@ -113,7 +114,7 @@ Les textes d'échec existent déjà dans `src/services/dataProvider.ts` : l'écr
 
 | Situation | Affichage |
 |---|---|
-| Aucun REX publié | Section masquée ; `rex` le dit dans le terminal |
+| Aucun REX publié | Section et commande `rex` masquées |
 | Projet sans document | Raison confirmée (dépôt privé, confidentiel, non rédigé) ou « Aucun document n'a encore été ajouté » |
 | Champ non confirmé | Bloc masqué sur le site ; « À compléter » dans les documents |
 | Filtre sans résultat | Phrase qui le dit, et bouton « Tous » |

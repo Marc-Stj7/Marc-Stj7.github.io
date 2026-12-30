@@ -4,6 +4,12 @@ Ce fichier suit les évolutions notables de **theportfolio**.
 
 ## Non publié
 
+### Modifié (30/12/2026 : commandes du terminal)
+- Un registre unique décrit les commandes. Chacune est essayée avant d'être annoncée : sans contenu ou en erreur, elle disparaît de l'aide, des boutons et du terminal, et revient seule dès qu'elle répond. `rex` est donc masquée pour le moment.
+
+### Ajouté (30/12/2026 : principes de sécurité)
+- Accueil : un nuage protégé au-dessus du terminal, avec confidentialité, intégrité, disponibilité, authentification et non-répudiation en orbite. Un tour en 30 secondes ; pause au survol, par un bouton et hors de l'écran ; immobile en mouvement réduit. Dessiné en code, sans nouvelle bibliothèque.
+
 ### Ajouté (29/12/2026 : cypki et SmartMaterio)
 - cypki : présentation technique lisible dans le site, architecture, choix de sécurité et leçons, d'après le document de l'auteur.
 - SmartMaterio : trois captures de plus, recadrées sur l'application seule.

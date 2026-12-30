@@ -10,18 +10,6 @@ export type CommandResult = { kind: 'output'; lines: OutputLine[] } | { kind: 'c
 const line = (text: string, tone: Tone = 'normal'): OutputLine => ({ text, tone });
 const output = (...lines: OutputLine[]): CommandResult => ({ kind: 'output', lines });
 
-const HELP: [string, string][] = [
-  ['whoami', 'profil et devise'],
-  ['mindset', "apprentissage et usage de l’IA"],
-  ['cypki --help', 'aide de cypki (simulation)'],
-  ['pipeline', 'les 4 phases de travail'],
-  ['opsec', 'gestion des secrets'],
-  ['rex', "retours d’expérience d’entretiens"],
-  // Annoncée seulement quand le coffre contient les vraies coordonnées.
-  ...(recruiterVaultReady ? [['unlock <code>', 'ouvrir le coffre recruteur'] as [string, string]] : []),
-  ['clear', "vider l’écran"],
-];
-
 // Sortie réelle de `cypki --help`, recopiée par l'auteur le 27/12/2026. Ne rien y ajouter.
 const CYPKI_HELP = `Usage: cypki [-hV] [--no-color] [-gw=<workspaceId>] [--lang=<language>]
              [COMMAND]
@@ -56,32 +44,47 @@ function cypki(args: string[]): CommandResult {
   return output(line(`cypki : commande « ${sub} » inconnue. Essayez cypki --help.`, 'error'));
 }
 
-export function runCommand(input: string): CommandResult {
-  const [name = '', ...args] = input.trim().split(/\s+/);
-  switch (name.toLowerCase()) {
-    case '':
-      return output();
-    case 'help':
-      return output(...HELP.map(([cmd, text]) => line(`${cmd.padEnd(15)}${text}`)));
-    case 'whoami':
-      return output(line(profile.name), line(`${profile.role} (${profile.status.toLowerCase()})`), line(profile.seeking, 'ok'), ...profile.education.map((e) => line(`Parcours : ${e}`)), ...profile.domains.map((d) => line(`- ${d}`)), line(profile.location), line(profile.motto, 'ok'), ...(profile.principle ? [line(profile.principle, 'ok')] : []));
-    case 'mindset':
-      return output(line(profile.motto, 'ok'), ...(profile.principle ? [line(`Principe : ${profile.principle}`)] : []), line(profile.aiApproach), line(profile.openness));
-    case 'cypki':
-      return cypki(args);
-    case 'pipeline':
-      return output(...phases.map((p, i) => line(`${i + 1}. ${p.title} : ${p.outputs.join(', ')}`)));
-    case 'opsec':
-      return output(...opsec.map((rule) => line(`- ${rule}`)));
-    case 'rex':
-      return interviewRex.length
-        ? output(...interviewRex.flatMap((r) => [line(r.targetRole, 'ok'), line(r.selfAnalysis), line(`Action : ${r.actionTaken}`)]))
-        : output(line("Aucun retour d’expérience publié pour le moment.", 'muted'));
-    case 'unlock':
-      return args[0] ? { kind: 'unlock', code: args[0] } : output(line('Ajoutez votre code : unlock <code>', 'error'));
-    case 'clear':
-      return { kind: 'clear' };
-    default:
-      return output(line(`${name} : commande introuvable. Tapez help pour voir la liste.`, 'error'));
-  }
+export interface Command {
+  /** Ce que le visiteur tape, tel que l'aide l'affiche. Le premier mot est le nom de la commande. */
+  usage: string;
+  summary: string;
+  /** Sans contenu, renvoyer `output()` : la commande disparaît alors de l'aide et du terminal. */
+  run: (args: string[]) => CommandResult;
+  /** Bouton sous le terminal. */
+  shortcut?: boolean;
+  /** À false : la commande répond, mais l'aide ne l'annonce pas encore. */
+  announced?: boolean;
+}
+
+/** Registre unique : l'aide, les boutons et l'exécution en découlent. Ajouter une commande, c'est ajouter une entrée ici. */
+export const COMMANDS: Command[] = [
+  { usage: 'whoami', summary: 'profil et devise', shortcut: true, run: () => output(line(profile.name), line(`${profile.role} (${profile.status.toLowerCase()})`), line(profile.seeking, 'ok'), ...profile.education.map((e) => line(`Parcours : ${e}`)), ...profile.domains.map((d) => line(`- ${d}`)), line(profile.location), line(profile.motto, 'ok'), ...(profile.principle ? [line(profile.principle, 'ok')] : [])) },
+  { usage: 'mindset', summary: 'apprentissage et usage de l’IA', run: () => output(line(profile.motto, 'ok'), ...(profile.principle ? [line(`Principe : ${profile.principle}`)] : []), line(profile.aiApproach), line(profile.openness)) },
+  { usage: 'cypki --help', summary: 'aide de cypki (simulation)', shortcut: true, run: cypki },
+  { usage: 'pipeline', summary: 'les 4 phases de travail', shortcut: true, run: () => output(...phases.map((p, i) => line(`${i + 1}. ${p.title} : ${p.outputs.join(', ')}`))) },
+  { usage: 'opsec', summary: 'gestion des secrets', run: () => output(...opsec.map((rule) => line(`- ${rule}`))) },
+  { usage: 'rex', summary: 'retours d’expérience d’entretiens', run: () => output(...interviewRex.flatMap((r) => [line(r.targetRole, 'ok'), line(r.selfAnalysis), line(`Action : ${r.actionTaken}`)])) },
+  // Annoncée seulement quand le coffre contient les vraies coordonnées.
+  { usage: 'unlock <code>', summary: 'ouvrir le coffre recruteur', announced: recruiterVaultReady, run: ([code]) => (code ? { kind: 'unlock', code } : output(line('Ajoutez votre code : unlock <code>', 'error'))) },
+  { usage: 'clear', summary: 'vider l’écran', run: () => ({ kind: 'clear' }) },
+];
+
+/** Exécute vraiment la commande annoncée : elle est effective si elle agit, ou si elle affiche un contenu sans erreur. */
+export function isEffective({ usage, run }: Command): boolean {
+  const result = run(usage.split(' ').slice(1));
+  return result.kind !== 'output' || (result.lines.some((l) => l.text.trim() !== '') && result.lines.every((l) => l.tone !== 'error'));
+}
+
+export const listed = (commands: Command[]): Command[] => commands.filter((c) => c.announced !== false && isEffective(c));
+
+/** Boutons sous le terminal. */
+export const shortcuts = ['help', ...listed(COMMANDS).filter((c) => c.shortcut).map((c) => c.usage)];
+
+export function runCommand(input: string, commands: Command[] = COMMANDS): CommandResult {
+  const [typed = '', ...args] = input.trim().split(/\s+/);
+  const name = typed.toLowerCase();
+  if (name === '') return output();
+  if (name === 'help') return output(...listed(commands).map((c) => line(`${c.usage.padEnd(15)}${c.summary}`)));
+  const command = commands.find((c) => c.usage.split(' ')[0] === name);
+  return command && isEffective(command) ? command.run(args) : output(line(`${typed} : commande introuvable. Tapez help pour voir la liste.`, 'error'));
 }

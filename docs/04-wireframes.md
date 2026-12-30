@@ -14,16 +14,17 @@ Version 2.0 du 21/12/2026. Les écrans marqués **(version complète)** n'appara
 | Coffre ouvert : Tél. | E-mail | Disponibilités | Dossiers        [Verrouiller] |
 | (bandeau affiché seulement après déverrouillage)                               |
 +--------------------------------------------------------------------------------+
-| Étudiant en Software et DevSecOps    | user@devsecops:~$ help                  |
-| Engineering                          | whoami  mindset  cypki  pipeline  opsec |
+| Étudiant en Software et DevSecOps    |             Confidentialité             |
+| Engineering                          |   Non-répudiation (nuage) Intégrité     |
+| Apprendre, désapprendre et           |    Authentification   Disponibilité     |
+| réapprendre en continu.              |    (un tour en 30 s)            [II]    |
+| Je conçois des logiciels fiables,    | --------------------------------------- |
+| sécurisés dès la conception.         | user@devsecops:~$ help                  |
+|                                      | whoami  mindset  cypki  pipeline  opsec |
 | Backend, PKI, SOC, gouvernance       |                                         |
 |                                      | user@devsecops:~$ cypki --help          |
-| Apprendre, désapprendre et           | [simulation] …                          |
-| réapprendre en continu.              |                                         |
-| Je conçois des logiciels fiables,    | user@devsecops:~$ _                     |
-| sécurisés dès la conception.         |                                         |
-| [Explorer les projets]               |                                         |
-| [Me contacter sur LinkedIn]          |                                         |
+| [Explorer les projets]               | [simulation] …                          |
+| [Me contacter sur LinkedIn]          | user@devsecops:~$ _                     |
 +--------------------------------------------------------------------------------+
 | Pipeline d'ingénierie                                                          |
 | <------------------------------------------------------------------ Shift left |

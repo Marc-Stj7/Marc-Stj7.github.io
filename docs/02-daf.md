@@ -104,7 +104,7 @@ Barre fixe : Pipeline, Projets, Compétences, Documents, Labo, Accès recruteur.
 | `cypki --help` | Affiche l'aide réelle de `cypki`, recopiée et signalée comme simulation ; les autres commandes de l'outil sont reconnues, sans sortie |
 | `pipeline` | Affiche les 4 phases de travail |
 | `opsec` | Explique la gestion des secrets |
-| `rex` | Résume les retours d'expérience |
+| `rex` | Résume les retours d'expérience ; absente tant qu'aucun n'est publié |
 | `unlock <code>` | Ouvre le coffre recruteur |
 | `clear` | Vide l'écran |
 
@@ -156,7 +156,7 @@ La fiche s'ouvre dans une fenêtre modale : focus piégé, fermeture avec Échap
 
 - **R&D :** évolution de `cypki`.
 - **Veille :** chaîne d'approvisionnement logicielle (SBOM, SCA), durcissement Docker et Linux, cryptographie, orchestration d'agents IA.
-- **REX d'entretiens :** contexte, analyse personnelle, action corrective (RG-13). Tant qu'aucun REX réel n'est fourni, la section est masquée et `rex` indique qu'aucun retour n'est publié.
+- **REX d'entretiens :** contexte, analyse personnelle, action corrective (RG-13). Tant qu'aucun REX réel n'est fourni, la section et la commande `rex` sont masquées. Règle commune à tout le terminal : une commande sans contenu ou en erreur n'est ni annoncée ni exécutée.
 
 ## Coffre recruteur
 

@@ -12,3 +12,6 @@ export const offers: { title: string; text: string; projectId: string }[] = [
   { title: 'Sécuriser', text: 'Chercher les risques tôt : ISO 27005 et 27001 étudiées en cours, threat modeling, tests en laboratoire.', projectId: 'analyse-risques' },
   { title: 'Automatiser', text: 'Des contrôles de sécurité à chaque livraison : code, dépendances, secrets et conteneurs.', projectId: 'quizy' },
 ];
+
+/** Les cinq principes de sécurité qui tournent autour du nuage, à l'accueil. */
+export const securityPrinciples = ['Confidentialité', 'Intégrité', 'Disponibilité', 'Authentification', 'Non-répudiation'] as const;

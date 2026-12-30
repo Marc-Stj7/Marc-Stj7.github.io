@@ -25,6 +25,42 @@ try {
   check('statut visible', await page.getByText(/dernière année du cycle ingénieur/i).first().isVisible());
   check('aucun défilement horizontal à 360 px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
+  // Principes de sécurité : au-dessus du terminal, lisibles, jamais coupés ni superposés pendant un tour complet.
+  const orbite = page.locator('[data-orbit]');
+  const orbBox = await orbite.boundingBox();
+  check('orbite entre le titre et le terminal', hBox.y + hBox.height <= orbBox.y && orbBox.y + orbBox.height <= termBox.y);
+  check('orbite : cinq principes nommés', (await orbite.getByRole('listitem').allInnerTexts()).map((t) => t.trim()).join() === 'Confidentialité,Intégrité,Disponibilité,Authentification,Non-répudiation');
+  // Avance l'animation à la main sur 30 s et relève les débordements et les chevauchements.
+  const tour = (p) => p.evaluate(() => {
+    const zone = document.querySelector('[data-orbit]');
+    const animations = zone.getAnimations({ subtree: true });
+    const debut = animations.map((a) => a.currentTime);
+    const boite = (e) => e.getBoundingClientRect();
+    const touche = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const defauts = new Set();
+    for (let s = 0; s < 30; s += 0.5) {
+      animations.forEach((a, i) => { a.currentTime = debut[i] + s * 1000; });
+      const noms = [...zone.querySelectorAll('.orbit-label')].map(boite);
+      const nuage = boite(zone.querySelector('.orbit-cloud'));
+      if (noms.some((n) => n.left < 0 || n.right > window.innerWidth)) defauts.add('coupé');
+      if (noms.some((n) => touche(n, nuage))) defauts.add('sur le nuage');
+      if (noms.some((n) => touche(n, boite(zone.querySelector('button'))))) defauts.add('sur le bouton');
+      if (noms.some((n, i) => noms.slice(i + 1).some((m) => touche(n, m)))) defauts.add('noms superposés');
+    }
+    return { nombre: animations.length, defauts: [...defauts].join(', ') };
+  });
+  const tourMobile = await tour(page);
+  check('orbite à 360 px : tour complet sans défaut', tourMobile.nombre === 10 && tourMobile.defauts === '', tourMobile.defauts);
+  const arretee = (p) => p.locator('[data-orbit]').evaluate((e) => e.getAnimations({ subtree: true }).every((a) => a.playState === 'paused'));
+  await orbite.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const enMarche = !(await arretee(page));
+  await page.getByRole('button', { name: 'Mettre l’animation en pause' }).focus();
+  await page.keyboard.press('Enter');
+  const enPause = await arretee(page);
+  await page.getByRole('button', { name: 'Relancer l’animation' }).press('Enter');
+  check('orbite : pause et reprise au clavier', enMarche && enPause && !(await arretee(page)));
+
   // Bannière et menu mobile
   check('bannière : nom lisible sur mobile', await page.locator('[data-banner]').getByText('MARCEL M. SOTODJI').isVisible());
   const menu = page.getByRole('button', { name: 'Ouvrir le menu' });
@@ -36,6 +72,7 @@ try {
   check('Échap ferme le menu et rend le focus', !(await lienProjets.isVisible()) && (await menu.evaluate((e) => e === document.activeElement)));
   check('comparateur de palettes absent du site construit', (await page.getByRole('group', { name: 'Palette (local)' }).count()) === 0);
 
+  check('aide du terminal : aucune commande vide annoncée', !/\brex\b/.test(await page.getByRole('log').innerText()));
   const input = page.locator('#terminal-input');
   await input.focus();
   await page.keyboard.type('unlock FAUX-CODE-1234');
@@ -102,6 +139,18 @@ try {
     check(`aucun défilement horizontal à ${width} px`, await libre.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   }
   await libre.setViewportSize({ width: 1280, height: 800 });
+  const tourLarge = await tour(libre);
+  check('orbite à 1280 px : tour complet sans défaut', tourLarge.nombre === 10 && tourLarge.defauts === '', tourLarge.defauts);
+  await libre.locator('[data-orbit]').hover();
+  const survol = await arretee(libre);
+  await libre.mouse.move(5, 400);
+  const reprise = !(await arretee(libre));
+  await libre.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await libre.waitForTimeout(300);
+  const horsEcran = await arretee(libre);
+  await libre.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await libre.waitForTimeout(300);
+  check('orbite : arrêtée au survol et hors de l’écran, puis relancée', survol && reprise && horsEcran && !(await arretee(libre)));
   check('bannière : neuf icônes chargées', (await libre.locator('[data-banner] img').evaluateAll((l) => l.filter((i) => i.complete && i.naturalWidth > 0).length)) === 9);
   const icone = libre.locator('.stack-icon').first();
   const nom = icone.locator('.stack-name');
@@ -152,6 +201,7 @@ try {
   const calme = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } });
   await calme.goto(url);
   check('mouvement réduit : rien de masqué ni d’animé', (await masques(calme)) === 0 && (await calme.evaluate(() => document.getAnimations().length)) === 0);
+  check('mouvement réduit : les principes restent affichés, sans bouton pause', (await calme.locator('.orbit-label').count()) === 5 && !(await calme.locator('.orbit-pause').isVisible()) && (await tour(calme)).defauts === '');
   await calme.close();
   // Bouton Retour du navigateur : il ferme la fiche ou le document, sans quitter le site.
   const sansFiche = page.url();
