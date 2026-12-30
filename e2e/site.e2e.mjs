@@ -117,6 +117,7 @@ try {
   check('Retour revient au dossier du projet', page.url().includes('dossier=quizy') && !page.url().includes('doc=') && (await page.getByRole('dialog', { name: 'Dossier Quizy' }).count()) === 1);
   await page.getByRole('button', { name: 'Voir la fiche du projet' }).click();
   check('du dossier à la fiche du projet', await page.getByRole('dialog', { name: 'Quizy' }).waitFor().then(() => page.url().includes('projet=quizy') && !page.url().includes('dossier=')));
+  check('Quizy : l’application en ligne s’ouvre depuis sa fiche', (await page.getByRole('dialog').getByRole('link', { name: 'Ouvrir Quizy' }).getAttribute('href')) === 'https://marc-stj7.github.io/quizy-platform/');
   await page.getByRole('button', { name: 'Fermer la fiche' }).click();
   await page.waitForTimeout(300);
   await page.getByRole('button', { name: /^Ouvrir le dossier theportfolio/ }).click();
@@ -151,6 +152,31 @@ try {
   await libre.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await libre.waitForTimeout(300);
   check('orbite : arrêtée au survol et hors de l’écran, puis relancée', survol && reprise && horsEcran && !(await arretee(libre)));
+  // Bascule : la barre recouvre la bannière au défilement, et tout revient en haut de page.
+  const bascule = async (p, y) => {
+    await p.evaluate((haut) => window.scrollTo({ top: haut, behavior: 'instant' }), y);
+    await p.waitForTimeout(150);
+    return p.evaluate(() => {
+      const [b, n] = ['[data-banner]', '.topbar'].map((s) => document.querySelector(s).getBoundingClientRect());
+      return { hautBarre: Math.round(n.top), basBarre: Math.round(n.bottom), basBanniere: Math.round(b.bottom), opacite: Number(window.getComputedStyle(document.querySelector('.banner-content')).opacity) };
+    });
+  };
+  for (const [largeur, hauteur] of [[360, 80], [1280, 112]]) {
+    await libre.setViewportSize({ width: largeur, height: 800 });
+    const haut = await bascule(libre, 0);
+    const milieu = await bascule(libre, hauteur * 0.75);
+    const bas = await bascule(libre, 600);
+    const retour = await bascule(libre, 0);
+    const complet = (m) => m.hautBarre === hauteur && m.basBanniere === hauteur && m.opacite === 1;
+    check(`bascule à ${largeur} px : bannière entière en haut, recouverte ensuite, puis rendue`, complet(haut) && complet(retour)
+      && milieu.hautBarre < milieu.basBanniere && milieu.basBanniere <= milieu.basBarre && milieu.opacite > 0 && milieu.opacite < 1
+      && bas.hautBarre === 0 && bas.basBanniere <= bas.basBarre && bas.opacite === 0, JSON.stringify([haut, milieu, bas, retour]));
+  }
+  await bascule(libre, 900);
+  await libre.getByRole('link', { name: 'MARCODY, haut de page' }).click();
+  await libre.waitForFunction(() => window.scrollY === 0, null, { timeout: 5000 }).then(() => check('le logo ramène en haut, bannière comprise', true), () => check('le logo ramène en haut, bannière comprise', false));
+  await libre.goto(url);
+  await libre.waitForFunction(() => { const l = [...document.querySelectorAll('[data-banner] img')]; return l.length > 0 && l.every((i) => i.complete); }, null, { timeout: 5000 }).catch(() => undefined);
   check('bannière : neuf icônes chargées', (await libre.locator('[data-banner] img').evaluateAll((l) => l.filter((i) => i.complete && i.naturalWidth > 0).length)) === 9);
   const icone = libre.locator('.stack-icon').first();
   const nom = icone.locator('.stack-name');
@@ -202,6 +228,7 @@ try {
   await calme.goto(url);
   check('mouvement réduit : rien de masqué ni d’animé', (await masques(calme)) === 0 && (await calme.evaluate(() => document.getAnimations().length)) === 0);
   check('mouvement réduit : les principes restent affichés, sans bouton pause', (await calme.locator('.orbit-label').count()) === 5 && !(await calme.locator('.orbit-pause').isVisible()) && (await tour(calme)).defauts === '');
+  check('mouvement réduit : la bannière défile simplement avec la page', (await bascule(calme, 600)).basBanniere < 0);
   await calme.close();
   // Bouton Retour du navigateur : il ferme la fiche ou le document, sans quitter le site.
   const sansFiche = page.url();
